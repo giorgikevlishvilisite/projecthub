@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProjectHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(135deg,#050816,#0b1026,#111827);
+    min-height:100vh;
+    font-family:'Poppins',sans-serif;
+    color:white;
+    overflow-x:hidden;
+}
+
+header{
+    text-align:center;
+    padding:50px 20px 20px;
+}
+
+header h1{
+    font-size:4rem;
+    font-family:'Orbitron',sans-serif;
+    background:linear-gradient(90deg,#00ffe7,#00aaff,#7f5cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 30px rgba(0,255,255,0.3);
+}
+
+header p{
+    margin-top:10px;
+    color:#b8c1ec;
+    font-size:1.1rem;
+}
+
+.projects{
+    width:90%;
+    max-width:1300px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    position:relative;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:25px;
+    overflow:hidden;
+    backdrop-filter:blur(10px);
+    transition:0.35s;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 0 35px rgba(0,255,255,0.25);
+}
+
+.banner{
+    height:180px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2rem;
+    font-weight:700;
+    font-family:'Orbitron',sans-serif;
+}
+
+.ai{
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+}
+
+.store{
+    background:linear-gradient(135deg,#ff512f,#dd2476);
+}
+
+.casino{
+    background:linear-gradient(135deg,#f7971e,#ffd200);
+}
+
+.windows{
+    background:linear-gradient(135deg,#00f260,#0575e6);
+}
+
+.content{
+    padding:25px;
+}
+
+.content h2{
+    margin-bottom:10px;
+    font-size:1.6rem;
+}
+
+.content p{
+    color:#cbd5e1;
+    line-height:1.5;
+    min-height:70px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:18px;
+    padding:12px 22px;
+    border-radius:12px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    background:linear-gradient(90deg,#00d2ff,#3a7bd5);
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    filter:brightness(1.15);
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#94a3b8;
+}
+
+.glow{
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(0,255,255,0.08);
+    filter:blur(80px);
+    z-index:-1;
+}
+
+.glow1{
+    top:-100px;
+    left:-100px;
+}
+
+.glow2{
+    bottom:-120px;
+    right:-100px;
+}
+</style>
+</head>
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<header>
+    <h1>PROJECT HUB</h1>
+    <p>All your projects in one futuristic dashboard</p>
+</header>
+
+<section class="projects">
+
+    <div class="card">
+        <div class="banner ai">BYTE AI</div>
+        <div class="content">
+            <h2>AI Project</h2>
+            <p>Interactive AI themed website with futuristic design and smart tools.</p>
+            <a class="btn" href="https://giorgikevlishvilisite.github.io/projecthub/HTML/AIproject/byte_AI.html" target="_blank">Open Project</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="banner store">STORE</div>
+        <div class="content">
+            <h2>Online Store</h2>
+            <p>Gaming-style marketplace interface with products, effects, and modern UI.</p>
+            <a class="btn" href="https://giorgikevlishvilisite.github.io/projecthub/HTML/main/store.html" target="_blank">Open Project</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="banner casino">CASINO</div>
+        <div class="content">
+            <h2>Casino Game</h2>
+            <p>Casino-inspired project with spinning systems, rewards, and flashy animations.</p>
+            <a class="btn" href="https://giorgikevlishvilisite.github.io/projecthub/HTML/trash/casino.html" target="_blank">Open Project</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="banner windows">WINDOWS</div>
+        <div class="content">
+            <h2>Windows Simulator</h2>
+            <p>Desktop-style operating system simulation built fully in HTML, CSS, and JavaScript.</p>
+            <a class="btn" href="https://giorgikevlishvilisite.github.io/projecthub/HTML/trash/windows.html" target="_blank">Open Project</a>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 ProjectHub • Made by Giorgi
+</footer>
+
+</body>
+</html>
+
