@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Brawl Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --yellow:#FFD700;
+  --orange:#FF6B00;
+  --purple:#6B2FA0;
+  --card-bg:rgba(0,0,0,0.55);
+}
+
+body{
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(135deg,#1a0a3a,#2d0b6b);
+  color:white;
+}
+
+/* HEADER */
+header{
+  background:#0a0218;
+  padding:18px;
+  text-align:center;
+  border-bottom:3px solid var(--yellow);
+}
+
+header h1{
+  font-family:'Lilita One',cursive;
+  color:var(--yellow);
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:20px;
+}
+
+/* CART ITEMS */
+.cart-item{
+  background:var(--card-bg);
+  border:2px solid #7c44cc;
+  border-radius:16px;
+  padding:14px;
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+
+.name{
+  font-weight:900;
+}
+
+.price{
+  color:var(--yellow);
+  font-weight:900;
+}
+
+/* TOTAL */
+.total{
+  margin-top:20px;
+  font-size:22px;
+  font-weight:900;
+  text-align:right;
+  color:var(--yellow);
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  margin-top:20px;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  font-family:'Lilita One',cursive;
+  font-size:18px;
+  cursor:pointer;
+  background:linear-gradient(90deg,var(--yellow),var(--orange));
+  color:black;
+  transition:0.2s;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+/* EMPTY */
+.empty{
+  text-align:center;
+  opacity:0.6;
+  margin-top:60px;
+}
+
+/* BACK BUTTON */
+.back{
+  display:inline-block;
+  margin-bottom:20px;
+  color:var(--yellow);
+  cursor:pointer;
+  font-weight:900;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>CHECKOUT</h1>
+</header>
+
+<div class="container">
+
+  <div class="back" onclick="goBack()">← Back to Store</div>
+
+  <div id="items"></div>
+
+  <div class="total" id="total">Total: $0</div>
+
+  <button onclick="payNow()">PAY NOW</button>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function render(){
+
+  const box = document.getElementById("items");
+  box.innerHTML = "";
+
+  if(cart.length === 0){
+    box.innerHTML = `<div class="empty">Your cart is empty 😢</div>`;
+    return;
+  }
+
+  let total = 0;
+
+  cart.forEach(item => {
+    let price = parseFloat(item.price.replace("$",""));
+    total += price;
+
+    box.innerHTML += `
+      <div class="cart-item">
+        <div class="name">${item.name}</div>
+        <div class="price">${item.price}</div>
+      </div>
+    `;
+  });
+
+  document.getElementById("total").innerText =
+  "Total: $" + total.toFixed(2);
+}
+
+function payNow(){
+
+  if(cart.length === 0){
+    alert("Cart is empty!");
+    return;
+  }
+
+  // clear cart
+  localStorage.removeItem("cart");
+
+  // redirect to payment site
+  window.location.href = "https://paypal.com"; 
+  // change this to your real link
+}
+
+function goBack(){
+  window.location.href = "store.html";
+}
+
+render();
+
+</script>
+
+</body>
+</html>

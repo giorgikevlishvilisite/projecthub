@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiorgiOS 24</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f5a623;--purple:#5a2d8a;--dark:#0a0a0f;--glass:rgba(15,10,35,0.93);--border:rgba(245,166,35,0.3);--text:#e8d5a3;--dim:rgba(232,213,163,0.5);--red:#e74c3c;--green:#2ecc71;--blue:#3498db;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Rajdhani',sans-serif;background:#050508;width:100vw;height:100vh;overflow:hidden;position:relative;}
+
+/* ── BOOT ── */
+#boot{position:fixed;inset:0;background:#000;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;}
+#boot-logo{font-family:'Orbitron';font-size:56px;color:var(--gold);font-weight:900;letter-spacing:6px;text-shadow:0 0 60px rgba(245,166,35,0.6);}
+#boot-sub{font-family:'Orbitron';font-size:11px;color:var(--dim);letter-spacing:5px;}
+#boot-bar-wrap{width:300px;height:3px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;}
+#boot-bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));width:0%;transition:width 0.18s linear;}
+#boot-msg{font-family:'Share Tech Mono';font-size:11px;color:var(--dim);}
+
+/* ── WALLPAPER ── */
+#wallpaper{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 65% 40%,#1a0a30 0%,#050508 65%);}
+#wallpaper::before{content:'';position:absolute;inset:0;background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Kobe_Bryant_2014.jpg/800px-Kobe_Bryant_2014.jpg') center/cover;opacity:0.09;filter:sepia(1) hue-rotate(18deg) saturate(2);}
+#wallpaper::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 50%,rgba(245,166,35,0.1) 0%,transparent 50%);}
+
+/* ── DESKTOP ── */
+#desktop{position:fixed;inset:0 0 52px 0;z-index:1;overflow:hidden;}
+
+/* ── DRAGGABLE DESKTOP ICONS ── */
+.d-icon{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:grab;padding:8px 5px;border-radius:10px;transition:background 0.2s,box-shadow 0.2s;width:80px;user-select:none;z-index:10;}
+.d-icon:hover{background:rgba(245,166,35,0.13);}
+.d-icon.dragging{cursor:grabbing;background:rgba(245,166,35,0.2);box-shadow:0 0 20px rgba(245,166,35,0.3);z-index:500;opacity:0.9;transform:scale(1.08);}
+.d-icon .icon-img{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:0 4px 14px rgba(0,0,0,0.55);pointer-events:none;}
+.d-icon .icon-lbl{font-size:10px;color:#fff;text-align:center;text-shadow:0 1px 5px rgba(0,0,0,1),0 0 10px rgba(0,0,0,1);line-height:1.2;pointer-events:none;}
+
+/* ── TASKBAR ── */
+#taskbar{position:fixed;bottom:0;left:0;right:0;height:52px;background:rgba(4,2,14,0.95);border-top:1px solid var(--border);backdrop-filter:blur(20px);display:flex;align-items:center;padding:0 10px;z-index:9999;gap:4px;}
+#start-btn{width:42px;height:38px;background:linear-gradient(135deg,var(--purple),#2a0e50);border:1px solid var(--gold);border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Orbitron';font-size:10px;color:var(--gold);font-weight:900;flex-shrink:0;transition:all 0.2s;box-shadow:0 0 12px rgba(245,166,35,0.25);}
+#start-btn:hover{box-shadow:0 0 22px rgba(245,166,35,0.55);transform:scale(1.05);}
+.tb-sep{width:1px;height:28px;background:var(--border);margin:0 3px;flex-shrink:0;}
+.tb-btn{height:36px;padding:0 8px;background:rgba(255,255,255,0.05);border:1px solid transparent;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:4px;font-family:'Rajdhani';font-size:11px;color:var(--dim);transition:all 0.18s;white-space:nowrap;flex-shrink:0;}
+.tb-btn:hover{background:rgba(245,166,35,0.1);border-color:var(--border);color:var(--gold);}
+.tb-btn.active{background:rgba(245,166,35,0.16);border-color:var(--gold);color:var(--gold);}
+#tb-clock{margin-left:auto;font-family:'Orbitron';font-size:12px;color:var(--gold);text-align:right;flex-shrink:0;line-height:1.4;cursor:default;}
+#tb-clock .dt{font-size:9px;color:var(--dim);}
+
+/* ── WIDGETS ── */
+#w-clock{position:absolute;right:14px;top:14px;background:rgba(8,4,22,0.8);border:1px solid var(--border);border-radius:14px;padding:14px 20px;backdrop-filter:blur(20px);text-align:center;pointer-events:none;}
+#w-clock .wt{font-family:'Orbitron';font-size:34px;color:var(--gold);font-weight:700;letter-spacing:2px;}
+#w-clock .wd{font-size:11px;color:var(--dim);margin-top:3px;}
+#w-stats{position:absolute;right:14px;top:130px;background:rgba(8,4,22,0.8);border:1px solid var(--border);border-radius:14px;padding:12px 16px;backdrop-filter:blur(20px);min-width:162px;pointer-events:none;}
+.ws-label{font-family:'Orbitron';font-size:9px;color:var(--dim);letter-spacing:1px;margin-bottom:8px;}
+.ws-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.ws-name{font-size:11px;color:var(--dim);}
+.ws-bw{width:74px;height:3px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;}
+.ws-bv{height:100%;border-radius:2px;transition:width 1.8s;}
+.ws-val{font-family:'Share Tech Mono';font-size:10px;color:var(--gold);min-width:26px;text-align:right;}
+
+/* ── WINDOWS ── */
+.win{position:fixed;background:var(--glass);border:1px solid var(--border);border-radius:12px;backdrop-filter:blur(28px);box-shadow:0 20px 60px rgba(0,0,0,0.85);display:none;flex-direction:column;overflow:hidden;min-width:260px;min-height:160px;}
+.win.show{display:flex;}
+.win.focused{border-color:var(--gold);box-shadow:0 20px 60px rgba(0,0,0,0.85),0 0 18px rgba(245,166,35,0.2);z-index:500!important;}
+.win-tb{height:36px;background:linear-gradient(90deg,rgba(90,45,138,0.55),rgba(12,6,30,0.9));display:flex;align-items:center;padding:0 10px;cursor:move;border-bottom:1px solid var(--border);flex-shrink:0;gap:7px;user-select:none;}
+.win-title{font-family:'Orbitron';font-size:10px;color:var(--gold);font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wc{display:flex;gap:5px;}
+.wb{width:13px;height:13px;border-radius:50%;cursor:pointer;border:none;flex-shrink:0;transition:filter 0.15s;}
+.wb.cl{background:var(--red);}
+.wb.mn{background:#f39c12;}
+.wb.mx{background:var(--green);}
+.wb:hover{filter:brightness(1.3);}
+.win-body{flex:1;overflow:hidden;position:relative;}
+.rh{position:absolute;bottom:0;right:0;width:16px;height:16px;cursor:se-resize;background:linear-gradient(135deg,transparent 50%,var(--border) 50%);z-index:10;}
+
+/* ── SNAP GHOST ── */
+#snap-g{position:fixed;background:rgba(245,166,35,0.09);border:2px solid rgba(245,166,35,0.45);border-radius:10px;pointer-events:none;display:none;z-index:9990;}
+
+/* ── START MENU ── */
+#start-menu{position:fixed;bottom:52px;left:0;width:320px;max-height:72vh;background:rgba(4,2,14,0.97);border:1px solid var(--border);border-radius:0 12px 0 0;backdrop-filter:blur(28px);z-index:9998;padding:12px;display:none;flex-direction:column;gap:9px;box-shadow:0 -8px 40px rgba(0,0,0,0.6);}
+#start-menu.open{display:flex;}
+.sm-search{width:100%;padding:7px 12px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:12px;outline:none;font-family:'Rajdhani';}
+.sm-search:focus{border-color:var(--gold);}
+.sm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow-y:auto;}
+.sm-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 3px;border-radius:8px;cursor:pointer;transition:all 0.18s;border:1px solid transparent;}
+.sm-item:hover{background:rgba(245,166,35,0.1);border-color:var(--border);}
+.sm-item .si{font-size:20px;}
+.sm-item .sl{font-size:9px;color:var(--text);text-align:center;}
+
+/* ── NOTIFICATIONS ── */
+#notifs{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:7px;z-index:99999;pointer-events:none;}
+.notif{background:rgba(4,2,14,0.97);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--text);backdrop-filter:blur(20px);animation:nIn 0.3s ease,nOut 0.5s ease 2.5s forwards;max-width:255px;}
+.notif-t{font-family:'Orbitron';font-size:10px;color:var(--gold);margin-bottom:3px;}
+@keyframes nIn{from{transform:translateX(110%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes nOut{to{transform:translateX(110%);opacity:0;}}
+
+/* ── CTX MENU ── */
+.ctx{position:fixed;background:rgba(4,2,14,0.97);border:1px solid var(--border);border-radius:10px;padding:6px;z-index:99997;display:none;backdrop-filter:blur(20px);min-width:155px;box-shadow:0 8px 28px rgba(0,0,0,0.6);}
+.ctx.show{display:block;}
+.ci{padding:7px 12px;border-radius:6px;cursor:pointer;font-size:12px;color:var(--text);transition:all 0.13s;display:flex;align-items:center;gap:7px;}
+.ci:hover{background:rgba(245,166,35,0.14);color:var(--gold);}
+.cs{height:1px;background:var(--border);margin:4px 0;}
+
+/* ── COMMON UI ── */
+.gbtn{padding:9px 18px;background:linear-gradient(135deg,var(--purple),var(--gold));border:none;border-radius:8px;color:#fff;cursor:pointer;font-family:'Orbitron';font-size:11px;font-weight:700;transition:all 0.18s;}
+.gbtn:hover{filter:brightness(1.12);transform:scale(1.03);}
+.gbtn.sec{background:rgba(255,255,255,0.08);border:1px solid var(--border);color:var(--text);}
+.gbtn.sec:hover{background:rgba(245,166,35,0.12);color:var(--gold);}
+input[type=range]{-webkit-appearance:none;height:3px;border-radius:2px;background:rgba(255,255,255,0.1);outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--gold);cursor:pointer;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:rgba(0,0,0,0.15);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+
+/* ── CALCULATOR ── */
+.cb{padding:12px 0;border:1px solid var(--border);border-radius:7px;cursor:pointer;font-family:'Rajdhani';font-size:15px;font-weight:600;color:var(--text);background:rgba(255,255,255,0.04);transition:all 0.1s;}
+.cb:hover{background:rgba(245,166,35,0.13);color:var(--gold);}
+.cb:active{transform:scale(0.91);}
+.cb.op{background:rgba(90,45,138,0.28);color:var(--gold);}
+.cb.eq{background:linear-gradient(135deg,var(--purple),var(--gold));color:#fff;border-color:var(--gold);}
+.cb.clr{background:rgba(231,76,60,0.18);color:var(--red);border-color:rgba(231,76,60,0.35);}
+.cb.z2{grid-column:span 2;}
+
+/* ── NOTES ── */
+.ni{padding:8px 10px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.04);transition:all 0.13s;}
+.ni:hover{background:rgba(245,166,35,0.07);}
+.ni.act{background:rgba(245,166,35,0.14);border-left:3px solid var(--gold);}
+.ni-t{font-size:12px;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ni-p{font-size:10px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* ── PAINT ── */
+.pb{padding:4px 8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:5px;color:var(--dim);cursor:pointer;font-size:11px;transition:all 0.13s;}
+.pb:hover,.pb.act{background:rgba(245,166,35,0.14);color:var(--gold);border-color:var(--gold);}
+.cs2{width:19px;height:19px;border-radius:50%;cursor:pointer;border:2px solid transparent;flex-shrink:0;}
+.cs2.sel{border-color:#fff;transform:scale(1.2);}
+
+/* ── SETTINGS ── */
+.sl{font-family:'Orbitron';font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.sn{font-size:12px;color:var(--text);}
+.tgl{width:40px;height:21px;border-radius:11px;background:rgba(255,255,255,0.1);border:1px solid var(--border);cursor:pointer;position:relative;transition:all 0.28s;flex-shrink:0;}
+.tgl.on{background:linear-gradient(90deg,var(--purple),var(--gold));border-color:var(--gold);}
+.tgl::after{content:'';position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:#fff;transition:all 0.28s;}
+.tgl.on::after{left:21px;}
+
+/* ── APP STORE ── */
+.sc{background:rgba(0,0,0,0.32);border:1px solid var(--border);border-radius:10px;padding:10px 8px;cursor:pointer;transition:all 0.18s;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;}
+.sc:hover{border-color:var(--gold);background:rgba(245,166,35,0.07);transform:scale(1.02);}
+.sc.inst{border-color:rgba(46,204,113,0.4);}
+.si-box{font-size:30px;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:11px;}
+.sn2{font-size:10px;color:var(--text);font-weight:600;line-height:1.2;}
+.sr2{font-size:9px;color:var(--dim);}
+.sbtn{padding:3px 10px;border-radius:5px;font-size:10px;cursor:pointer;font-family:'Rajdhani';font-weight:700;border:none;transition:all 0.18s;margin-top:2px;}
+.sbtn.get{background:linear-gradient(135deg,var(--purple),var(--gold));color:#fff;}
+.sbtn.open2{background:rgba(46,204,113,0.18);border:1px solid rgba(46,204,113,0.45);color:var(--green);}
+.stab{padding:5px 11px;border-radius:6px;cursor:pointer;font-size:11px;color:var(--dim);transition:all 0.18s;border:1px solid transparent;}
+.stab.act{background:rgba(245,166,35,0.14);border-color:var(--gold);color:var(--gold);}
+
+/* ── MUSIC ── */
+.vb{width:4px;background:linear-gradient(to top,var(--purple),var(--gold));border-radius:2px;animation:vbA 0.55s ease infinite alternate paused;}
+@keyframes vbA{from{height:4px;}to{height:26px;}}
+.malb{width:116px;height:116px;border-radius:10px;overflow:hidden;border:3px solid var(--gold);flex-shrink:0;}
+.malb.spin{animation:spin 8s linear infinite;border-radius:50%;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── GAMES ── */
+.ttt-c{width:78px;height:78px;background:rgba(255,255,255,0.04);border:2px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer;transition:all 0.15s;}
+.ttt-c:hover{background:rgba(245,166,35,0.1);}
+.card{width:50px;height:74px;background:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 10px rgba(0,0,0,0.5);cursor:pointer;}
+.card.red{color:#e74c3c;}
+.card.blk{color:#111;}
+.mc{width:58px;height:58px;background:rgba(90,45,138,0.45);border:2px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;transition:all 0.25s;}
+.mc.sh,.mc.mt{background:rgba(245,166,35,0.14);border-color:var(--gold);}
+.sl-r{width:68px;height:76px;background:rgba(0,0,0,0.5);border:2px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:34px;}
+@keyframes slS{0%{transform:translateY(0)}50%{transform:translateY(-38px)}100%{transform:translateY(0)}}
+.sl-r.sp{animation:slS 0.45s linear;}
+.mnc{width:30px;height:30px;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;font-family:'Share Tech Mono';transition:all 0.12s;}
+.mnc:hover{background:rgba(245,166,35,0.1);}
+.mnc.rev{background:rgba(0,0,0,0.45);cursor:default;}
+.t48{width:76px;height:76px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron';font-size:17px;font-weight:900;}
+</style>
+</head>
+<body>
+
+<!-- BOOT -->
+<div id="boot">
+  <div id="boot-logo">GiorgiOS</div>
+  <div id="boot-sub">24 — BLACK MAMBA EDITION</div>
+  <div id="boot-bar-wrap"><div id="boot-bar"></div></div>
+  <div id="boot-msg">Starting up...</div>
+</div>
+
+<div id="wallpaper"></div>
+<div id="snap-g"></div>
+
+<!-- DESKTOP (icons placed by JS) -->
+<div id="desktop">
+  <div id="w-clock"><div class="wt" id="wt">00:00</div><div class="wd" id="wd">Loading...</div></div>
+  <div id="w-stats">
+    <div class="ws-label">SYSTEM STATS</div>
+    <div class="ws-row"><span class="ws-name">CPU</span><div class="ws-bw"><div class="ws-bv" id="sb-cpu" style="background:linear-gradient(90deg,var(--purple),var(--gold));width:45%"></div></div><span class="ws-val" id="sv-cpu">45%</span></div>
+    <div class="ws-row"><span class="ws-name">RAM</span><div class="ws-bw"><div class="ws-bv" id="sb-ram" style="background:linear-gradient(90deg,#3498db,#2ecc71);width:62%"></div></div><span class="ws-val" id="sv-ram">62%</span></div>
+    <div class="ws-row"><span class="ws-name">GPU</span><div class="ws-bw"><div class="ws-bv" id="sb-gpu" style="background:linear-gradient(90deg,#e74c3c,#f39c12);width:30%"></div></div><span class="ws-val" id="sv-gpu">30%</span></div>
+  </div>
+</div>
+
+<!-- TASKBAR -->
+<div id="taskbar">
+  <div id="start-btn" onclick="toggleStart()">G<br>OS</div>
+  <div class="tb-sep"></div>
+  <div id="tb-clock"><span id="tb-time">00:00</span><div class="dt" id="tb-date">Mon Jan 1</div></div>
+</div>
+
+<!-- START MENU -->
+<div id="start-menu">
+  <input class="sm-search" id="sm-search" placeholder="🔍  Search apps..." oninput="smFilter(this.value)">
+  <div class="sm-grid" id="sm-grid"></div>
+</div>
+
+<!-- CTX MENUS -->
+<div class="ctx" id="desk-ctx">
+  <div class="ci" onclick="notify('Desktop refreshed!','🔄')">🔄 Refresh</div>
+  <div class="ci" onclick="openApp('settings')">⚙️ Settings</div>
+  <div class="ci" onclick="openApp('appstore')">🛍️ App Store</div>
+  <div class="cs"></div>
+  <div class="ci" onclick="cascadeWins()">🪟 Cascade</div>
+  <div class="ci" onclick="minAll()">🗕 Minimize All</div>
+</div>
+
+<div id="notifs"></div>
+
+<!-- ═══════════════ WINDOWS ═══════════════ -->
+
+<!-- CALCULATOR -->
+<div class="win" id="win-calc" style="width:268px;height:415px">
+  <div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('calc')"></div><div class="wb mn" onclick="minWin('calc')"></div><div class="wb mx" onclick="maxWin('calc')"></div></div><div class="win-title">🧮 CALCULATOR</div></div>
+  <div class="win-body" style="padding:12px;display:flex;flex-direction:column;gap:8px">
+    <div style="background:rgba(0,0,0,0.6);border:1px solid var(--border);border-radius:8px;padding:10px 13px">
+      <div id="c-expr" style="font-size:11px;color:var(--dim);font-family:'Share Tech Mono';min-height:16px"></div>
+      <div id="c-disp" style="font-family:'Orbitron';font-size:26px;color:var(--gold);font-weight:700;text-align:right;word-break:break-all">0</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">
+      <div class="cb clr" onclick="cC()">AC</div><div class="cb op" onclick="cSign()">+/-</div><div class="cb op" onclick="cPct()">%</div><div class="cb op" onclick="cOp('/')">÷</div>
+      <div class="cb" onclick="cN('7')">7</div><div class="cb" onclick="cN('8')">8</div><div class="cb" onclick="cN('9')">9</div><div class="cb op" onclick="cOp('*')">×</div>
+      <div class="cb" onclick="cN('4')">4</div><div class="cb" onclick="cN('5')">5</div><div class="cb" onclick="cN('6')">6</div><div class="cb op" onclick="cOp('-')">−</div>
+      <div class="cb" onclick="cN('1')">1</div><div class="cb" onclick="cN('2')">2</div><div class="cb" onclick="cN('3')">3</div><div class="cb op" onclick="cOp('+')">+</div>
+      <div class="cb z2" onclick="cN('0')">0</div><div class="cb" onclick="cDot()">.</div><div class="cb eq" onclick="cEq()">=</div>
+    </div>
+  </div>
+  <div class="rh" data-id="calc"></div>
+</div>
+
+<!-- NOTES -->
+<div class="win" id="win-notes" style="width:510px;height:390px">
+  <div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('notes')"></div><div class="wb mn" onclick="minWin('notes')"></div><div class="wb mx" onclick="maxWin('notes')"></div></div><div class="win-title">📝 NOTES</div></div>
+  <div class="win-body" style="display:flex">
+    <div id="notes-list" style="width:145px;flex-shrink:0;border-right:1px solid var(--border);overflow-y:auto;background:rgba(0,0,0,0.18)"></div>
+    <div style="flex:1;display:flex;flex-direction:column">
+      <div style="display:flex;gap:5px;padding:6px 9px;border-bottom:1px solid var(--border);flex-shrink:0">
+        <button onclick="newNote()" style="padding:3px 8px;background:rgba(245,166,35,0.14);border:1px solid var(--border);border-radius:4px;color:var(--gold);cursor:pointer;font-size:11px">＋ New</button>
+        <button onclick="delNote()" style="padding:3px 8px;background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);border-radius:4px;color:var(--red);cursor:pointer;font-size:11px">🗑</button>
+      </div>
+      <input id="note-title" style="background:transparent;border:none;border-bottom:1px solid var(--border);outline:none;color:var(--gold);font-family:'Orbitron';font-size:12px;padding:8px 10px" placeholder="Title..." oninput="saveNote()">
+      <textarea id="note-body" style="flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:'Rajdhani';font-size:13px;padding:10px;resize:none;line-height:1.6" placeholder="Start typing..." oninput="saveNote()"></textarea>
+    </div>
+  </div>
+  <div class="rh" data-id="notes"></div>
+</div>
+
+<!-- PAINT -->
+<div class="win" id="win-paint" style="width:590px;height:450px">
+  <div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('paint')"></div><div class="wb mn" onclick="minWin('paint')"></div><div class="wb mx" onclick="maxWin('paint')"></div></div><div class="win-title">🎨 PAINT</div></div>
+  <div class="win-body" style="display:flex;flex-direction:column">
+    <div id="paint-tb" style="display:flex;align-items:center;gap:5px;padding:5px 8px;background:rgba(0,0,0,0.38);border-bottom:1px solid var(--border);flex-wrap:wrap;flex-shrink:0">
+      <button class="pb act" id="pt-pencil" onclick="setPTool('pencil')">✏️</button>
+      <button class="pb" id="pt-brush" onclick="setPTool('brush')">🖌</button>
+      <button class="pb" id="pt-eraser" onclick="setPTool('eraser')">🧹</button>
+      <button class="pb" id="pt-line" onclick="setPTool('line')">📏</button>
+      <button class="pb" id="pt-rect" onclick="setPTool('rect')">⬜</button>
+      <button class="pb" id="pt-circle" onclick="setPTool('circle')">⭕</button>
+      <div style="width:1px;height:20px;background:var(--border)"></div>
+      <div id="pcolors" style="display:flex;gap:3px;align-items:center"></div>
+      <input type="color" id="pcustom" style="width:22px;height:22px;border-radius:50%;border:1px solid var(--border);cursor:pointer;padding:0;background:none" onchange="setPColor(this.value)">
+      <div style="width:1px;height:20px;background:var(--border)"></div>
+      <button onclick="setPSize(2)" class="pb" style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center"><div style="width:4px;height:4px;background:#fff;border-radius:50%"></div></button>
+      <button onclick="setPSize(7)" class="pb" style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center"><div style="width:9px;height:9px;background:#fff;border-radius:50%"></div></button>
+      <button onclick="setPSize(16)" class="pb" style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center"><div style="width:15px;height:15px;background:#fff;border-radius:50%"></div></button>
+      <div style="margin-left:auto;display:flex;gap:4px">
+        <button class="pb" onclick="clearCanvas()">🗑</button>
+        <button class="pb" onclick="saveCanvas()">💾</button>
+      </div>
+    </div>
+    <div style="flex:1;background:#111;position:relative;overflow:hidden"><canvas id="pcanvas" style="display:block;cursor:crosshair"></canvas></div>
+  </div>
+  <div class="rh" data-id="paint"></div>
+</div>
+
+<!-- TERMINAL -->
+<div class="win" id="win-terminal" style="width:510px;height:340px;font-family:'Share Tech Mono',monospace">
+  <div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('terminal')"></div><div class="wb mn" onclick="minWin('terminal')"></div><div class="wb mx" onclick="maxWin('terminal')"></div></div><div class="win-title">⚡ TERMINAL</div></div>
+  <div class="win-body" id="term-body" style="padding:10px;overflow-y:auto;background:rgba(0,5,0,0.75);display:flex;flex-direction:column">
+    <div id="term-out" style="color:#00ff41;font-size:12px;line-height:1.8;white-space:pre-wrap;flex:1">GiorgiOS 24 Terminal
+Type 'help' for commands.
+──────────────────────
+</div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <span style="color:var(--gold);font-size:12px;flex-shrink:0">giorgi@os:~$</span>
+      <input id="term-in" type="text" autocomplete="off" spellcheck="false" onkeydown="termKey(event)" style="background:transparent;border:none;outline:none;color:#00ff41;font-family:'Share Tech Mono';font-size:12px;flex:1;caret-color:#00ff41">
+    </div>
+  </div>
+  <div class="rh" data-id="terminal"></div>
+</div>
+
+<!-- MUSIC -->
+<div class="win" id="win-music" style="width:278px;height:395px">
+  <div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('music')"></div><div class="wb mn" onclick="minWin('music')"></div><div class="wb mx" onclick="maxWin('music')"></div></div><div class="win-title">🎵 MUSIC PLAYER</div></div>
+  <div class="win-body" style="display:flex;flex-direction:column;align-items:center;padding:16px;gap:12px;background:radial-gradient(circle at 50% 30%,rgba(90,45,138,0.35),transparent)">
+    <div class="malb" id="malb"><img id="mimg" src="https://upload.wikimedia.org/wikipedia/en/7/73/Black_Mamba_album.jpg" style="width:100%;height:100%;object-fit:cover" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22116%22 height=%22116%22><rect width=%22116%22 height=%22116%22 fill=%22%235a2d8a%22/><text x=%2258%22 y=%2270%22 text-anchor=%22middle%22 font-size=%2242%22>🎵</text></svg>'"></div>
+    <div style="text-align:center"><div id="m-title" style="font-family:'Orbitron';font-size:12px;color:var(--gold)">Black Mamba</div><div id="m-artist" style="font-size:11px;color:var(--dim);margin-top:2px">Kobe Tribute Mix</div></div>
+    <div style="display:flex;gap:3px;align-items:flex-end;height:26px" id="m-viz">
+      <div class="vb" style="height:5px;animation-delay:0s;animation-duration:0.4s"></div><div class="vb" style="height:13px;animation-delay:0.1s;animation-duration:0.5s"></div><div class="vb" style="height:7px;animation-delay:0.2s;animation-duration:0.35s"></div><div class="vb" style="height:19px;animation-delay:0.05s;animation-duration:0.45s"></div><div class="vb" style="height:11px;animation-delay:0.15s;animation-duration:0.4s"></div><div class="vb" style="height:17px;animation-delay:0.25s;animation-duration:0.55s"></div><div class="vb" style="height:5px;animation-delay:0.1s;animation-duration:0.38s"></div>
+    </div>
+    <div style="width:100%">
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;cursor:pointer" onclick="mSeek(event,this)"><div id="m-fill" style="height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));width:0%;border-radius:2px;transition:width 0.5s"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:3px"><span id="m-cur">0:00</span><span id="m-tot">4:08</span></div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <button onclick="mPrev()" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--dim)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--dim)'">⏮</button>
+      <button id="m-play" onclick="mToggle()" style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--gold));border:none;font-size:16px;color:#fff;cursor:pointer">▶</button>
+      <button onclick="mNext()" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--dim)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--dim)'">⏭</button>
+      <button onclick="notify('Shuffle!','🔀')" style="background:none;border:none;cursor:pointer;font-size:15px;color:var(--dim)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--dim)'">🔀</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;width:100%"><span style="font-size:11px;color:var(--dim)">🔈</span><input type="range" style="flex:1;width:100%" value="70"><span style="font-size:11px;color:var(--dim)">🔊</span></div>
+  </div>
+  <div class="rh" data-id="music"></div>
+</div>
+
+<!-- BROWSER -->
+<div class="win" id="win-browser" style="width:660px;height:470px">
+  <div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('browser')"></div><div class="wb mn" onclick="minWin('browser')"></div><div class="wb mx" onclick="maxWin('browser')"></div></div><div class="win-title">🌐 GIORGI BROWSER</div></div>
+  <div class="win-body" style="display:flex;flex-direction:column;overflow:hidden">
+    <div style="display:flex;gap:5px;padding:5px 8px;background:rgba(0,0,0,0.38);border-bottom:1px solid var(--border);align-items:center;flex-shrink:0">
+      <button onclick="bBack()" style="padding:3px 7px;background:rgba(245,166,35,0.1);border:1px solid var(--border);border-radius:5px;color:var(--gold);cursor:pointer;font-size:10px">◀</button>
+      <button onclick="bFwd()" style="padding:3px 7px;background:rgba(245,166,35,0.1);border:1px solid var(--border);border-radius:5px;color:var(--gold);cursor:pointer;font-size:10px">▶</button>
+      <button onclick="bReload()" style="padding:3px 7px;background:rgba(245,166,35,0.1);border:1px solid var(--border);border-radius:5px;color:var(--gold);cursor:pointer;font-size:10px">🔄</button>
+      <button onclick="bHome()" style="padding:3px 7px;background:rgba(245,166,35,0.1);border:1px solid var(--border);border-radius:5px;color:var(--gold);cursor:pointer;font-size:10px">🏠</button>
+      <div style="flex:1;display:flex;align-items:center;background:rgba(0,0,0,0.5);border:1px solid var(--border);border-radius:16px;padding:0 10px;gap:5px"><span style="font-size:10px">🔒</span><input id="url-bar" style="background:transparent;border:none;flex:1;color:var(--text);font-size:11px;font-family:'Share Tech Mono';outline:none;padding:4px 0" placeholder="Enter URL or search..." onkeydown="if(event.key==='Enter')bGo(this.value)"></div>
+      <button onclick="bGo(document.getElementById('url-bar').value)" style="padding:3px 11px;background:linear-gradient(135deg,var(--purple),var(--gold));border:none;border-radius:6px;color:#fff;cursor:pointer;font-size:10px;font-weight:700">GO</button>
+    </div>
+    <div style="display:flex;gap:3px;padding:3px 8px;background:rgba(0,0,0,0.28);border-bottom:1px solid rgba(245,166,35,0.08);flex-shrink:0;overflow-x:auto">
+      <button onclick="bGo('https://www.wikipedia.org')" style="padding:2px 8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:4px;color:var(--dim);cursor:pointer;font-size:10px;white-space:nowrap">📖 Wiki</button>
+      <button onclick="bGo('https://brawlstars.fandom.com')" style="padding:2px 8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:4px;color:var(--dim);cursor:pointer;font-size:10px;white-space:nowrap">🎮 Brawl</button>
+      <button onclick="bGo('https://github.com')" style="padding:2px 8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:4px;color:var(--dim);cursor:pointer;font-size:10px;white-space:nowrap">🐙 GitHub</button>
+      <button onclick="bGo('https://www.arduino.cc')" style="padding:2px 8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:4px;color:var(--dim);cursor:pointer;font-size:10px;white-space:nowrap">🔬 Arduino</button>
+      <button onclick="bGo('https://news.ycombinator.com')" style="padding:2px 8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:4px;color:var(--dim);cursor:pointer;font-size:10px;white-space:nowrap">🟠 HN</button>
+    </div>
+    <div id="b-load" style="height:2px;background:linear-gradient(90deg,var(--purple),var(--gold));width:0%;transition:width 0.3s;flex-shrink:0"></div>
+    <div style="flex:1;position:relative;overflow:hidden">
+      <div id="b-home" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px">
+        <div style="font-family:'Orbitron';font-size:17px;color:var(--gold);font-weight:900">🌐 GiorgiOS Browser</div>
+        <div style="display:flex;background:rgba(0,0,0,0.5);border:1px solid var(--border);border-radius:20px;padding:5px 14px;width:100%;max-width:360px;gap:6px;align-items:center"><span>🔍</span><input style="background:transparent;border:none;outline:none;flex:1;color:var(--text);font-size:13px;font-family:'Rajdhani'" placeholder="Search..." onkeydown="if(event.key==='Enter')bGo('https://google.com/search?q='+encodeURIComponent(this.value))"></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:380px">
+          <div onclick="bGo('https://www.wikipedia.org')" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:9px;padding:9px 5px;cursor:pointer;text-align:center;font-size:17px;transition:all 0.18s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.04)'">📖<br><span style="font-size:9px;color:var(--dim)">Wikipedia</span></div>
+          <div onclick="bGo('https://brawlstars.fandom.com')" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:9px;padding:9px 5px;cursor:pointer;text-align:center;font-size:17px;transition:all 0.18s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.04)'">🎮<br><span style="font-size:9px;color:var(--dim)">Brawl</span></div>
+          <div onclick="bGo('https://github.com')" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:9px;padding:9px 5px;cursor:pointer;text-align:center;font-size:17px;transition:all 0.18s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.04)'">🐙<br><span style="font-size:9px;color:var(--dim)">GitHub</span></div>
+          <div onclick="bGo('https://www.arduino.cc')" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:9px;padding:9px 5px;cursor:pointer;text-align:center;font-size:17px;transition:all 0.18s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.04)'">🔬<br><span style="font-size:9px;color:var(--dim)">Arduino</span></div>
+        </div>
+        <div style="font-size:10px;color:var(--dim);text-align:center">⚠️ Some sites block iframes. Try Wikipedia or Arduino!</div>
+      </div>
+      <iframe id="b-frame" style="position:absolute;inset:0;width:100%;height:100%;border:none;display:none" onload="bLoaded()"></iframe>
+      <div id="b-blocked" style="position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:rgba(4,2,14,0.95)">
+        <div style="font-size:40px">🚫</div>
+        <div style="font-family:'Orbitron';font-size:12px;color:var(--red)">Site Blocked Embedding</div>
+        <div style="font-size:11px;color:var(--dim)" id="b-blocked-url"></div>
+        <button onclick="window.open(bCurUrl,'_blank')" style="background:linear-gradient(135deg,var(--purple),var(--gold));border:none;border-radius:7px;color:#fff;padding:6px 16px;cursor:pointer;font-size:11px">Open in Real Browser ↗</button>
+      </div>
+    </div>
+    <div id="b-status" style="padding:2px 10px;background:rgba(0,0,0,0.45);border-top:1px solid rgba(245,166,35,0.07);font-size:10px;color:var(--dim);font-family:'Share Tech Mono';flex-shrink:0">Ready</div>
+  </div>
+  <div class="rh" data-id="browser"></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="win" id="win-settings" style="width:340px;height:410px">
+  <div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('settings')"></div><div class="wb mn" onclick="minWin('settings')"></div><div class="wb mx" onclick="maxWin('settings')"></div></div><div class="win-title">⚙️ SETTINGS</div></div>
+  <div class="win-body" style="overflow-y:auto;padding:14px">
+    <div style="margin-bottom:16px"><div class="sl">🖥️ Display</div>
+      <div class="sr"><span class="sn">Dark Mode</span><div class="tgl on" onclick="this.classList.toggle('on');notify('Theme changed!','⚙️')"></div></div>
+      <div class="sr"><span class="sn">Transparency</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="sr"><span class="sn">Brightness</span><input type="range" value="80" style="width:100px"></div>
+    </div>
+    <div style="margin-bottom:16px"><div class="sl">🔊 Sound</div>
+      <div class="sr"><span class="sn">System Sounds</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="sr"><span class="sn">Volume</span><input type="range" value="70" style="width:100px"></div>
+    </div>
+    <div style="margin-bottom:16px"><div class="sl">🌐 Network</div>
+      <div class="sr"><span class="sn">Wi-Fi</span><div class="tgl on" onclick="this.classList.toggle('on');notify('Wi-Fi toggled!','🌐')"></div></div>
+      <div class="sr"><span class="sn">Bluetooth</span><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+    <div style="margin-bottom:16px"><div class="sl">🎨 Appearance</div>
+      <div class="sr"><span class="sn">Accent</span>
+        <div style="display:flex;gap:5px">
+          <div style="width:17px;height:17px;border-radius:50%;background:#f5a623;cursor:pointer;border:2px solid #fff" onclick="notify('Gold!','🎨')"></div>
+          <div style="width:17px;height:17px;border-radius:50%;background:#5a2d8a;cursor:pointer" onclick="notify('Purple!','🎨')"></div>
+          <div style="width:17px;height:17px;border-radius:50%;background:#3498db;cursor:pointer" onclick="notify('Blue!','🎨')"></div>
+          <div style="width:17px;height:17px;border-radius:50%;background:#2ecc71;cursor:pointer" onclick="notify('Green!','🎨')"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rh" data-id="settings"></div>
+</div>
+
+<!-- FILES -->
+<div class="win" id="win-files" style="width:460px;height:350px">
+  <div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('files')"></div><div class="wb mn" onclick="minWin('files')"></div><div class="wb mx" onclick="maxWin('files')"></div></div><div class="win-title">📁 FILE MANAGER</div></div>
+  <div class="win-body" style="padding:10px;display:flex;flex-direction:column;gap:8px">
+    <div style="padding:5px 10px;background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:6px;color:var(--gold);font-size:11px;font-family:'Share Tech Mono'">C:\Users\Giorgi\Desktop</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:5px;overflow-y:auto;flex:1">
+      <div onclick="openApp('music')" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all 0.15s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-size:28px">🎵</div><div style="font-size:10px;color:var(--text);text-align:center">music.mp3</div></div>
+      <div onclick="openApp('paint')" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all 0.15s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-size:28px">🎨</div><div style="font-size:10px;color:var(--text);text-align:center">art.png</div></div>
+      <div onclick="openApp('browser')" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all 0.15s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-size:28px">🌐</div><div style="font-size:10px;color:var(--text);text-align:center">index.html</div></div>
+      <div onclick="openApp('notes')" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all 0.15s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-size:28px">📝</div><div style="font-size:10px;color:var(--text);text-align:center">notes.txt</div></div>
+      <div onclick="openApp('calc')" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all 0.15s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-size:28px">🧮</div><div style="font-size:10px;color:var(--text);text-align:center">calc.exe</div></div>
+      <div onclick="openApp('tictactoe')" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all 0.15s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-size:28px">❌</div><div style="font-size:10px;color:var(--text);text-align:center">ttt.exe</div></div>
+      <div onclick="notify('Recycle Bin empty! 🗑️','🗑️')" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all 0.15s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-size:28px">🗑️</div><div style="font-size:10px;color:var(--text);text-align:center">Recycle Bin</div></div>
+      <div onclick="openApp('appstore')" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all 0.15s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-size:28px">🛍️</div><div style="font-size:10px;color:var(--text);text-align:center">App Store</div></div>
+    </div>
+  </div>
+  <div class="rh" data-id="files"></div>
+</div>
+
+<!-- ABOUT -->
+<div class="win" id="win-about" style="width:305px;height:330px">
+  <div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('about')"></div><div class="wb mn" onclick="minWin('about')"></div><div class="wb mx" onclick="maxWin('about')"></div></div><div class="win-title">ℹ️ ABOUT GIORGIOS</div></div>
+  <div class="win-body" style="display:flex;flex-direction:column;align-items:center;padding:22px;gap:10px;background:radial-gradient(ellipse at 50% 0%,rgba(90,45,138,0.28),transparent 70%)">
+    <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Orbitron';font-size:20px;color:#fff;font-weight:900;animation:pulse 2s ease infinite">G</div>
+    <div style="font-family:'Orbitron';font-size:18px;color:var(--gold);font-weight:900">GiorgiOS 24</div>
+    <div style="font-size:11px;color:var(--dim)">Black Mamba Edition</div>
+    <div style="width:100%;height:1px;background:var(--border)"></div>
+    <div style="width:100%;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--dim)">Kernel</span><span style="color:var(--text);font-family:'Share Tech Mono'">GiorgiCore 5.24</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--dim)">User</span><span style="color:var(--text);font-family:'Share Tech Mono'">Giorgi</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--dim)">RAM</span><span style="color:var(--text);font-family:'Share Tech Mono'">16 GB</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--dim)">Apps</span><span style="color:var(--text);font-family:'Share Tech Mono'">80+ available</span></div>
+    </div>
+    <div style="font-size:10px;color:var(--dim);text-align:center">🏀 Dedicated to Kobe Bryant #24<br><span style="color:var(--gold)">Forever in our hearts</span></div>
+  </div>
+  <div class="rh" data-id="about"></div>
+</div>
+
+<!-- APP STORE -->
+<div class="win" id="win-appstore" style="width:660px;height:500px">
+  <div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('appstore')"></div><div class="wb mn" onclick="minWin('appstore')"></div><div class="wb mx" onclick="maxWin('appstore')"></div></div><div class="win-title">🛍️ GIORGIOS APP STORE — 80 APPS</div></div>
+  <div class="win-body" style="display:flex;flex-direction:column;overflow:hidden">
+    <div style="padding:8px 10px;background:rgba(0,0,0,0.28);border-bottom:1px solid var(--border);flex-shrink:0">
+      <input id="store-search" style="width:100%;padding:6px 11px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:12px;outline:none;font-family:'Rajdhani'" placeholder="🔍 Search 80+ apps..." oninput="storeFilter(this.value)">
+    </div>
+    <div style="display:flex;gap:5px;padding:8px 10px;border-bottom:1px solid var(--border);flex-wrap:wrap;flex-shrink:0" id="store-tabs"></div>
+    <div id="store-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;padding:10px;overflow-y:auto;flex:1"></div>
+  </div>
+  <div class="rh" data-id="appstore"></div>
+</div>
+
+<!-- GAME WINDOWS (bodies filled by JS) -->
+<div class="win" id="win-tictactoe" style="width:330px;height:400px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('tictactoe')"></div><div class="wb mn" onclick="minWin('tictactoe')"></div><div class="wb mx" onclick="maxWin('tictactoe')"></div></div><div class="win-title">❌⭕ TIC TAC TOE</div></div><div class="win-body" id="g-ttt" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px"></div><div class="rh" data-id="tictactoe"></div></div>
+
+<div class="win" id="win-snake" style="width:400px;height:450px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('snake');sStop()"></div><div class="wb mn" onclick="minWin('snake');sStop()"></div><div class="wb mx" onclick="maxWin('snake')"></div></div><div class="win-title">🐍 SNAKE</div></div><div class="win-body" id="g-snake" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px"></div><div class="rh" data-id="snake"></div></div>
+
+<div class="win" id="win-slots" style="width:380px;height:430px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('slots')"></div><div class="wb mn" onclick="minWin('slots')"></div><div class="wb mx" onclick="maxWin('slots')"></div></div><div class="win-title">🎰 SLOT MACHINE</div></div><div class="win-body" id="g-slots" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:radial-gradient(circle at 50% 30%,rgba(90,45,138,0.28),transparent)"></div><div class="rh" data-id="slots"></div></div>
+
+<div class="win" id="win-blackjack" style="width:470px;height:490px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('blackjack')"></div><div class="wb mn" onclick="minWin('blackjack')"></div><div class="wb mx" onclick="maxWin('blackjack')"></div></div><div class="win-title">🃏 BLACKJACK</div></div><div class="win-body" id="g-bj" style="display:flex;flex-direction:column;align-items:center;gap:11px;padding:14px;overflow-y:auto;background:radial-gradient(circle at 50% 20%,rgba(0,60,0,0.3),transparent)"></div><div class="rh" data-id="blackjack"></div></div>
+
+<div class="win" id="win-memory" style="width:400px;height:440px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('memory')"></div><div class="wb mn" onclick="minWin('memory')"></div><div class="wb mx" onclick="maxWin('memory')"></div></div><div class="win-title">🧠 MEMORY MATCH</div></div><div class="win-body" id="g-mem" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px"></div><div class="rh" data-id="memory"></div></div>
+
+<div class="win" id="win-pong" style="width:490px;height:400px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('pong');pStop()"></div><div class="wb mn" onclick="minWin('pong');pStop()"></div><div class="wb mx" onclick="maxWin('pong')"></div></div><div class="win-title">🏓 PONG</div></div><div class="win-body" id="g-pong" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px"></div><div class="rh" data-id="pong"></div></div>
+
+<div class="win" id="win-2048" style="width:390px;height:465px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('2048')"></div><div class="wb mn" onclick="minWin('2048')"></div><div class="wb mx" onclick="maxWin('2048')"></div></div><div class="win-title">🔢 2048</div></div><div class="win-body" id="g-2048" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px"></div><div class="rh" data-id="2048"></div></div>
+
+<div class="win" id="win-minesweeper" style="width:370px;height:430px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('minesweeper')"></div><div class="wb mn" onclick="minWin('minesweeper')"></div><div class="wb mx" onclick="maxWin('minesweeper')"></div></div><div class="win-title">💣 MINESWEEPER</div></div><div class="win-body" id="g-mine" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px"></div><div class="rh" data-id="minesweeper"></div></div>
+
+<div class="win" id="win-dice" style="width:310px;height:370px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('dice')"></div><div class="wb mn" onclick="minWin('dice')"></div><div class="wb mx" onclick="maxWin('dice')"></div></div><div class="win-title">🎲 DICE GAMBLE</div></div><div class="win-body" id="g-dice" style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px;background:radial-gradient(circle at 50% 30%,rgba(90,45,138,0.25),transparent)"></div><div class="rh" data-id="dice"></div></div>
+
+<div class="win" id="win-roulette" style="width:400px;height:460px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('roulette')"></div><div class="wb mn" onclick="minWin('roulette')"></div><div class="wb mx" onclick="maxWin('roulette')"></div></div><div class="win-title">🎡 ROULETTE</div></div><div class="win-body" id="g-rou" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;overflow-y:auto;background:radial-gradient(circle at 50% 20%,rgba(0,60,0,0.25),transparent)"></div><div class="rh" data-id="roulette"></div></div>
+
+<div class="win" id="win-coinflip" style="width:305px;height:355px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('coinflip')"></div><div class="wb mn" onclick="minWin('coinflip')"></div><div class="wb mx" onclick="maxWin('coinflip')"></div></div><div class="win-title">🪙 COIN FLIP</div></div><div class="win-body" id="g-coin" style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px;background:radial-gradient(circle at 50% 30%,rgba(90,45,138,0.22),transparent)"></div><div class="rh" data-id="coinflip"></div></div>
+
+<div class="win" id="win-horserace" style="width:450px;height:390px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('horserace')"></div><div class="wb mn" onclick="minWin('horserace')"></div><div class="wb mx" onclick="maxWin('horserace')"></div></div><div class="win-title">🐎 HORSE RACE</div></div><div class="win-body" id="g-horse" style="display:flex;flex-direction:column;gap:10px;padding:14px;overflow-y:auto"></div><div class="rh" data-id="horserace"></div></div>
+
+<div class="win" id="win-quiz" style="width:430px;height:410px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('quiz')"></div><div class="wb mn" onclick="minWin('quiz')"></div><div class="wb mx" onclick="maxWin('quiz')"></div></div><div class="win-title">🧠 TRIVIA QUIZ</div></div><div class="win-body" id="g-quiz" style="display:flex;flex-direction:column;gap:11px;padding:14px;overflow-y:auto"></div><div class="rh" data-id="quiz"></div></div>
+
+<div class="win" id="win-clicker" style="width:350px;height:410px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('clicker')"></div><div class="wb mn" onclick="minWin('clicker')"></div><div class="wb mx" onclick="maxWin('clicker')"></div></div><div class="win-title">🍪 COOKIE CLICKER</div></div><div class="win-body" id="g-click" style="display:flex;flex-direction:column;align-items:center;gap:11px;padding:18px;background:radial-gradient(circle at 50% 30%,rgba(245,166,35,0.1),transparent)"></div><div class="rh" data-id="clicker"></div></div>
+
+<div class="win" id="win-hangman" style="width:370px;height:430px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('hangman')"></div><div class="wb mn" onclick="minWin('hangman')"></div><div class="wb mx" onclick="maxWin('hangman')"></div></div><div class="win-title">👾 HANGMAN</div></div><div class="win-body" id="g-hang" style="display:flex;flex-direction:column;align-items:center;gap:11px;padding:14px"></div><div class="rh" data-id="hangman"></div></div>
+
+<div class="win" id="win-weather" style="width:330px;height:350px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('weather')"></div><div class="wb mn" onclick="minWin('weather')"></div><div class="wb mx" onclick="maxWin('weather')"></div></div><div class="win-title">🌤️ WEATHER</div></div><div class="win-body" id="g-wea" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px;background:radial-gradient(circle at 50% 20%,rgba(52,152,219,0.18),transparent)"></div><div class="rh" data-id="weather"></div></div>
+
+<div class="win" id="win-typing" style="width:490px;height:370px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('typing')"></div><div class="wb mn" onclick="minWin('typing')"></div><div class="wb mx" onclick="maxWin('typing')"></div></div><div class="win-title">⌨️ TYPING TEST</div></div><div class="win-body" id="g-type" style="display:flex;flex-direction:column;gap:11px;padding:14px"></div><div class="rh" data-id="typing"></div></div>
+
+<div class="win" id="win-brawl" style="width:390px;height:390px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('brawl')"></div><div class="wb mn" onclick="minWin('brawl')"></div><div class="wb mx" onclick="maxWin('brawl')"></div></div><div class="win-title">🎮 BRAWL STARS TIER LIST</div></div><div class="win-body" style="overflow-y:auto"><div style="background:linear-gradient(135deg,#1a0a30,#0d0620);padding:12px;text-align:center;border-bottom:1px solid var(--border)"><div style="font-family:'Orbitron';font-size:12px;color:var(--gold);font-weight:900">⭐ TOP BRAWLERS</div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px"><div onclick="notify('Mico: S-Tier assassin! 🐒','🎮')" style="background:linear-gradient(135deg,rgba(255,215,0,0.14),rgba(0,0,0,0.4));border:1px solid rgba(255,215,0,0.4);border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px;transition:all 0.2s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"><div style="font-size:32px">🐒</div><div style="font-size:10px;color:var(--text);font-weight:600">Mico</div><div style="font-size:9px;color:var(--gold);font-family:'Share Tech Mono'">S TIER</div></div><div onclick="notify('Melodie: S-Tier! 🎵','🎮')" style="background:linear-gradient(135deg,rgba(255,215,0,0.14),rgba(0,0,0,0.4));border:1px solid rgba(255,215,0,0.4);border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px;transition:all 0.2s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"><div style="font-size:32px">🎵</div><div style="font-size:10px;color:var(--text);font-weight:600">Melodie</div><div style="font-size:9px;color:var(--gold);font-family:'Share Tech Mono'">S TIER</div></div><div onclick="notify('Angelo: A-Tier! 🏹','🎮')" style="background:linear-gradient(135deg,rgba(255,165,0,0.1),rgba(0,0,0,0.4));border:1px solid rgba(255,165,0,0.4);border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px;transition:all 0.2s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"><div style="font-size:32px">🏹</div><div style="font-size:10px;color:var(--text);font-weight:600">Angelo</div><div style="font-size:9px;color:var(--gold);font-family:'Share Tech Mono'">A TIER</div></div><div onclick="notify('Kenji: A-Tier! ⚔️','🎮')" style="background:linear-gradient(135deg,rgba(255,165,0,0.1),rgba(0,0,0,0.4));border:1px solid rgba(255,165,0,0.4);border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px;transition:all 0.2s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"><div style="font-size:32px">⚔️</div><div style="font-size:10px;color:var(--text);font-weight:600">Kenji</div><div style="font-size:9px;color:var(--gold);font-family:'Share Tech Mono'">A TIER</div></div><div onclick="notify('Buster: B-Tier! 🛡️','🎮')" style="background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px;transition:all 0.2s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"><div style="font-size:32px">🛡️</div><div style="font-size:10px;color:var(--text);font-weight:600">Buster</div><div style="font-size:9px;color:var(--gold);font-family:'Share Tech Mono'">B TIER</div></div><div onclick="notify('Lily: B-Tier! 🌸','🎮')" style="background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px;transition:all 0.2s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"><div style="font-size:32px">🌸</div><div style="font-size:10px;color:var(--text);font-weight:600">Lily</div><div style="font-size:9px;color:var(--gold);font-family:'Share Tech Mono'">B TIER</div></div></div></div><div class="rh" data-id="brawl"></div></div>
+
+<div class="win" id="win-gallery" style="width:450px;height:340px"><div class="win-tb"><div class="wc"><div class="wb cl" onclick="closeWin('gallery')"></div><div class="wb mn" onclick="minWin('gallery')"></div><div class="wb mx" onclick="maxWin('gallery')"></div></div><div class="win-title">🖼️ GALLERY</div></div><div class="win-body" style="padding:10px;overflow-y:auto"><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"><div style="border-radius:8px;overflow:hidden;border:2px solid transparent;aspect-ratio:16/10;transition:all 0.28s;cursor:pointer" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='transparent'"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Kobe_Bryant_2014.jpg/800px-Kobe_Bryant_2014.jpg" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='<div style=background:linear-gradient(135deg,#5a2d8a,#f5a623);height:100%;display:flex;align-items:center;justify-content:center;font-size:40px>🏀</div>'"></div><div style="border-radius:8px;overflow:hidden;border:2px solid transparent;aspect-ratio:16/10;transition:all 0.28s;cursor:pointer" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='transparent'"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/2/26/Brawl_Stars_Logo.png/240px-Brawl_Stars_Logo.png" style="width:100%;height:100%;object-fit:contain;background:#1a0a30" onerror="this.parentElement.innerHTML='<div style=background:linear-gradient(135deg,#f39c12,#d35400);height:100%;display:flex;align-items:center;justify-content:center;font-size:40px>🎮</div>'"></div><div style="border-radius:8px;overflow:hidden;border:2px solid transparent;aspect-ratio:16/10;transition:all 0.28s;cursor:pointer" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='transparent'"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Arduino_Logo.svg/320px-Arduino_Logo.svg.png" style="width:100%;height:100%;object-fit:contain;background:#00979d;padding:14px" onerror="this.parentElement.innerHTML='<div style=background:#00979d;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px>🔬</div>'"></div><div style="border-radius:8px;background:linear-gradient(135deg,#5a2d8a,#1a0a30);border:2px solid transparent;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:50px;transition:all 0.28s;cursor:pointer" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='transparent'">🏀</div></div></div><div class="rh" data-id="gallery"></div></div>
+
+<style>@keyframes pulse{0%,100%{box-shadow:0 0 18px rgba(245,166,35,0.35);}50%{box-shadow:0 0 45px rgba(245,166,35,0.65);}}</style>
+
+<script>
+'use strict';
+// ═══════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════
+const bootMsgs=['Initializing kernel...','Loading GiorgiCore 5.24...','Mounting filesystem...','Starting display server...','Loading Mamba theme...','Configuring 80 apps...','Welcome, Giorgi!'];
+let bi=0;
+(function bootStep(){
+  if(bi>=bootMsgs.length){
+    const b=document.getElementById('boot');
+    b.style.transition='opacity 0.7s';b.style.opacity='0';
+    setTimeout(()=>{b.style.display='none';initOS();},700);
+    return;
+  }
+  document.getElementById('boot-msg').textContent=bootMsgs[bi];
+  document.getElementById('boot-bar').style.width=((bi+1)/bootMsgs.length*100)+'%';
+  bi++;setTimeout(bootStep,290);
+})();
+
+// ═══════════════════════════════════════════════
+// DESKTOP APP DEFINITIONS — each icon is draggable
+// ═══════════════════════════════════════════════
+const APPS=[
+  {id:'files',   icon:'📁', bg:'linear-gradient(135deg,#2d86de,#1a5fa8)', label:'Files',     col:0,row:0},
+  {id:'terminal',icon:'⚡', bg:'linear-gradient(135deg,#0d2b0d,#1a3d1a)', label:'Terminal',  col:0,row:1},
+  {id:'music',   icon:'🎵', bg:'linear-gradient(135deg,#8e1f8e,#5a2d8a)', label:'Music',     col:0,row:2},
+  {id:'browser', icon:'🌐', bg:'linear-gradient(135deg,#e04b2a,#f5a623)', label:'Browser',   col:0,row:3},
+  {id:'calc',    icon:'🧮', bg:'linear-gradient(135deg,#27ae60,#1a7a40)', label:'Calculator',col:0,row:4},
+  {id:'notes',   icon:'📝', bg:'linear-gradient(135deg,#f39c12,#8a6a00)', label:'Notes',     col:0,row:5},
+  {id:'paint',   icon:'🎨', bg:'linear-gradient(135deg,#e91e63,#9c1454)', label:'Paint',     col:0,row:6},
+  {id:'appstore',icon:'🛍️',bg:'linear-gradient(135deg,#0984e3,#6c5ce7)', label:'App Store', col:0,row:7},
+  {id:'settings',icon:'⚙️',bg:'linear-gradient(135deg,#555,#2a2a2a)',    label:'Settings',  col:1,row:0},
+  {id:'about',   icon:'ℹ️',bg:'linear-gradient(135deg,#5a2d8a,#f5a623)', label:'About',     col:1,row:1},
+  {id:'gallery', icon:'🖼️',bg:'linear-gradient(135deg,#c0392b,#8e1f1f)', label:'Gallery',   col:1,row:2},
+  {id:'brawl',   icon:'🎮', bg:'linear-gradient(135deg,#f39c12,#d35400)', label:'Brawl Stars',col:1,row:3},
+  {id:'tictactoe',icon:'❌',bg:'linear-gradient(135deg,#1a3a5c,#0a2040)', label:'Tic Tac Toe',col:1,row:4},
+  {id:'snake',   icon:'🐍', bg:'linear-gradient(135deg,#1a4a1a,#0a2a0a)', label:'Snake',     col:1,row:5},
+  {id:'slots',   icon:'🎰', bg:'linear-gradient(135deg,#4a1a1a,#2a0a0a)', label:'Slots',     col:1,row:6},
+  {id:'blackjack',icon:'🃏',bg:'linear-gradient(135deg,#0a2a0a,#051505)', label:'Blackjack', col:1,row:7},
+];
+
+const ICON_SIZE=80, ICON_GAP=6, ICON_START_X=12, ICON_START_Y=12;
+const iconPositions={}; // stores {x,y} per id
+
+function initOS(){
+  clock();setInterval(clock,1000);
+  statsAnim();
+  spawnDesktopIcons();
+  buildStartMenu();
+  buildStore();
+  setupWinSystem();
+  initNotes();initPaint();
+  setTimeout(()=>notify('Welcome to GiorgiOS 24! Drag icons freely on the desktop!','👋 GiorgiOS'),400);
+  setTimeout(()=>notify('Kobe Bryant #24 — Forever in our hearts 🏀','💛 Black Mamba'),1900);
+}
+
+// ═══════════════════════════════════════════════
+// CLOCK
+// ═══════════════════════════════════════════════
+function clock(){
+  const n=new Date();
+  const t=n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  const d=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  document.getElementById('tb-time').textContent=t;
+  document.getElementById('tb-date').textContent=d;
+  document.getElementById('wt').textContent=t;
+  document.getElementById('wd').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+}
+function statsAnim(){
+  setInterval(()=>{
+    ['cpu','ram','gpu'].forEach(k=>{
+      const v=Math.round(15+Math.random()*70);
+      document.getElementById('sb-'+k).style.width=v+'%';
+      document.getElementById('sv-'+k).textContent=v+'%';
+    });
+  },2400);
+}
+
+// ═══════════════════════════════════════════════
+// NOTIFICATIONS
+// ═══════════════════════════════════════════════
+function notify(msg,title='GiorgiOS'){
+  const el=document.createElement('div');el.className='notif';
+  el.innerHTML=`<div class="notif-t">${title}</div>${msg}`;
+  document.getElementById('notifs').appendChild(el);
+  setTimeout(()=>el.remove(),3200);
+}
+
+// ═══════════════════════════════════════════════
+// DRAGGABLE DESKTOP ICONS
+// ═══════════════════════════════════════════════
+function spawnDesktopIcons(){
+  const desk=document.getElementById('desktop');
+  APPS.forEach(app=>{
+    const x=ICON_START_X+app.col*(ICON_SIZE+ICON_GAP+16);
+    const y=ICON_START_Y+app.row*(ICON_SIZE+ICON_GAP-10);
+    iconPositions[app.id]={x,y};
+
+    const el=document.createElement('div');
+    el.className='d-icon';
+    el.id='dicon-'+app.id;
+    el.style.left=x+'px';el.style.top=y+'px';
+    el.innerHTML=`<div class="icon-img" style="background:${app.bg}">${app.icon}</div><span class="icon-lbl">${app.label}</span>`;
+
+    // Double-click opens app
+    el.addEventListener('dblclick',()=>openApp(app.id));
+
+    // Drag logic
+    let dragging=false,ox=0,oy=0,moved=false;
+    el.addEventListener('mousedown',e=>{
+      if(e.button!==0)return;
+      dragging=true;moved=false;
+      ox=e.clientX-el.offsetLeft;oy=e.clientY-el.offsetTop;
+      el.classList.add('dragging');
+      el.style.zIndex=600;
+      e.preventDefault();
+    });
+    document.addEventListener('mousemove',e=>{
+      if(!dragging)return;
+      moved=true;
+      const nx=Math.max(0,Math.min(e.clientX-ox,window.innerWidth-ICON_SIZE));
+      const ny=Math.max(0,Math.min(e.clientY-oy,window.innerHeight-52-ICON_SIZE));
+      el.style.left=nx+'px';el.style.top=ny+'px';
+      iconPositions[app.id]={x:nx,y:ny};
+    });
+    document.addEventListener('mouseup',()=>{
+      if(!dragging)return;
+      dragging=false;el.classList.remove('dragging');el.style.zIndex='';
+      // single click (no drag) = select; handled via dblclick above
+    });
+
+    desk.appendChild(el);
+  });
+}
+
+// ═══════════════════════════════════════════════
+// WINDOW SYSTEM
+// ═══════════════════════════════════════════════
+let zTop=200;const maxedSt={};
+
+function openApp(id){
+  // init game content when needed
+  const inits={tictactoe:tttInit,snake:sInit,slots:slotsInit,blackjack:bjInit,memory:memInit,pong:pInit,2048:g2048Init,minesweeper:mineInit,dice:diceInit,roulette:rouInit,coinflip:coinInit,horserace:horseInit,quiz:quizInit,clicker:clickInit,hangman:hangInit,weather:weatInit,typing:typeInit};
+  if(inits[id])inits[id]();
+  const win=document.getElementById('win-'+id);
+  if(!win)return;
+  // smart position: spread out
+  if(!win.classList.contains('show')){
+    const offset=(zTop%8)*30;
+    win.style.left=(120+offset)+'px';win.style.top=(80+offset)+'px';
+  }
+  win.classList.add('show');focusWin(id);
+  updateTB();
+  document.getElementById('start-menu').classList.remove('open');
+}
+function closeWin(id){const w=document.getElementById('win-'+id);w.classList.remove('show','focused');updateTB();}
+function minWin(id){document.getElementById('win-'+id).classList.remove('show');updateTB();}
+function maxWin(id){
+  const w=document.getElementById('win-'+id);
+  if(maxedSt[id]){Object.assign(w.style,maxedSt[id]);maxedSt[id]=null;}
+  else{maxedSt[id]={width:w.style.width,height:w.style.height,left:w.style.left,top:w.style.top};w.style.cssText+=';left:0px;top:0px;width:100vw;height:calc(100vh - 52px)';}
+  if(id==='paint')setTimeout(pcanvasResize,50);
+}
+function focusWin(id){
+  document.querySelectorAll('.win').forEach(w=>w.classList.remove('focused'));
+  const w=document.getElementById('win-'+id);w.classList.add('focused');w.style.zIndex=++zTop;
+}
+function updateTB(){
+  // keep taskbar buttons for currently open windows
+  const tb=document.getElementById('taskbar');
+  // remove old dynamic buttons
+  tb.querySelectorAll('.tb-dyn').forEach(b=>b.remove());
+  const sep=tb.querySelector('.tb-sep');
+  document.querySelectorAll('.win.show').forEach(w=>{
+    const id=w.id.replace('win-','');
+    const app=APPS.find(a=>a.id===id)||{icon:'🪟',label:id};
+    const btn=document.createElement('div');
+    btn.className='tb-btn tb-dyn active';
+    btn.innerHTML=`${app.icon} ${app.label||id}`;
+    btn.onclick=()=>{if(w.classList.contains('show'))minWin(id);else openApp(id);};
+    sep.after(btn);
+  });
+}
+function cascadeWins(){let i=0;document.querySelectorAll('.win.show').forEach(w=>{w.style.left=(80+i*26)+'px';w.style.top=(60+i*26)+'px';i++;});}
+function minAll(){document.querySelectorAll('.win.show').forEach(w=>w.classList.remove('show'));updateTB();}
+
+function setupWinSystem(){
+  const ghost=document.getElementById('snap-g');
+  // Window dragging from titlebar
+  document.querySelectorAll('.win-tb').forEach(tb=>{
+    let drag=false,ox=0,oy=0,snap=null;
+    tb.addEventListener('mousedown',e=>{
+      if(e.target.classList.contains('wb'))return;
+      const win=tb.closest('.win');if(!win)return;
+      if(maxedSt[win.id.replace('win-','')]){maxedSt[win.id.replace('win-','')]=null;}
+      focusWin(win.id.replace('win-',''));
+      drag=true;ox=e.clientX-win.offsetLeft;oy=e.clientY-win.offsetTop;
+      e.preventDefault();
+    });
+    document.addEventListener('mousemove',e=>{
+      if(!drag)return;
+      const win=tb.closest('.win');if(!win)return;
+      win.style.left=Math.max(0,e.clientX-ox)+'px';
+      win.style.top=Math.max(0,Math.min(e.clientY-oy,window.innerHeight-88))+'px';
+      if(e.clientX<8){ghost.style.cssText='display:block;left:0;top:0;width:50vw;height:calc(100vh - 52px)';snap='L';}
+      else if(e.clientX>window.innerWidth-8){ghost.style.cssText='display:block;left:50vw;top:0;width:50vw;height:calc(100vh - 52px)';snap='R';}
+      else{ghost.style.display='none';snap=null;}
+    });
+    document.addEventListener('mouseup',()=>{
+      if(!drag)return;drag=false;ghost.style.display='none';
+      if(snap){const win=tb.closest('.win');if(!win)return;win.style.left=snap==='L'?'0':'50vw';win.style.top='0';win.style.width='50vw';win.style.height='calc(100vh - 52px)';if(win.id==='win-paint')setTimeout(pcanvasResize,100);}
+      snap=null;
+    });
+  });
+  // Resize handles
+  document.querySelectorAll('.rh').forEach(h=>{
+    let r=false,sx=0,sy=0,sw=0,sh=0,win=null;
+    h.addEventListener('mousedown',e=>{r=true;win=document.getElementById('win-'+h.dataset.id);sx=e.clientX;sy=e.clientY;sw=win.offsetWidth;sh=win.offsetHeight;e.preventDefault();e.stopPropagation();});
+    document.addEventListener('mousemove',e=>{if(!r)return;win.style.width=Math.max(250,sw+(e.clientX-sx))+'px';win.style.height=Math.max(155,sh+(e.clientY-sy))+'px';if(win.id==='win-paint')pcanvasResize();});
+    document.addEventListener('mouseup',()=>r=false);
+  });
+  // Click to focus
+  document.addEventListener('mousedown',e=>{
+    const win=e.target.closest('.win');if(win)focusWin(win.id.replace('win-',''));
+    if(!document.getElementById('desk-ctx').contains(e.target))document.getElementById('desk-ctx').classList.remove('show');
+    const sm=document.getElementById('start-menu');
+    if(!sm.contains(e.target)&&!document.getElementById('start-btn').contains(e.target))sm.classList.remove('open');
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('desk-ctx').classList.remove('show');document.getElementById('start-menu').classList.remove('open');}});
+  // Desktop right-click
+  document.getElementById('desktop').addEventListener('contextmenu',e=>{
+    if(e.target.closest('.win'))return;e.preventDefault();
+    const ctx=document.getElementById('desk-ctx');ctx.style.left=e.clientX+'px';ctx.style.top=Math.min(e.clientY,window.innerHeight-160)+'px';ctx.classList.add('show');
+  });
+}
+
+// ═══════════════════════════════════════════════
+// START MENU
+// ═══════════════════════════════════════════════
+const smAll=[
+  ...APPS,
+  {id:'tictactoe',icon:'❌',label:'Tic Tac Toe'},{id:'snake',icon:'🐍',label:'Snake'},
+  {id:'slots',icon:'🎰',label:'Slots'},{id:'blackjack',icon:'🃏',label:'Blackjack'},
+  {id:'memory',icon:'🧠',label:'Memory'},{id:'pong',icon:'🏓',label:'Pong'},
+  {id:'2048',icon:'🔢',label:'2048'},{id:'minesweeper',icon:'💣',label:'Minesweeper'},
+  {id:'dice',icon:'🎲',label:'Dice'},{id:'roulette',icon:'🎡',label:'Roulette'},
+  {id:'coinflip',icon:'🪙',label:'Coin Flip'},{id:'horserace',icon:'🐎',label:'Horse Race'},
+  {id:'quiz',icon:'🧠',label:'Quiz'},{id:'clicker',icon:'🍪',label:'Clicker'},
+  {id:'hangman',icon:'👾',label:'Hangman'},{id:'weather',icon:'🌤️',label:'Weather'},
+  {id:'typing',icon:'⌨️',label:'Typing Test'},{id:'brawl',icon:'🎮',label:'Brawl Stars'},
+  {id:'gallery',icon:'🖼️',label:'Gallery'},
+];
+// deduplicate
+const smUniq=[...new Map(smAll.map(a=>[a.id,a])).values()];
+function buildStartMenu(){
+  const g=document.getElementById('sm-grid');g.innerHTML='';
+  smUniq.forEach(a=>{
+    const d=document.createElement('div');d.className='sm-item';
+    d.innerHTML=`<span class="si">${a.icon}</span><span class="sl">${a.label}</span>`;
+    d.onclick=()=>openApp(a.id);
+    g.appendChild(d);
+  });
+}
+function smFilter(q){document.querySelectorAll('#sm-grid .sm-item').forEach((el,i)=>{el.style.display=smUniq[i].label.toLowerCase().includes(q.toLowerCase())?'flex':'none';});}
+function toggleStart(){document.getElementById('start-menu').classList.toggle('open');}
+
+// ═══════════════════════════════════════════════
+// APP STORE (80 apps)
+// ═══════════════════════════════════════════════
+const storeData=[
+  // GAMES
+  {id:'tictactoe',n:'Tic Tac Toe',i:'❌',c:'games',bg:'#1a3a5c',r:'4.8'},{id:'snake',n:'Snake',i:'🐍',c:'games',bg:'#1a4a1a',r:'4.9'},
+  {id:'memory',n:'Memory Match',i:'🃏',c:'games',bg:'#3a1a5c',r:'4.7'},{id:'pong',n:'Pong',i:'🏓',c:'games',bg:'#1a1a4a',r:'4.6'},
+  {id:'2048',n:'2048',i:'🔢',c:'games',bg:'#4a3a1a',r:'4.9'},{id:'minesweeper',n:'Minesweeper',i:'💣',c:'games',bg:'#2a2a2a',r:'4.5'},
+  {id:'quiz',n:'Trivia Quiz',i:'🧠',c:'games',bg:'#1a4a4a',r:'4.7'},{id:'hangman',n:'Hangman',i:'👾',c:'games',bg:'#3a1a1a',r:'4.4'},
+  {id:'typing',n:'Typing Test',i:'⌨️',c:'games',bg:'#1a3a1a',r:'4.8'},{id:'clicker',n:'Cookie Clicker',i:'🍪',c:'games',bg:'#4a2a1a',r:'4.6'},
+  {id:'horserace',n:'Horse Race',i:'🐎',c:'gambling',bg:'#1a3a1a',r:'4.5'},
+  {n:'Tetris',i:'🟦',c:'games',bg:'#0a0a3a',r:'5.0',notify:'Tetris loaded!'},{n:'Pacman',i:'👻',c:'games',bg:'#2a2a0a',r:'4.9',notify:'Waka waka!'},
+  {n:'Asteroids',i:'☄️',c:'games',bg:'#0a0a0a',r:'4.7',notify:'Shoot!'},{n:'Breakout',i:'🧱',c:'games',bg:'#0a2a0a',r:'4.7',notify:'Break bricks!'},
+  {n:'Flappy Bird',i:'🐦',c:'games',bg:'#0a3a0a',r:'4.8',notify:'Flap!'},{n:'Chess',i:'♟️',c:'games',bg:'#1a1a1a',r:'4.9',notify:'Chess ready!'},
+  {n:'Checkers',i:'🔴',c:'games',bg:'#2a1a0a',r:'4.5',notify:'Checkers!'},{n:'Connect 4',i:'🟡',c:'games',bg:'#0a0a2a',r:'4.6',notify:'Connect 4!'},
+  {n:'Battleship',i:'⚓',c:'games',bg:'#0a1a2a',r:'4.7',notify:'Fire!'},{n:'Word Search',i:'🔎',c:'games',bg:'#1a2a3a',r:'4.3',notify:'Find words!'},
+  {n:'Sudoku',i:'🔢',c:'games',bg:'#0a2a2a',r:'4.6',notify:'Fill the grid!'},{n:'Mahjong',i:'🀄',c:'games',bg:'#2a0a1a',r:'4.4',notify:'Mahjong!'},
+  {n:'Number Guess',i:'🔮',c:'games',bg:'#1a0a3a',r:'4.4',notify:'Guess 1-100!'},{n:'Rock Paper Scissors',i:'✊',c:'games',bg:'#2a1a2a',r:'4.3',notify:'Choose your move!'},
+  // GAMBLING
+  {id:'slots',n:'Slot Machine',i:'🎰',c:'gambling',bg:'#4a1a1a',r:'4.8'},{id:'blackjack',n:'Blackjack',i:'🃏',c:'gambling',bg:'#0a2a0a',r:'4.9'},
+  {id:'dice',n:'Dice Gamble',i:'🎲',c:'gambling',bg:'#2a1a4a',r:'4.7'},{id:'roulette',n:'Roulette',i:'🎡',c:'gambling',bg:'#0a2a0a',r:'4.8'},
+  {id:'coinflip',n:'Coin Flip',i:'🪙',c:'gambling',bg:'#3a2a1a',r:'4.5'},
+  {n:'Poker',i:'♠️',c:'gambling',bg:'#0a1a0a',r:'4.8',notify:'5-card draw!'},{n:'Bingo',i:'🎱',c:'gambling',bg:'#1a0a2a',r:'4.4',notify:'BINGO!'},
+  {n:'Scratch Card',i:'🎟️',c:'gambling',bg:'#2a2a0a',r:'4.5',notify:()=>'Scratch result: '+(Math.random()>0.5?'WIN! 🎉':'No win.')},
+  {n:'Keno',i:'🎯',c:'gambling',bg:'#0a2a1a',r:'4.3',notify:'Pick numbers!'},{n:'Crash Game',i:'🚀',c:'gambling',bg:'#0a0a2a',r:'4.7',notify:'Cash out before crash!'},
+  {n:'Plinko',i:'⚪',c:'gambling',bg:'#1a0a1a',r:'4.6',notify:'Drop the ball!'},{n:'Lottery',i:'🎫',c:'gambling',bg:'#2a0a0a',r:'4.2',notify:()=>'Ticket: '+[1,2,3,4,5].map(()=>Math.floor(Math.random()*49)+1).join('-')},
+  {n:'Craps',i:'🎲',c:'gambling',bg:'#0a1a1a',r:'4.5',notify:'Roll!'},
+  // TOOLS
+  {id:'calc',n:'Calculator',i:'🧮',c:'tools',bg:'#1a4a1a',r:'5.0'},{id:'notes',n:'Notes',i:'📝',c:'tools',bg:'#4a3a0a',r:'4.9'},
+  {id:'paint',n:'Paint',i:'🎨',c:'tools',bg:'#3a0a2a',r:'4.8'},{id:'terminal',n:'Terminal',i:'⚡',c:'tools',bg:'#0a2a0a',r:'4.7'},
+  {id:'files',n:'File Manager',i:'📁',c:'tools',bg:'#0a2a4a',r:'4.6'},{id:'settings',n:'Settings',i:'⚙️',c:'tools',bg:'#2a2a2a',r:'4.5'},
+  {id:'weather',n:'Weather',i:'🌤️',c:'tools',bg:'#0a2a4a',r:'4.7'},
+  {n:'Timer',i:'⏱️',c:'tools',bg:'#2a1a0a',r:'4.8',notify:'Timer started!'},{n:'Alarm',i:'⏰',c:'tools',bg:'#2a0a1a',r:'4.5',notify:'Alarm set!'},
+  {n:'Calendar',i:'📅',c:'tools',bg:'#0a1a3a',r:'4.7',notify:'Today: '+new Date().toLocaleDateString()},
+  {n:'To-Do List',i:'✅',c:'tools',bg:'#0a2a1a',r:'4.9',notify:'Tasks ready!'},{n:'Password Gen',i:'🔐',c:'tools',bg:'#1a0a2a',r:'4.6',notify:()=>'Password: '+Math.random().toString(36).slice(2,14)},
+  {n:'Unit Converter',i:'📐',c:'tools',bg:'#0a2a2a',r:'4.4',notify:'Convert units!'},{n:'Color Picker',i:'🎨',c:'tools',bg:'#2a1a2a',r:'4.3',notify:'Pick a color!'},
+  {n:'Pomodoro',i:'🍅',c:'tools',bg:'#3a0a0a',r:'4.7',notify:'Work 25min!'},{n:'IP Lookup',i:'🌍',c:'tools',bg:'#0a1a2a',r:'4.3',notify:()=>'IP: 192.168.1.'+Math.floor(Math.random()*254)},
+  {n:'Speed Test',i:'⚡',c:'tools',bg:'#1a2a0a',r:'4.5',notify:'Testing... 1.2 Gbps!'},{n:'OCR Scanner',i:'🔍',c:'tools',bg:'#0a2a3a',r:'4.1',notify:'Upload image to scan!'},
+  // MEDIA & SOCIAL
+  {id:'music',n:'Music Player',i:'🎵',c:'media',bg:'#2a0a4a',r:'5.0'},{id:'gallery',n:'Gallery',i:'🖼️',c:'media',bg:'#2a0a0a',r:'4.7'},
+  {id:'browser',n:'Browser',i:'🌐',c:'media',bg:'#2a1a0a',r:'4.8'},{id:'brawl',n:'Brawl Stars',i:'🎮',c:'social',bg:'#f39c12',r:'5.0'},
+  {n:'Chat',i:'💬',c:'social',bg:'#0a2a4a',r:'4.5',notify:'Chat coming soon!'},{n:'Mail',i:'📧',c:'social',bg:'#0a0a4a',r:'4.4',notify:'Mail coming soon!'},
+  {n:'Podcast',i:'🎙️',c:'media',bg:'#1a0a2a',r:'4.5',notify:'Podcast player!'},{n:'Radio',i:'📻',c:'media',bg:'#0a2a1a',r:'4.4',notify:'Tuning in...'},
+  {n:'News Feed',i:'📰',c:'media',bg:'#0a1a1a',r:'4.5',notify:'Latest news!'},{n:'E-Reader',i:'📚',c:'media',bg:'#1a1a0a',r:'4.6',notify:'Library loaded!'},
+];
+const installedIds=new Set(['files','terminal','music','browser','calc','notes','paint','appstore','settings','about','gallery','brawl','tictactoe','snake','slots','blackjack','memory','pong','2048','minesweeper','dice','roulette','coinflip','horserace','quiz','clicker','hangman','weather','typing']);
+let storeCat='all';
+function buildStore(){
+  buildStoreTabs();renderStoreGrid();
+}
+function buildStoreTabs(){
+  const tabs=document.getElementById('store-tabs');tabs.innerHTML='';
+  ['all','games','gambling','tools','media','social'].forEach(c=>{
+    const t=document.createElement('div');t.className='stab'+(c==='all'?' act':'');
+    t.textContent={all:'All',games:'🎮 Games',gambling:'🎰 Gambling',tools:'🔧 Tools',media:'🎵 Media',social:'💬 Social'}[c];
+    t.onclick=()=>{storeCat=c;document.querySelectorAll('.stab').forEach(x=>x.classList.remove('act'));t.classList.add('act');renderStoreGrid();};
+    tabs.appendChild(t);
+  });
+}
+function renderStoreGrid(q=''){
+  const g=document.getElementById('store-grid');g.innerHTML='';
+  const shown=storeCat==='all'?storeData:storeData.filter(a=>a.c===storeCat);
+  shown.filter(a=>!q||(a.n||a.id||'').toLowerCase().includes(q.toLowerCase())).forEach(a=>{
+    const name=a.n||a.id||'App';const inst=installedIds.has(a.id);
+    const c=document.createElement('div');c.className='sc'+(inst?' inst':'');c.dataset.name=name;
+    c.innerHTML=`<div class="si-box" style="background:${a.bg||'#1a1a2a'}">${a.i}</div><div class="sn2">${name}</div><div class="sr2">⭐ ${a.r||'4.5'}</div><button class="sbtn ${inst?'open2':'get'}">${inst?'Open':'GET'}</button>`;
+    c.querySelector('button').onclick=ev=>{ev.stopPropagation();storeAction(a);};
+    g.appendChild(c);
+  });
+}
+function storeFilter(q){renderStoreGrid(q);}
+function storeAction(a){
+  if(a.id&&installedIds.has(a.id)){openApp(a.id);return;}
+  if(a.id&&!installedIds.has(a.id)){installedIds.add(a.id);notify(`${a.i} ${a.n||a.id} installed!`,'🛍️ App Store');renderStoreGrid();return;}
+  if(a.notify){const msg=typeof a.notify==='function'?a.notify():a.notify;notify(msg,`${a.i} ${a.n}`);}
+  else notify(`${a.n} coming soon!`,a.i);
+}
+
+// ═══════════════════════════════════════════════
+// TERMINAL
+// ═══════════════════════════════════════════════
+const tH=[];let tHi=-1;
+const CMDS={
+  help:()=>`Commands: help whoami ls date neofetch echo clear ping cowsay joke ps matrix brawl calc notes paint`,
+  whoami:()=>'giorgi',ls:()=>`Documents/ Downloads/ Arduino/\nmusic.mp3  kobe.jpg   index.html`,
+  date:()=>new Date().toString(),
+  neofetch:()=>`    /\\      GiorgiOS 24 — Black Mamba\n   /  \\     Kernel: GiorgiCore 5.24\n  / /\\ \\    RAM: 16GB | Apps: 80+\n /_/  \\_\\   Theme: Mamba Dark Gold 🐍`,
+  clear:()=>{document.getElementById('term-out').textContent='GiorgiOS 24 Terminal\n──────────────────\n';return '';},
+  brawl:()=>{openApp('brawl');return '🎮 Launching Brawl Stars...';},
+  calc:()=>{openApp('calc');return '🧮 Opening Calculator...';},
+  notes:()=>{openApp('notes');return '📝 Opening Notes...';},
+  paint:()=>{openApp('paint');return '🎨 Opening Paint...';},
+  matrix:()=>{termMatrix();return '';},
+  ping:(h)=>{h=h||'giorgios.local';return `PING ${h}\n64 bytes: time=${(Math.random()*5).toFixed(2)}ms\n64 bytes: time=${(Math.random()*5).toFixed(2)}ms\n0% packet loss`;},
+  cowsay:(t)=>{t=t||'Moo!';const b='-'.repeat(t.length+2);return ` ${b}\n< ${t} >\n ${b}\n   \\ ^__^\n    (oo)\\_______\n    (__)\\       )\\/\\\n        ||----w |\n        ||     ||`;},
+  joke:()=>['Why dark mode? Light attracts bugs! 🐛','What do you call a fake noodle? Impasta!','Kobe brought a ladder — he aimed for the top! 🏀'][Math.floor(Math.random()*3)],
+  ps:()=>`PID  NAME          CPU\n1    giorbash      0.1%\n2    music         0.2%\n3    browser       2.4%\n4    brawl         1.2%`,
+};
+function termMatrix(){
+  const out=document.getElementById('term-out');const ch='日本ｱｲｳABCDEF0123456789@#$%';
+  let n=0;out.textContent+='\n[Matrix — 3s]\n';
+  const iv=setInterval(()=>{
+    let l='';for(let i=0;i<38;i++)l+=ch[Math.floor(Math.random()*ch.length)];
+    out.textContent+=l+'\n';document.getElementById('term-body').scrollTop=9999;
+    if(++n>18){clearInterval(iv);out.textContent+='\n[Done]\n\n';}
+  },110);
+}
+function termKey(e){
+  if(e.key==='ArrowUp'){tHi=Math.min(tHi+1,tH.length-1);document.getElementById('term-in').value=tH[tHi]||'';return;}
+  if(e.key==='ArrowDown'){tHi=Math.max(tHi-1,-1);document.getElementById('term-in').value=tHi>=0?tH[tHi]:'';return;}
+  if(e.key!=='Enter')return;
+  const inp=document.getElementById('term-in');const out=document.getElementById('term-out');
+  const val=inp.value.trim();inp.value='';if(!val)return;
+  tH.unshift(val);tHi=-1;
+  const parts=val.split(' ');const cmd=parts[0].toLowerCase();const args=parts.slice(1).join(' ');
+  out.textContent+=`giorgi@os:~$ ${val}\n`;
+  if(cmd==='echo')out.textContent+=args+'\n';
+  else if(cmd==='ping')out.textContent+=(CMDS.ping(args))+'\n';
+  else if(cmd==='cowsay')out.textContent+=(CMDS.cowsay(args))+'\n';
+  else if(CMDS[cmd]){const r=CMDS[cmd]();if(r)out.textContent+=r+'\n';}
+  else out.textContent+=`giorbash: ${cmd}: command not found\n`;
+  out.textContent+='\n';
+  document.getElementById('term-body').scrollTop=9999;
+}
+
+// ═══════════════════════════════════════════════
+// CALCULATOR
+// ═══════════════════════════════════════════════
+let cCur='0',cOper=null,cOpnd=null,cJEq=false;
+function cDisp(v){document.getElementById('c-disp').textContent=v;}
+function cExpr(v){document.getElementById('c-expr').textContent=v;}
+function cN(n){if(cJEq){cCur=n;cJEq=false;}else cCur=cCur==='0'?n:cCur+n;if(cCur.length>12)cCur=cCur.slice(0,12);cDisp(cCur);}
+function cDot(){if(cJEq){cCur='0.';cJEq=false;}else if(!cCur.includes('.'))cCur+='.';cDisp(cCur);}
+function cOp(op){if(cOpnd!==null&&cOper&&!cJEq)cEq();cOpnd=parseFloat(cCur);cOper=op;cJEq=false;cExpr(cOpnd+' '+{'+':'+','-':'−','*':'×','/':'÷'}[op]);}
+function cEq(){
+  if(cOpnd===null||!cOper)return;
+  const c=parseFloat(cCur);let r;
+  switch(cOper){case'+':r=cOpnd+c;break;case'-':r=cOpnd-c;break;case'*':r=cOpnd*c;break;case'/':r=c===0?'Error':cOpnd/c;break;}
+  cExpr(cOpnd+' '+{'+':'+','-':'−','*':'×','/':'÷'}[cOper]+' '+c+' =');
+  if(r==='Error'){cCur='Error';cDisp('Error');}else{const rv=parseFloat(r.toFixed(10));cCur=String(rv);cDisp(rv.toLocaleString());}
+  cOpnd=null;cOper=null;cJEq=true;
+}
+function cC(){cCur='0';cOpnd=null;cOper=null;cJEq=false;cDisp('0');cExpr('');}
+function cSign(){cCur=String(parseFloat(cCur)*-1);cDisp(cCur);}
+function cPct(){cCur=String(parseFloat(cCur)/100);cDisp(cCur);}
+document.addEventListener('keydown',e=>{
+  const w=document.getElementById('win-calc');
+  if(!w.classList.contains('show')||!w.classList.contains('focused'))return;
+  if(document.activeElement.tagName==='INPUT'&&document.activeElement!==document.getElementById('term-in'))return;
+  if('0123456789'.includes(e.key))cN(e.key);
+  else if(e.key==='.')cDot();
+  else if(e.key==='+')cOp('+');else if(e.key==='-')cOp('-');else if(e.key==='*')cOp('*');
+  else if(e.key==='/'){{e.preventDefault();cOp('/');}}
+  else if(e.key==='Enter'||e.key==='=')cEq();
+  else if(e.key==='Backspace'){cCur=cCur.slice(0,-1)||'0';cDisp(cCur);}
+  else if(e.key==='Escape')cC();
+});
+
+// ═══════════════════════════════════════════════
+// NOTES
+// ═══════════════════════════════════════════════
+let notes=[
+  {id:1,t:'Welcome',b:'Welcome to GiorgiOS 24 Notes!\n\nDrag icons anywhere on the desktop, and use the App Store to install 80+ apps! 🏀'},
+  {id:2,t:'Kobe Quotes',b:'"The most important thing is to try and inspire people."\n— Kobe Bryant #24'},
+  {id:3,t:'Brawl Tips',b:'• S-tier: Mico, Melodie\n• Position behind walls\n• Save supers for clutch moments'},
+],curN=1,nid=4;
+function initNotes(){renderNotesList();loadNote(1);}
+function renderNotesList(){
+  const l=document.getElementById('notes-list');l.innerHTML='';
+  notes.forEach(n=>{
+    const d=document.createElement('div');d.className='ni'+(n.id===curN?' act':'');
+    d.innerHTML=`<div class="ni-t">${n.t||'Untitled'}</div><div class="ni-p">${(n.b||'').slice(0,32)}</div>`;
+    d.onclick=()=>{saveNote();curN=n.id;loadNote(n.id);renderNotesList();};
+    l.appendChild(d);
+  });
+}
+function loadNote(id){const n=notes.find(x=>x.id===id);if(!n)return;document.getElementById('note-title').value=n.t;document.getElementById('note-body').value=n.b;}
+function saveNote(){const n=notes.find(x=>x.id===curN);if(!n)return;n.t=document.getElementById('note-title').value;n.b=document.getElementById('note-body').value;renderNotesList();}
+function newNote(){saveNote();const n={id:nid++,t:'New Note',b:''};notes.unshift(n);curN=n.id;renderNotesList();loadNote(n.id);document.getElementById('note-title').focus();}
+function delNote(){if(notes.length<=1){notify('Cannot delete last note!','📝');return;}notes=notes.filter(x=>x.id!==curN);curN=notes[0].id;renderNotesList();loadNote(curN);notify('Note deleted','📝');}
+
+// ═══════════════════════════════════════════════
+// PAINT
+// ═══════════════════════════════════════════════
+let pTool='pencil',pColor='#f5a623',pSize=2,pPainting=false,pLX=0,pLY=0,pLineStart=null,pSnap=null;
+const pPalette=['#f5a623','#ffd700','#5a2d8a','#e74c3c','#2ecc71','#3498db','#fff','#111','#e91e63','#00bcd4','#ff9800','#9c27b0'];
+function initPaint(){
+  const cw=document.getElementById('pcolors');cw.innerHTML='';
+  pPalette.forEach(c=>{
+    const d=document.createElement('div');d.className='cs2'+(c===pColor?' sel':'');d.style.background=c;
+    d.onclick=()=>{setPColor(c);document.querySelectorAll('.cs2').forEach(s=>s.classList.remove('sel'));d.classList.add('sel');};
+    cw.appendChild(d);
+  });
+  pcanvasResize();
+  const cv=document.getElementById('pcanvas');
+  cv.addEventListener('mousedown',e=>{
+    pPainting=true;const r=cv.getBoundingClientRect();pLX=e.clientX-r.left;pLY=e.clientY-r.top;
+    if(['line','rect','circle'].includes(pTool)){pLineStart={x:pLX,y:pLY};pSnap=cv.getContext('2d').getImageData(0,0,cv.width,cv.height);}
+  });
+  cv.addEventListener('mousemove',e=>{
+    if(!pPainting)return;
+    const r=cv.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;
+    const ctx=cv.getContext('2d');
+    if(['pencil','brush','eraser'].includes(pTool)){
+      ctx.beginPath();ctx.moveTo(pLX,pLY);ctx.lineTo(cx,cy);
+      ctx.strokeStyle=pTool==='eraser'?'#111':pColor;
+      ctx.lineWidth=pTool==='eraser'?pSize*4:pTool==='brush'?pSize*2.5:pSize;
+      ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=pTool==='brush'?0.65:1;ctx.stroke();ctx.globalAlpha=1;
+      pLX=cx;pLY=cy;
+    } else if(pLineStart&&pSnap){
+      ctx.putImageData(pSnap,0,0);ctx.strokeStyle=pColor;ctx.lineWidth=pSize;ctx.globalAlpha=1;ctx.beginPath();
+      if(pTool==='line'){ctx.moveTo(pLineStart.x,pLineStart.y);ctx.lineTo(cx,cy);ctx.stroke();}
+      else if(pTool==='rect')ctx.strokeRect(pLineStart.x,pLineStart.y,cx-pLineStart.x,cy-pLineStart.y);
+      else if(pTool==='circle'){const rx=(cx-pLineStart.x)/2,ry=(cy-pLineStart.y)/2;ctx.ellipse(pLineStart.x+rx,pLineStart.y+ry,Math.abs(rx),Math.abs(ry),0,0,Math.PI*2);ctx.stroke();}
+    }
+  });
+  ['mouseup','mouseleave'].forEach(ev=>cv.addEventListener(ev,()=>{pPainting=false;pLineStart=null;pSnap=null;}));
+}
+function pcanvasResize(){
+  const cv=document.getElementById('pcanvas'),p=cv.parentElement;if(!p)return;
+  const snap=cv.width>0?cv.getContext('2d').getImageData(0,0,cv.width,cv.height):null;
+  cv.width=p.offsetWidth||560;cv.height=p.offsetHeight||350;
+  const ctx=cv.getContext('2d');ctx.fillStyle='#111';ctx.fillRect(0,0,cv.width,cv.height);
+  if(snap)ctx.putImageData(snap,0,0);
+}
+function setPTool(t){pTool=t;document.querySelectorAll('.pb').forEach(b=>b.classList.remove('act'));const el=document.getElementById('pt-'+t);if(el)el.classList.add('act');}
+function setPColor(c){pColor=c;}
+function setPSize(s){pSize=s;}
+function clearCanvas(){const cv=document.getElementById('pcanvas');const ctx=cv.getContext('2d');ctx.fillStyle='#111';ctx.fillRect(0,0,cv.width,cv.height);notify('Canvas cleared!','🎨');}
+function saveCanvas(){const a=document.createElement('a');a.href=document.getElementById('pcanvas').toDataURL();a.download='giorgi-art.png';a.click();notify('Saved!','🎨');}
+
+// ═══════════════════════════════════════════════
+// MUSIC PLAYER
+// ═══════════════════════════════════════════════
+let mPlay=false,mProg=0,mIv,mIdx=0;
+const mTracks=[{t:'Black Mamba',a:'Kobe Tribute Mix',img:'https://upload.wikimedia.org/wikipedia/en/7/73/Black_Mamba_album.jpg',dur:248},{t:'Mamba Mentality',a:'Tribute Beats Vol.2',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Kobe_Bryant_2014.jpg/400px-Kobe_Bryant_2014.jpg',dur:232},{t:'24 Forever',a:'Lakers Legends Mix',img:'https://upload.wikimedia.org/wikipedia/en/7/73/Black_Mamba_album.jpg',dur:312}];
+function mFmt(s){return Math.floor(s/60)+':'+(s%60+'').padStart(2,'0');}
+function mToggle(){
+  mPlay=!mPlay;document.getElementById('m-play').textContent=mPlay?'⏸':'▶';
+  const malb=document.getElementById('malb');const bars=document.querySelectorAll('.vb');
+  if(mPlay){malb.classList.add('spin');bars.forEach(b=>b.style.animationPlayState='running');
+    const tr=mTracks[mIdx];
+    mIv=setInterval(()=>{const e=Math.round(mProg/100*tr.dur)+1;mProg=Math.min(100,(e/tr.dur)*100);document.getElementById('m-fill').style.width=mProg+'%';document.getElementById('m-cur').textContent=mFmt(Math.round(e));if(mProg>=100){mProg=0;mNext();}},1000);
+  } else {malb.classList.remove('spin');bars.forEach(b=>b.style.animationPlayState='paused');clearInterval(mIv);}
+}
+function mSetTrack(i){clearInterval(mIv);mPlay=false;mIdx=i;const tr=mTracks[i];document.getElementById('m-title').textContent=tr.t;document.getElementById('m-artist').textContent=tr.a;document.getElementById('mimg').src=tr.img;document.getElementById('m-tot').textContent=mFmt(tr.dur);mProg=0;document.getElementById('m-fill').style.width='0%';document.getElementById('m-cur').textContent='0:00';document.getElementById('m-play').textContent='▶';document.getElementById('malb').classList.remove('spin');document.querySelectorAll('.vb').forEach(b=>b.style.animationPlayState='paused');}
+function mNext(){mSetTrack((mIdx+1)%mTracks.length);}
+function mPrev(){mSetTrack((mIdx-1+mTracks.length)%mTracks.length);}
+function mSeek(e,bar){const r=bar.getBoundingClientRect();mProg=Math.max(0,Math.min(100,((e.clientX-r.left)/r.width)*100));document.getElementById('m-fill').style.width=mProg+'%';}
+
+// ═══════════════════════════════════════════════
+// BROWSER
+// ═══════════════════════════════════════════════
+let bCurUrl='',bHist=[],bFwdS=[];
+function bGo(url){
+  if(!url)return;if(!url.startsWith('http'))url='https://google.com/search?q='+encodeURIComponent(url);
+  bHist.push(url);bFwdS.length=0;bCurUrl=url;
+  document.getElementById('url-bar').value=url;
+  const lb=document.getElementById('b-load');lb.style.width='35%';setTimeout(()=>lb.style.width='75%',300);
+  document.getElementById('b-home').style.display='none';document.getElementById('b-blocked').style.display='none';
+  const fr=document.getElementById('b-frame');fr.style.display='block';fr.src=url;
+  setTimeout(()=>{lb.style.width='100%';setTimeout(()=>lb.style.width='0%',400);},900);
+  document.getElementById('b-status').textContent='Loading '+url;
+}
+function bLoaded(){document.getElementById('b-status').textContent=bCurUrl;}
+function bBack(){if(bHist.length>1){bFwdS.push(bHist.pop());bGo(bHist[bHist.length-1]);}}
+function bFwd(){if(bFwdS.length)bGo(bFwdS.pop());}
+function bReload(){if(bCurUrl)bGo(bCurUrl);}
+function bHome(){bCurUrl='';document.getElementById('url-bar').value='';document.getElementById('b-frame').style.display='none';document.getElementById('b-blocked').style.display='none';document.getElementById('b-home').style.display='flex';document.getElementById('b-status').textContent='Ready';}
+
+// ═══════════════════════════════════════════════
+// TIC TAC TOE
+// ═══════════════════════════════════════════════
+let tttB,tttT,tttOn;
+function tttInit(){
+  tttB=Array(9).fill('');tttT='X';tttOn=true;
+  const b=document.getElementById('g-ttt');
+  b.innerHTML=`<div id="ttt-s" style="font-family:'Orbitron';font-size:12px;color:var(--gold)">Player X's turn</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px" id="ttt-g"></div><button class="gbtn" onclick="tttInit()" style="margin-top:4px">🔄 New Game</button>`;
+  tttRender();
+}
+function tttRender(){
+  const g=document.getElementById('ttt-g');g.innerHTML='';
+  tttB.forEach((v,i)=>{
+    const c=document.createElement('div');c.className='ttt-c';c.textContent=v;
+    if(v==='X')c.style.color='var(--gold)';if(v==='O')c.style.color='var(--blue)';
+    if(!v&&tttOn)c.onclick=()=>tttMove(i);
+    g.appendChild(c);
+  });
+}
+function tttMove(i){
+  if(!tttOn||tttB[i])return;tttB[i]=tttT;tttRender();
+  const w=tttCheck();const s=document.getElementById('ttt-s');
+  if(w){s.textContent='🏆 Player '+w+' wins!';s.style.color='var(--green)';tttOn=false;notify('Player '+w+' wins!','❌⭕');}
+  else if(!tttB.includes('')){s.textContent="Draw!";tttOn=false;}
+  else{tttT=tttT==='X'?'O':'X';s.textContent="Player "+tttT+"'s turn";}
+}
+function tttCheck(){for(const[a,b,c] of[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(tttB[a]&&tttB[a]===tttB[b]&&tttB[a]===tttB[c])return tttB[a];return null;}
+
+// ═══════════════════════════════════════════════
+// SNAKE
+// ═══════════════════════════════════════════════
+let sIv=null,sKeyFn=null;
+function sInit(){
+  const b=document.getElementById('g-snake');
+  b.innerHTML=`<div id="sScore" style="font-family:'Orbitron';font-size:12px;color:var(--gold)">Score: 0</div><canvas id="sCanvas" width="350" height="350" style="border:2px solid var(--border);border-radius:8px;background:#0a0f0a"></canvas><div style="font-size:11px;color:var(--dim)">Arrow keys / WASD</div><button class="gbtn" onclick="sStart()">▶ Start / Restart</button>`;
+}
+function sStart(){
+  if(sIv)clearInterval(sIv);if(sKeyFn)document.removeEventListener('keydown',sKeyFn);
+  const cv=document.getElementById('sCanvas');if(!cv)return;
+  const ctx=cv.getContext('2d');const SZ=17,COLS=Math.floor(cv.width/SZ),ROWS=Math.floor(cv.height/SZ);
+  let snake=[{x:Math.floor(COLS/2),y:Math.floor(ROWS/2)}],dir={x:1,y:0},nd={x:1,y:0},food=rf(),score=0,alive=true;
+  function rf(){let f;do{f={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)};}while(snake.some(s=>s.x===f.x&&s.y===f.y));return f;}
+  function draw(){
+    ctx.fillStyle='#0a0f0a';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle='#f5a623';ctx.beginPath();ctx.arc(food.x*SZ+SZ/2,food.y*SZ+SZ/2,SZ/2-2,0,Math.PI*2);ctx.fill();
+    snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#00ff41':'#00b832';ctx.fillRect(s.x*SZ+1,s.y*SZ+1,SZ-2,SZ-2);});
+  }
+  function step(){
+    if(!alive)return;dir=nd;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+    if(h.x<0||h.x>=COLS||h.y<0||h.y>=ROWS||snake.some(s=>s.x===h.x&&s.y===h.y)){
+      alive=false;clearInterval(sIv);
+      ctx.fillStyle='rgba(231,76,60,0.65)';ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.fillStyle='#fff';ctx.font='bold 22px Orbitron,sans-serif';ctx.textAlign='center';ctx.fillText('GAME OVER',cv.width/2,cv.height/2);
+      ctx.font='15px Rajdhani,sans-serif';ctx.fillText('Score: '+score,cv.width/2,cv.height/2+28);
+      notify('Game Over! Score: '+score,'🐍 Snake');return;
+    }
+    snake.unshift(h);if(h.x===food.x&&h.y===food.y){score++;food=rf();const el=document.getElementById('sScore');if(el)el.textContent='Score: '+score;}else snake.pop();draw();
+  }
+  draw();sIv=setInterval(step,115);
+  sKeyFn=e=>{const m={ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0}};const nv=m[e.key];if(nv&&!(nv.x===-dir.x&&nv.y===-dir.y)){nd=nv;e.preventDefault();}};
+  document.addEventListener('keydown',sKeyFn);
+}
+function sStop(){if(sIv){clearInterval(sIv);sIv=null;}if(sKeyFn){document.removeEventListener('keydown',sKeyFn);sKeyFn=null;}}
+
+// ═══════════════════════════════════════════════
+// SLOTS
+// ═══════════════════════════════════════════════
+let slCoins=1000;const slSyms=['🍒','🍋','🍊','🍇','⭐','💎','🎰','7️⃣'];
+function slotsInit(){
+  const b=document.getElementById('g-slots');
+  b.innerHTML=`<div style="font-family:'Orbitron';font-size:13px;color:var(--gold)">🎰 SLOT MACHINE</div>
+  <div style="font-size:12px;color:var(--dim)">Coins: <span id="slC" style="color:var(--gold);font-family:'Orbitron'">${slCoins}</span></div>
+  <div style="display:flex;gap:10px"><div class="sl-r" id="sl0">🍒</div><div class="sl-r" id="sl1">🍋</div><div class="sl-r" id="sl2">🍊</div></div>
+  <div id="slMsg" style="font-family:'Orbitron';font-size:12px;color:var(--green);min-height:20px;text-align:center"></div>
+  <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:var(--dim)">Bet:</span>
+  <select id="slBet" style="background:rgba(0,0,0,0.5);border:1px solid var(--border);color:var(--gold);padding:4px 7px;border-radius:5px;font-family:'Orbitron';font-size:11px"><option>10</option><option>25</option><option>50</option><option>100</option></select></div>
+  <button class="gbtn" onclick="slSpin()">🎰 SPIN</button>
+  <div style="font-size:10px;color:var(--dim);text-align:center">3 same=5x | 💎💎💎=20x | 7️⃣7️⃣7️⃣=JACKPOT 50x!</div>`;
+}
+function slSpin(){
+  const bet=parseInt(document.getElementById('slBet').value);
+  if(slCoins<bet){notify('Not enough coins!','🎰');return;}
+  slCoins-=bet;document.getElementById('slC').textContent=slCoins;document.getElementById('slMsg').textContent='';
+  const res=[];
+  [0,1,2].forEach(i=>{
+    document.getElementById('sl'+i).classList.add('sp');
+    setTimeout(()=>{
+      const s=slSyms[Math.floor(Math.random()*slSyms.length)];document.getElementById('sl'+i).textContent=s;res[i]=s;document.getElementById('sl'+i).classList.remove('sp');
+      if(i===2){setTimeout(()=>{
+        let m=0,msg='';
+        if(res[0]===res[1]&&res[1]===res[2]){if(res[0]==='7️⃣'){m=50;msg='💰 JACKPOT! 50x!';}else if(res[0]==='💎'){m=20;msg='💎 MEGA WIN 20x!';}else{m=5;msg='🎉 WIN! 5x!';}}
+        else if(res[0]===res[1]||res[1]===res[2]||res[0]===res[2]){m=1.5;msg='✨ Small win 1.5x!';}
+        if(m>0){const win=Math.round(bet*m);slCoins+=win;document.getElementById('slC').textContent=slCoins;document.getElementById('slMsg').textContent=msg+' +'+win;notify(msg,'🎰');}
+        else document.getElementById('slMsg').textContent='No win. Try again!';
+      },150);}
+    },260+i*180);
+  });
+}
+
+// ═══════════════════════════════════════════════
+// BLACKJACK
+// ═══════════════════════════════════════════════
+let bjCoins=1000,bjDeck,bjP,bjD,bjBet=0,bjPh;
+const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function bjInit(){
+  const b=document.getElementById('g-bj');
+  b.innerHTML=`<div style="font-family:'Orbitron';font-size:12px;color:var(--gold)">♠️ BLACKJACK</div>
+  <div style="font-size:12px;color:var(--dim)">Chips: <span id="bjC" style="color:var(--gold);font-family:'Orbitron'">${bjCoins}</span></div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center">
+    ${[10,25,50,100].map(v=>`<button onclick="bjBetF(${v})" style="padding:5px 10px;background:rgba(245,166,35,0.14);border:1px solid var(--border);border-radius:5px;color:var(--gold);cursor:pointer;font-size:11px">$${v}</button>`).join('')}
+  </div>
+  <div id="bjBD" style="font-size:12px;color:var(--dim)">Bet: $0</div>
+  <div style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;background:rgba(0,60,0,0.18)">
+    <div style="font-size:10px;color:var(--dim);margin-bottom:5px">Dealer</div>
+    <div id="bjDH" style="display:flex;gap:6px;flex-wrap:wrap;min-height:78px;align-items:center"></div>
+    <div style="font-size:10px;color:var(--dim);margin:7px 0 5px">You (<span id="bjPV">0</span>)</div>
+    <div id="bjPH" style="display:flex;gap:6px;flex-wrap:wrap;min-height:78px;align-items:center"></div>
+  </div>
+  <div id="bjMsg" style="font-family:'Orbitron';font-size:12px;min-height:17px;text-align:center"></div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center">
+    <button id="bjDB" class="gbtn" onclick="bjDeal()">Deal</button>
+    <button id="bjHB" class="gbtn sec" onclick="bjHit()" style="display:none">Hit</button>
+    <button id="bjSB" class="gbtn sec" onclick="bjStand()" style="display:none">Stand</button>
+  </div>`;
+  bjBet=0;bjPh='bet';
+}
+function bjBetF(v){if(bjPh!=='bet')return;bjBet=Math.min(v,bjCoins);document.getElementById('bjBD').textContent='Bet: $'+bjBet;}
+function bjShuffle(){bjDeck=[];suits.forEach(s=>ranks.forEach(r=>bjDeck.push({s,r})));bjDeck.sort(()=>Math.random()-0.5);}
+function bjVal(cards){let v=0,a=0;cards.forEach(c=>{if(c.r==='A'){v+=11;a++;}else if(['J','Q','K'].includes(c.r))v+=10;else v+=parseInt(c.r);});while(v>21&&a){v-=10;a--;}return v;}
+function bjCard(c,hide=false){const d=document.createElement('div');d.className='card '+(['♥','♦'].includes(c.s)?'red':'blk');d.textContent=hide?'🂠':c.r+c.s;if(hide){d.style.background='#1a1a6a';d.style.color='#fff';d.style.fontSize='28px';}return d;}
+function bjRender(hideD=false){
+  ['bjDH','bjPH'].forEach(id=>document.getElementById(id).innerHTML='');
+  bjD.forEach((c,i)=>document.getElementById('bjDH').appendChild(bjCard(c,hideD&&i===1)));
+  bjP.forEach(c=>document.getElementById('bjPH').appendChild(bjCard(c)));
+  document.getElementById('bjPV').textContent=bjVal(bjP);
+}
+function bjDeal(){
+  if(!bjBet){notify('Place a bet first!','🃏');return;}
+  bjShuffle();bjP=[bjDeck.pop(),bjDeck.pop()];bjD=[bjDeck.pop(),bjDeck.pop()];bjPh='play';bjRender(true);
+  document.getElementById('bjDB').style.display='none';document.getElementById('bjHB').style.display='';document.getElementById('bjSB').style.display='';
+  if(bjVal(bjP)===21)bjEnd();
+}
+function bjHit(){bjP.push(bjDeck.pop());bjRender(true);if(bjVal(bjP)>21)bjEnd();}
+function bjStand(){while(bjVal(bjD)<17)bjD.push(bjDeck.pop());bjEnd();}
+function bjEnd(){
+  bjRender(false);const pv=bjVal(bjP),dv=bjVal(bjD);
+  let msg='',win=0;
+  const el=document.getElementById('bjMsg');
+  if(pv>21){msg='💀 Bust!';el.style.color='var(--red)';}
+  else if(dv>21||pv>dv){msg='🏆 You win! +$'+bjBet;win=bjBet*2;el.style.color='var(--green)';}
+  else if(pv===dv){msg='🤝 Push!';win=bjBet;el.style.color='var(--gold)';}
+  else{msg='😞 Dealer wins.';el.style.color='var(--red)';}
+  bjCoins+=win;document.getElementById('bjC').textContent=bjCoins;el.textContent=msg;
+  bjBet=0;bjPh='bet';document.getElementById('bjBD').textContent='Bet: $0';
+  document.getElementById('bjDB').style.display='';document.getElementById('bjHB').style.display='none';document.getElementById('bjSB').style.display='none';
+  notify(msg,'🃏 Blackjack');
+}
+
+// ═══════════════════════════════════════════════
+// MEMORY MATCH
+// ═══════════════════════════════════════════════
+let memCards,memFlipped,memMatched,memLock;
+const memEmojis=['🏀','🎮','🎵','🌟','🎨','🏆','🔥','💎'];
+function memInit(){
+  const b=document.getElementById('g-mem');
+  memCards=[...memEmojis,...memEmojis].sort(()=>Math.random()-0.5).map((e,i)=>({id:i,e,shown:false,matched:false}));
+  memFlipped=[];memMatched=0;memLock=false;
+  b.innerHTML=`<div id="memS" style="font-family:'Orbitron';font-size:12px;color:var(--gold)">Find all pairs!</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px" id="memG"></div><button class="gbtn" onclick="memInit()" style="margin-top:4px">🔄 New Game</button>`;
+  memRender();
+}
+function memRender(){
+  const g=document.getElementById('memG');g.innerHTML='';
+  memCards.forEach(c=>{
+    const d=document.createElement('div');d.className='mc'+(c.matched?' mt':c.shown?' sh':'');
+    d.textContent=c.shown||c.matched?c.e:'';
+    if(!c.shown&&!c.matched)d.onclick=()=>memFlip(c.id);
+    g.appendChild(d);
+  });
+}
+function memFlip(id){
+  if(memLock)return;const card=memCards[id];if(card.shown||card.matched)return;
+  card.shown=true;memFlipped.push(id);memRender();
+  if(memFlipped.length===2){
+    memLock=true;const[a,bn]=memFlipped;
+    if(memCards[a].e===memCards[bn].e){memCards[a].matched=memCards[bn].matched=true;memFlipped=[];memMatched++;memLock=false;memRender();if(memMatched===8){document.getElementById('memS').textContent='🏆 You win!';notify('Memory cleared!','🧠');}}
+    else setTimeout(()=>{memCards[a].shown=memCards[bn].shown=false;memFlipped=[];memLock=false;memRender();},850);
+  }
+}
+
+// ═══════════════════════════════════════════════
+// PONG
+// ═══════════════════════════════════════════════
+let pRaf=null;
+function pInit(){
+  const b=document.getElementById('g-pong');
+  b.innerHTML=`<div style="font-size:10px;color:var(--dim)">W/S = Left | ↑/↓ = Right</div><canvas id="pCv" width="450" height="295" style="border:2px solid var(--border);border-radius:8px;background:#0a0a14"></canvas><button class="gbtn" onclick="pStart()">▶ Start / Restart</button>`;
+}
+function pStart(){
+  if(pRaf)cancelAnimationFrame(pRaf);
+  const cv=document.getElementById('pCv');if(!cv)return;
+  const ctx=cv.getContext('2d');const W=450,H=295,PW=10,PH=65,BS=5;
+  let lp={y:H/2-PH/2,s:0},rp={y:H/2-PH/2,s:0};
+  let ball={x:W/2,y:H/2,vx:BS*(Math.random()>0.5?1:-1),vy:(Math.random()-0.5)*6};
+  const K={};document.addEventListener('keydown',e=>K[e.key]=true);document.addEventListener('keyup',e=>delete K[e.key]);
+  function loop(){
+    ctx.fillStyle='#0a0a14';ctx.fillRect(0,0,W,H);
+    ctx.setLineDash([8,8]);ctx.strokeStyle='rgba(255,255,255,0.12)';ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
+    if(K['w']&&lp.y>0)lp.y-=4;if(K['s']&&lp.y<H-PH)lp.y+=4;
+    if(K['ArrowUp']&&rp.y>0)rp.y-=4;if(K['ArrowDown']&&rp.y<H-PH)rp.y+=4;
+    ball.x+=ball.vx;ball.y+=ball.vy;
+    if(ball.y<=0||ball.y>=H)ball.vy*=-1;
+    if(ball.x<=PW+10&&ball.y>lp.y&&ball.y<lp.y+PH){ball.vx=Math.abs(ball.vx)*1.06;ball.vy+=((ball.y-lp.y-PH/2)/PH)*4;}
+    if(ball.x>=W-PW-10&&ball.y>rp.y&&ball.y<rp.y+PH){ball.vx=-Math.abs(ball.vx)*1.06;ball.vy+=((ball.y-rp.y-PH/2)/PH)*4;}
+    if(ball.x<0){rp.s++;reset();}if(ball.x>W){lp.s++;reset();}
+    function reset(){ball={x:W/2,y:H/2,vx:BS*(Math.random()>0.5?1:-1),vy:(Math.random()-0.5)*6};}
+    ctx.fillStyle='#fff';ctx.fillRect(5,lp.y,PW,PH);ctx.fillRect(W-PW-5,rp.y,PW,PH);
+    ctx.beginPath();ctx.arc(ball.x,ball.y,8,0,Math.PI*2);ctx.fillStyle='#f5a623';ctx.fill();
+    ctx.fillStyle='#f5a623';ctx.font='bold 18px Orbitron,sans-serif';ctx.textAlign='center';ctx.fillText(lp.s+' : '+rp.s,W/2,24);
+    pRaf=requestAnimationFrame(loop);
+  }
+  loop();
+}
+function pStop(){if(pRaf){cancelAnimationFrame(pRaf);pRaf=null;}}
+
+// ═══════════════════════════════════════════════
+// 2048
+// ═══════════════════════════════════════════════
+let g48,s48;
+function g2048Init(){
+  g48=Array(4).fill(null).map(()=>Array(4).fill(0));s48=0;
+  add48();add48();
+  const b=document.getElementById('g-2048');
+  b.innerHTML=`<div style="display:flex;justify-content:space-between;width:100%;align-items:center"><div style="font-family:'Orbitron';font-size:12px;color:var(--gold)">2048</div><div style="font-family:'Orbitron';font-size:11px;color:var(--dim)">Score: <span id="s48" style="color:var(--gold)">0</span></div></div><div style="font-size:10px;color:var(--dim)">Arrow keys / WASD</div><div id="g48g" style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:rgba(0,0,0,0.38);padding:9px;border-radius:10px;border:1px solid var(--border);width:100%"></div><button class="gbtn" onclick="g2048Init()" style="margin-top:4px">🔄 New</button>`;
+  r48();
+  document.addEventListener('keydown',h48);
+}
+function h48(e){if(!document.getElementById('win-2048').classList.contains('show'))return;const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r'};if(m[e.key]){e.preventDefault();mv48(m[e.key]);}}
+function add48(){const em=[];g48.forEach((row,r)=>row.forEach((v,c)=>{if(!v)em.push([r,c]);}));if(!em.length)return;const[r,c]=em[Math.floor(Math.random()*em.length)];g48[r][c]=Math.random()<0.88?2:4;}
+function mv48(dir){
+  let moved=false;
+  const rotR=g=>g[0].map((_,i)=>g.map(r=>r[i]).reverse());
+  const rotL=g=>g[0].map((_,i)=>g.map(r=>r[r.length-1-i]));
+  let g=g48.map(r=>[...r]);
+  if(dir==='u')g=rotR(g);else if(dir==='d')g=rotL(g);else if(dir==='r')g=g.map(r=>[...r].reverse());
+  g=g.map(row=>{
+    const v=row.filter(x=>x);const m=[];
+    for(let i=0;i<v.length;i++){if(v[i]===v[i+1]){m.push(v[i]*2);s48+=v[i]*2;i++;}else m.push(v[i]);}
+    const nr=[...m,...Array(4-m.length).fill(0)];
+    if(nr.join()!==row.join())moved=true;return nr;
+  });
+  if(dir==='u')g=rotL(g);else if(dir==='d')g=rotR(g);else if(dir==='r')g=g.map(r=>[...r].reverse());
+  if(moved){g48=g;add48();r48();}
+}
+const tC={'2':'#eee4da','4':'#ede0c8','8':'#f2b179','16':'#f59563','32':'#f67c5f','64':'#f65e3b','128':'#edcf72','256':'#edcc61','512':'#edc850','1024':'#edc53f','2048':'#edc22e'};
+function r48(){
+  const el=document.getElementById('s48');if(el)el.textContent=s48;
+  const g=document.getElementById('g48g');if(!g)return;g.innerHTML='';
+  g48.forEach(row=>row.forEach(v=>{
+    const d=document.createElement('div');d.className='t48';
+    d.style.background=tC[v]||'#3d3a33';d.style.color=v>4?'#f9f6f2':'#776e65';
+    d.style.fontSize=v>=1024?'13px':v>=100?'15px':'18px';d.textContent=v||'';
+    g.appendChild(d);
+  }));
+}
+
+// ═══════════════════════════════════════════════
+// MINESWEEPER
+// ═══════════════════════════════════════════════
+let mnG,mnR,mnF,mnOver;
+function mineInit(){
+  const R=8,C=8,M=10;mnG=Array(R).fill(null).map(()=>Array(C).fill(0));mnR=Array(R).fill(null).map(()=>Array(C).fill(false));mnF=Array(R).fill(null).map(()=>Array(C).fill(false));mnOver=false;
+  let pl=0;while(pl<M){const r=Math.floor(Math.random()*R),c=Math.floor(Math.random()*C);if(mnG[r][c]!==-1){mnG[r][c]=-1;pl++;}}
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(mnG[r][c]!==-1){let n=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const nr=r+dr,nc=c+dc;if(nr>=0&&nr<R&&nc>=0&&nc<C&&mnG[nr][nc]===-1)n++;}mnG[r][c]=n;}
+  const b=document.getElementById('g-mine');
+  b.innerHTML=`<div style="display:flex;justify-content:space-between;width:100%;align-items:center"><div style="font-family:'Orbitron';font-size:11px;color:var(--gold)">💣 MINESWEEPER</div><div style="font-size:10px;color:var(--dim)">Right-click = Flag</div></div><div id="mnGrid" style="display:grid;grid-template-columns:repeat(${C},1fr);gap:3px;width:100%"></div><div id="mnMsg" style="font-family:'Orbitron';font-size:12px;min-height:17px;text-align:center"></div><button class="gbtn" onclick="mineInit()" style="margin-top:4px">🔄 New Game</button>`;
+  mnDraw(R,C);
+}
+function mnDraw(R,C){
+  const g=document.getElementById('mnGrid');g.innerHTML='';
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+    const cell=document.createElement('div');cell.className='mnc';
+    if(mnR[r][c]){cell.classList.add('rev');const v=mnG[r][c];cell.textContent=v===-1?'💣':v||'';const clr=['','#3498db','#2ecc71','#e74c3c','#9b59b6','#e67e22','#1abc9c','#e74c3c','#7f8c8d'];if(v>0)cell.style.color=clr[v];}
+    else if(mnF[r][c])cell.textContent='🚩';
+    else if(!mnOver){cell.onclick=()=>mnRev(r,c,R,C);cell.oncontextmenu=e=>{e.preventDefault();mnF[r][c]=!mnF[r][c];mnDraw(R,C);};}
+    g.appendChild(cell);
+  }
+}
+function mnRev(r,c,R,C){
+  if(mnOver||mnR[r][c]||mnF[r][c])return;mnR[r][c]=true;
+  if(mnG[r][c]===-1){mnOver=true;for(let i=0;i<R;i++)for(let j=0;j<C;j++)if(mnG[i][j]===-1)mnR[i][j]=true;mnDraw(R,C);document.getElementById('mnMsg').textContent='💥 BOOM!';document.getElementById('mnMsg').style.color='var(--red)';notify('Boom! Hit a mine!','💣');return;}
+  if(mnG[r][c]===0)for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const nr=r+dr,nc=c+dc;if(nr>=0&&nr<R&&nc>=0&&nc<C&&!mnR[nr][nc])mnRev(nr,nc,R,C);}
+  mnDraw(R,C);
+  let win=true;for(let i=0;i<R;i++)for(let j=0;j<C;j++)if(mnG[i][j]!==-1&&!mnR[i][j])win=false;
+  if(win){document.getElementById('mnMsg').textContent='🏆 You Win!';document.getElementById('mnMsg').style.color='var(--green)';notify('Minesweeper cleared!','💣');}
+}
+
+// ═══════════════════════════════════════════════
+// DICE GAMBLE
+// ═══════════════════════════════════════════════
+let dCoins=1000;const dFaces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+function diceInit(){
+  const b=document.getElementById('g-dice');
+  b.innerHTML=`<div style="font-family:'Orbitron';font-size:13px;color:var(--gold)">🎲 DICE GAMBLE</div>
+  <div style="font-size:12px;color:var(--dim)">Coins: <span id="dC" style="color:var(--gold);font-family:'Orbitron'">${dCoins}</span></div>
+  <div style="display:flex;gap:18px;font-size:56px" id="dDisp"><span>⚃</span><span>⚃</span></div>
+  <div id="dMsg" style="font-size:12px;color:var(--dim);min-height:19px;text-align:center"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+    <button onclick="dRoll('higher')" style="padding:6px 13px;background:rgba(46,204,113,0.2);border:1px solid rgba(46,204,113,0.5);border-radius:6px;color:var(--green);cursor:pointer;font-size:11px">📈 Higher</button>
+    <button onclick="dRoll('same')" style="padding:6px 13px;background:rgba(245,166,35,0.18);border:1px solid var(--border);border-radius:6px;color:var(--gold);cursor:pointer;font-size:11px">= Same (5x)</button>
+    <button onclick="dRoll('lower')" style="padding:6px 13px;background:rgba(231,76,60,0.2);border:1px solid rgba(231,76,60,0.5);border-radius:6px;color:var(--red);cursor:pointer;font-size:11px">📉 Lower</button>
+  </div>
+  <div style="font-size:10px;color:var(--dim);text-align:center">Bet 50 coins each roll</div>`;
+}
+function dRoll(pred){
+  const bet=50;if(dCoins<bet){notify('Not enough coins!','🎲');return;}
+  dCoins-=bet;
+  const d1=Math.floor(Math.random()*6)+1,d2=Math.floor(Math.random()*6)+1;
+  const disp=document.getElementById('dDisp');let f=0;
+  const iv=setInterval(()=>{disp.innerHTML=`<span>${dFaces[Math.floor(Math.random()*6)]}</span><span>${dFaces[Math.floor(Math.random()*6)]}</span>`;if(++f>10){clearInterval(iv);disp.innerHTML=`<span>${dFaces[d1-1]}</span><span>${dFaces[d2-1]}</span>`;
+    const ok=(pred==='higher'&&d2>d1)||(pred==='lower'&&d2<d1)||(pred==='same'&&d2===d1);
+    const mult=pred==='same'?5:2;let msg;
+    if(ok){const win=bet*mult;dCoins+=win;msg=`✅ Correct! +${win}!`;}else msg='❌ Wrong! -50.';
+    dCoins=Math.max(0,dCoins);document.getElementById('dC').textContent=dCoins;document.getElementById('dMsg').textContent=msg;notify(msg,'🎲 Dice');
+  }},80);
+}
+
+// ═══════════════════════════════════════════════
+// ROULETTE
+// ═══════════════════════════════════════════════
+let rCoins=1000,rSpinning=false;
+function rouInit(){
+  const b=document.getElementById('g-rou');
+  b.innerHTML=`<div style="font-family:'Orbitron';font-size:12px;color:var(--gold)">🎡 ROULETTE</div>
+  <div style="font-size:12px;color:var(--dim)">Chips: <span id="rC" style="color:var(--gold);font-family:'Orbitron'">${rCoins}</span></div>
+  <div id="rWheel" style="width:110px;height:110px;border-radius:50%;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:32px;background:conic-gradient(#e74c3c 0% 50%,#111 50% 100%);transition:transform 2s cubic-bezier(0.18,0,0,1)">🎡</div>
+  <div id="rRes" style="font-family:'Orbitron';font-size:16px;color:var(--gold);min-height:25px"></div>
+  <div id="rMsg" style="font-size:12px;color:var(--dim);min-height:17px;text-align:center"></div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center">
+    <button onclick="rBet('red',25)" style="padding:6px 12px;background:rgba(231,76,60,0.28);border:1px solid var(--red);border-radius:6px;color:#fff;cursor:pointer;font-size:11px">🔴 Red $25</button>
+    <button onclick="rBet('black',25)" style="padding:6px 12px;background:rgba(0,0,0,0.5);border:1px solid #555;border-radius:6px;color:#fff;cursor:pointer;font-size:11px">⚫ Black $25</button>
+    <button onclick="rBet('green',50)" style="padding:6px 12px;background:rgba(46,204,113,0.28);border:1px solid var(--green);border-radius:6px;color:#fff;cursor:pointer;font-size:11px">🟢 Green $50</button>
+    <button onclick="rBet('odd',25)" style="padding:6px 12px;background:rgba(52,152,219,0.28);border:1px solid var(--blue);border-radius:6px;color:#fff;cursor:pointer;font-size:11px">Odd $25</button>
+    <button onclick="rBet('even',25)" style="padding:6px 12px;background:rgba(155,89,182,0.28);border:1px solid #9b59b6;border-radius:6px;color:#fff;cursor:pointer;font-size:11px">Even $25</button>
+  </div>`;
+}
+function rBet(bet,amount){
+  if(rSpinning){notify('Wait!','🎡');return;}if(rCoins<amount){notify('Not enough!','🎡');return;}
+  rCoins-=amount;rSpinning=true;
+  document.getElementById('rWheel').style.transform=`rotate(${720+Math.random()*720}deg)`;
+  setTimeout(()=>{
+    const num=Math.floor(Math.random()*37);
+    const isRed=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(num);
+    const isGreen=num===0;const isBlack=!isRed&&!isGreen;
+    const clr=isGreen?'🟢':isRed?'🔴':'⚫';
+    document.getElementById('rRes').textContent=`${clr} ${num}`;
+    let win=0,msg='';
+    if(bet==='red'&&isRed){win=amount*2;msg='🔴 Win! +$'+win;}
+    else if(bet==='black'&&isBlack){win=amount*2;msg='⚫ Win! +$'+win;}
+    else if(bet==='green'&&isGreen){win=amount*14;msg='🟢 JACKPOT +$'+win;}
+    else if(bet==='odd'&&num%2!==0&&num!==0){win=amount*2;msg='Odd wins! +$'+win;}
+    else if(bet==='even'&&num%2===0&&num!==0){win=amount*2;msg='Even wins! +$'+win;}
+    else msg='😞 Lost $'+amount;
+    rCoins+=win;document.getElementById('rC').textContent=rCoins;
+    document.getElementById('rMsg').textContent=msg;rSpinning=false;notify(msg,'🎡 Roulette');
+  },2150);
+}
+
+// ═══════════════════════════════════════════════
+// COIN FLIP
+// ═══════════════════════════════════════════════
+let coinCoins=1000;
+function coinInit(){
+  const b=document.getElementById('g-coin');
+  b.innerHTML=`<div style="font-family:'Orbitron';font-size:13px;color:var(--gold)">🪙 COIN FLIP</div>
+  <div style="font-size:12px;color:var(--dim)">Coins: <span id="coinC" style="color:var(--gold);font-family:'Orbitron'">${coinCoins}</span></div>
+  <div id="coinD" style="font-size:72px;transition:all 0.2s">🪙</div>
+  <div id="coinR" style="font-family:'Orbitron';font-size:13px;min-height:20px"></div>
+  <div id="coinM" style="font-size:11px;color:var(--dim);min-height:17px"></div>
+  <div style="display:flex;gap:12px">
+    <button onclick="coinFlip('heads')" style="padding:9px 18px;background:rgba(245,166,35,0.18);border:2px solid var(--gold);border-radius:8px;color:var(--gold);cursor:pointer;font-family:'Orbitron';font-size:11px">👑 HEADS</button>
+    <button onclick="coinFlip('tails')" style="padding:9px 18px;background:rgba(90,45,138,0.18);border:2px solid var(--purple);border-radius:8px;color:var(--purple);cursor:pointer;font-family:'Orbitron';font-size:11px">🐦 TAILS</button>
+  </div>
+  <div style="font-size:10px;color:var(--dim)">Bet 50 coins. Win = 2x payout</div>`;
+}
+function coinFlip(pick){
+  const bet=50;if(coinCoins<bet){notify('Need coins!','🪙');return;}
+  coinCoins-=bet;const d=document.getElementById('coinD');
+  let f=0;const iv=setInterval(()=>{d.textContent=f%2?'⭕':'🪙';f++;},75);
+  setTimeout(()=>{
+    clearInterval(iv);const result=Math.random()>0.5?'heads':'tails';
+    d.textContent=result==='heads'?'👑':'🐦';
+    const win=pick===result;let msg=win?'✅ Win! +100':'❌ Lost $50.';
+    if(win)coinCoins+=bet*2;coinCoins=Math.max(0,coinCoins);
+    document.getElementById('coinC').textContent=coinCoins;
+    document.getElementById('coinR').textContent=result.toUpperCase();document.getElementById('coinR').style.color=win?'var(--green)':'var(--red)';
+    document.getElementById('coinM').textContent=msg;notify(msg,'🪙 Coin Flip');
+  },1100);
+}
+
+// ═══════════════════════════════════════════════
+// HORSE RACE
+// ═══════════════════════════════════════════════
+let hCoins=1000,hRunning=false;
+function horseInit(){
+  const b=document.getElementById('g-horse');
+  const horses=['🐎 Thunder','🐴 Lightning','🦄 Unicorn','🐎 Mamba'];const odds=[2,3,4,5];
+  b.innerHTML=`<div style="font-family:'Orbitron';font-size:12px;color:var(--gold);text-align:center">🐎 HORSE RACE</div>
+  <div style="font-size:12px;color:var(--dim);text-align:center">Coins: <span id="hC" style="color:var(--gold);font-family:'Orbitron'">${hCoins}</span></div>
+  <div id="rTrack" style="display:flex;flex-direction:column;gap:6px;background:rgba(0,60,0,0.18);border:1px solid var(--border);border-radius:8px;padding:10px">
+    ${horses.map((h,i)=>`<div style="display:flex;align-items:center;gap:6px"><span style="font-size:13px;width:95px;flex-shrink:0">${h}</span><div style="flex:1;height:20px;background:rgba(0,0,0,0.3);border-radius:4px;overflow:hidden"><div id="h${i}" style="height:100%;width:0%;background:${['#f5a623','#3498db','#e74c3c','#2ecc71'][i]};border-radius:4px;transition:width 0.08s"></div></div><span style="font-size:10px;color:var(--gold);width:28px;flex-shrink:0">${odds[i]}x</span></div>`).join('')}
+  </div>
+  <div id="hMsg" style="font-family:'Orbitron';font-size:11px;color:var(--dim);min-height:17px;text-align:center"></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+    ${horses.map((h,i)=>`<button onclick="hBet(${i},${odds[i]})" style="padding:5px 10px;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:6px;color:var(--text);cursor:pointer;font-size:11px">${h.split(' ')[1]} (${odds[i]}x)</button>`).join('')}
+  </div>
+  <div style="font-size:10px;color:var(--dim);text-align:center">Bet 50 coins per horse</div>`;
+}
+function hBet(pick,odds){
+  if(hRunning){notify('Race running!','🐎');return;}if(hCoins<50){notify('Not enough!','🐎');return;}
+  hCoins-=50;hRunning=true;const pos=Array(4).fill(0);
+  const iv=setInterval(()=>{
+    pos.forEach((p,i)=>{pos[i]=Math.min(100,p+Math.random()*5+0.5);const el=document.getElementById('h'+i);if(el)el.style.width=pos[i]+'%';});
+    const done=pos.findIndex(p=>p>=100);
+    if(done!==-1){clearInterval(iv);hRunning=false;
+      const horses=['Thunder','Lightning','Unicorn','Mamba'];let msg,win=0;
+      if(done===pick){win=50*odds;msg=`🏆 ${horses[done]} wins! +${win}!`;hCoins+=win;}else msg=`😞 ${horses[done]} won. -50.`;
+      hCoins=Math.max(0,hCoins);document.getElementById('hC').textContent=hCoins;document.getElementById('hMsg').textContent=msg;notify(msg,'🐎 Horse Race');
+    }
+  },55);
+}
+
+// ═══════════════════════════════════════════════
+// TRIVIA QUIZ
+// ═══════════════════════════════════════════════
+const qBank=[
+  {q:'What jersey number did Kobe Bryant wear in his later career?',a:'24',o:['8','24','33','23']},
+  {q:'What is the capital of Georgia (the country)?',a:'Tbilisi',o:['Batumi','Kutaisi','Tbilisi','Rustavi']},
+  {q:'In Brawl Stars, what tier is above A?',a:'S',o:['A+','SS','S','AAA']},
+  {q:'What language runs natively in web browsers?',a:'JavaScript',o:['Python','Java','JavaScript','Ruby']},
+  {q:'What does HTML stand for?',a:'HyperText Markup Language',o:['HyperText Markup Language','High Tech Modern Layout','Hyper Transfer Media Language','Home Tool Markup Language']},
+  {q:'How many players per team are on a basketball court?',a:'5',o:['4','5','6','7']},
+  {q:'What is 12 × 12?',a:'144',o:['124','144','148','136']},
+  {q:'Who founded Microsoft?',a:'Bill Gates',o:['Steve Jobs','Elon Musk','Bill Gates','Jeff Bezos']},
+  {q:'What color is the GitHub mascot (Octocat)?',a:'Gray/White',o:['Blue','Gray/White','Black','Orange']},
+  {q:'What does CPU stand for?',a:'Central Processing Unit',o:['Central Processing Unit','Computer Power Utility','Core Processing Unit','Composite Power Unit']},
+];
+let qIdx,qScore,qAnswered,qQ;
+function quizInit(){qIdx=0;qScore=0;qQ=[...qBank].sort(()=>Math.random()-0.5).slice(0,7);qRender();}
+function qRender(){
+  const b=document.getElementById('g-quiz');
+  if(qIdx>=qQ.length){b.innerHTML=`<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center"><div style="font-family:'Orbitron';font-size:13px;color:var(--gold)">Quiz Done!</div><div style="font-size:44px">${qScore>=5?'🏆':'👏'}</div><div style="font-family:'Orbitron';font-size:22px;color:var(--gold)">${qScore}/${qQ.length}</div><button class="gbtn" onclick="quizInit()">🔄 Play Again</button></div>`;notify('Quiz: '+qScore+'/'+qQ.length,'🧠');return;}
+  const q=qQ[qIdx];qAnswered=false;
+  b.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:10px;color:var(--dim)">Q${qIdx+1}/${qQ.length}</div><div style="font-family:'Orbitron';font-size:11px;color:var(--gold)">Score: ${qScore}</div></div>
+  <div style="background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;color:var(--text);line-height:1.5">${q.q}</div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    ${q.o.map(opt=>`<button onclick="qAns('${opt.replace(/'/g,"\\'")}','${q.a.replace(/'/g,"\\'")}')" style="padding:8px 13px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:7px;color:var(--text);cursor:pointer;text-align:left;font-size:12px;transition:all 0.18s" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="if(!this.dataset.answered)this.style.background='rgba(255,255,255,0.05)'">${opt}</button>`).join('')}
+  </div>`;
+}
+function qAns(ans,correct){
+  if(qAnswered)return;qAnswered=true;
+  document.querySelectorAll('#g-quiz button:not(.gbtn)').forEach(b=>{b.dataset.answered='1';if(b.textContent===correct)b.style.background='rgba(46,204,113,0.3)';else if(b.textContent===ans)b.style.background='rgba(231,76,60,0.3)';});
+  if(ans===correct)qScore++;setTimeout(()=>{qIdx++;qRender();},820);
+}
+
+// ═══════════════════════════════════════════════
+// COOKIE CLICKER
+// ═══════════════════════════════════════════════
+let ckCookies=0,ckCps=0,ckUpg={cursor:0,grandma:0,farm:0},ckIv;
+function clickInit(){
+  if(ckIv)clearInterval(ckIv);ckCookies=0;ckCps=0;ckUpg={cursor:0,grandma:0,farm:0};
+  const b=document.getElementById('g-click');
+  b.innerHTML=`<div id="ckCount" style="font-family:'Orbitron';font-size:18px;color:var(--gold)">0 🍪</div>
+  <div id="ckCps" style="font-size:11px;color:var(--dim)">0 per second</div>
+  <div onclick="ckClick()" style="font-size:72px;cursor:pointer;user-select:none;transition:transform 0.08s" onmousedown="this.style.transform='scale(0.88)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">🍪</div>
+  <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+    <button id="ckB1" onclick="ckBuy('cursor')" style="padding:7px 11px;background:rgba(245,166,35,0.1);border:1px solid var(--border);border-radius:7px;color:var(--text);cursor:pointer;text-align:left;font-size:11px">🖱️ Cursor (10🍪) +0.1/s | 0 owned</button>
+    <button id="ckB2" onclick="ckBuy('grandma')" style="padding:7px 11px;background:rgba(245,166,35,0.1);border:1px solid var(--border);border-radius:7px;color:var(--text);cursor:pointer;text-align:left;font-size:11px">👵 Grandma (100🍪) +1/s | 0 owned</button>
+    <button id="ckB3" onclick="ckBuy('farm')" style="padding:7px 11px;background:rgba(245,166,35,0.1);border:1px solid var(--border);border-radius:7px;color:var(--text);cursor:pointer;text-align:left;font-size:11px">🌾 Farm (1000🍪) +10/s | 0 owned</button>
+  </div>`;
+  ckIv=setInterval(()=>{ckCookies+=ckCps;ckUpdate();},1000);
+}
+function ckClick(){ckCookies++;ckUpdate();}
+function ckBuy(t){
+  const costs={cursor:10,grandma:100,farm:1000};const gains={cursor:0.1,grandma:1,farm:10};
+  const cost=Math.ceil(costs[t]*Math.pow(1.15,ckUpg[t]));
+  if(ckCookies<cost){notify('Need '+cost+' 🍪','🍪');return;}
+  ckCookies-=cost;ckCps+=gains[t];ckUpg[t]++;ckUpdate();
+}
+function ckUpdate(){
+  const c=document.getElementById('ckCount');if(c)c.textContent=Math.floor(ckCookies)+' 🍪';
+  const cs=document.getElementById('ckCps');if(cs)cs.textContent=ckCps.toFixed(1)+' per second';
+  const costs={cursor:10,grandma:100,farm:1000};const gains={cursor:0.1,grandma:1,farm:10};const labels={cursor:'🖱️ Cursor',grandma:'👵 Grandma',farm:'🌾 Farm'};
+  ['cursor','grandma','farm'].forEach((t,i)=>{
+    const el=document.getElementById('ckB'+(i+1));if(!el)return;
+    const cost=Math.ceil(costs[t]*Math.pow(1.15,ckUpg[t]));
+    el.textContent=`${labels[t]} (${cost}🍪) +${gains[t]}/s | ${ckUpg[t]} owned`;
+  });
+}
+
+// ═══════════════════════════════════════════════
+// HANGMAN
+// ═══════════════════════════════════════════════
+const hangWords=['JAVASCRIPT','GIORGIOS','BLACKMAMBA','BRAWLSTARS','CALCULATOR','KEYBOARD','MINESWEEPER','TYPESCRIPT','PONGMASTER','SLOTMACHINE'];
+let hangWord,hangG,hangW;
+function hangInit(){hangWord=hangWords[Math.floor(Math.random()*hangWords.length)];hangG=new Set();hangW=0;hangRender();}
+function hangRender(){
+  const b=document.getElementById('g-hang');const max=6;
+  const disp=hangWord.split('').map(c=>hangG.has(c)?c:'_').join(' ');
+  const over=hangW>=max;const won=!hangWord.split('').some(c=>!hangG.has(c));
+  const parts=['😵','🏚','|','/','-','\\'][over?5:hangW]||'🤔';
+  b.innerHTML=`<div style="font-family:'Orbitron';font-size:12px;color:var(--gold)">👾 HANGMAN</div>
+  <div style="font-size:32px">${over?'☠️':won?'🏆':['🤔','😟','😨','😰','😱','🥵'][hangW]||'😵'}</div>
+  <div style="font-size:10px;color:var(--dim)">Wrong: ${hangW}/${max}</div>
+  <div style="font-family:'Share Tech Mono';font-size:18px;letter-spacing:7px;color:var(--gold)">${disp}</div>
+  ${over?`<div style="color:var(--red);font-family:'Orbitron';font-size:11px">Word: ${hangWord}</div>`:''}
+  ${won?`<div style="color:var(--green);font-family:'Orbitron';font-size:12px">🏆 YOU WIN!</div>`:''}
+  ${!over&&!won?`<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:270px">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<button onclick="hangGuess('${c}')" ${hangG.has(c)?'disabled':''} style="width:27px;height:27px;border-radius:5px;cursor:pointer;font-size:11px;font-weight:700;border:1px solid ${hangWord.includes(c)&&hangG.has(c)?'var(--green)':hangG.has(c)?'var(--red)':'var(--border)'};background:${hangWord.includes(c)&&hangG.has(c)?'rgba(46,204,113,0.2)':hangG.has(c)?'rgba(231,76,60,0.18)':'rgba(255,255,255,0.04)'};color:${hangG.has(c)?(hangWord.includes(c)?'var(--green)':'var(--red)'):'var(--text)'}">${c}</button>`).join('')}</div>`:''}
+  <button class="gbtn" onclick="hangInit()">🔄 New Game</button>`;
+}
+function hangGuess(c){if(hangG.has(c))return;hangG.add(c);if(!hangWord.includes(c))hangW++;hangRender();
+  if(hangW>=6)notify('Game over! Word was: '+hangWord,'👾');
+  else if(!hangWord.split('').some(l=>!hangG.has(l)))notify('YOU WIN! 🏆','👾');
+}
+
+const wCities=['Tbilisi','New York','Tokyo','London','Paris','Dubai'];
+const wConds=[{i:'☀️',d:'Sunny',t:28},{i:'⛅',d:'Partly Cloudy',t:22},{i:'🌧️',d:'Rainy',t:16},{i:'❄️',d:'Snowy',t:-3},{i:'🌩️',d:'Thunderstorm',t:18},{i:'🌫️',d:'Foggy',t:12}];
+function weatInit(){
+  const city=wCities[Math.floor(Math.random()*wCities.length)];const cond=wConds[Math.floor(Math.random()*wConds.length)];
+  const b=document.getElementById('g-wea');
+  b.innerHTML=`<div style="font-family:'Orbitron';font-size:13px;color:var(--gold)">${city}</div>
+  <div style="font-size:60px">${cond.i}</div>
+  <div style="font-family:'Orbitron';font-size:44px;color:var(--gold);font-weight:900">${cond.t}°C</div>
+  <div style="font-size:13px;color:var(--dim)">${cond.d}</div>
+  <div style="display:flex;gap:16px">
+    <div style="text-align:center"><div style="font-size:10px;color:var(--dim)">Humidity</div><div style="font-size:13px;color:var(--text)">${40+Math.floor(Math.random()*40)}%</div></div>
+    <div style="text-align:center"><div style="font-size:10px;color:var(--dim)">Wind</div><div style="font-size:13px;color:var(--text)">${5+Math.floor(Math.random()*30)} km/h</div></div>
+  </div>
+  <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center">
+    ${wCities.map(c=>`<button onclick="weatInit()" style="padding:2px 7px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:4px;color:var(--dim);cursor:pointer;font-size:10px">${c}</button>`).join('')}
+  </div>`;
+}
+
+const typeSents=['Kobe Bryant was one of the greatest basketball players of all time','The mamba mentality is about dedication and hard work every single day','GiorgiOS 24 is the most advanced custom operating system ever created','Brawl Stars is an exciting mobile game with many incredible characters','JavaScript is the most popular programming language for web development'];
+let typeStart,typeOn,typeIv;
+function typeInit(){
+  if(typeIv)clearInterval(typeIv);
+  const sent=typeSents[Math.floor(Math.random()*typeSents.length)];
+  const b=document.getElementById('g-type');
+  b.innerHTML=`<div style="font-family:'Orbitron';font-size:12px;color:var(--gold)">⌨️ TYPING TEST</div>
+  <div style="display:flex;gap:16px;text-align:center">
+    <div><div style="font-size:10px;color:var(--dim)">WPM</div><div id="twpm" style="font-family:'Orbitron';font-size:20px;color:var(--gold)">0</div></div>
+    <div><div style="font-size:10px;color:var(--dim)">Acc</div><div id="tacc" style="font-family:'Orbitron';font-size:20px;color:var(--gold)">100%</div></div>
+    <div><div style="font-size:10px;color:var(--dim)">Time</div><div id="ttime" style="font-family:'Orbitron';font-size:20px;color:var(--gold)">60s</div></div>
+  </div>
+  <div style="background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;padding:11px;font-size:13px;color:var(--dim);line-height:1.6">${sent}</div>
+  <textarea id="tinput" style="width:100%;height:75px;background:rgba(0,0,0,0.38);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;padding:9px;resize:none;outline:none;font-family:'Rajdhani'" placeholder="Start typing..." oninput="typeCheck('${sent.replace(/'/g,"\\'")}')"></textarea>
+  <button class="gbtn" onclick="typeInit()">🔄 New Test</button>`;
+  typeStart=null;typeOn=true;
+}
+function typeCheck(target){
+  const inp=document.getElementById('tinput').value;
+  if(!typeStart&&inp.length>0){typeStart=Date.now();let t=60;typeIv=setInterval(()=>{t--;const el=document.getElementById('ttime');if(el)el.textContent=t+'s';else{clearInterval(typeIv);return;}if(t<=0){clearInterval(typeIv);notify('Time up!','⌨️');}},1000);}
+  const correct=inp.split('').filter((c,i)=>c===target[i]).length;
+  const acc=inp.length?Math.round(correct/inp.length*100):100;
+  const elapsed=typeStart?(Date.now()-typeStart)/60000:0;
+  const wpm=elapsed>0?Math.round(inp.split(' ').length/elapsed):0;
+  const tw=document.getElementById('twpm');if(tw)tw.textContent=wpm;
+  const ta=document.getElementById('tacc');if(ta)ta.textContent=acc+'%';
+  if(inp===target){document.getElementById('tinput').style.borderColor='var(--green)';notify('Done! WPM: '+wpm,'⌨️');clearInterval(typeIv);}
+}
+</script>
+</body>
+</html>

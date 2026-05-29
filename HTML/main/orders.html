@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Orders</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0F0A1E;
+      --surface: #1A1130;
+      --card: #231944;
+      --border: rgba(255,255,255,0.08);
+      --text: #F5F3FF;
+      --muted: rgba(245,243,255,0.5);
+      --dim: rgba(245,243,255,0.25);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-blobs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; animation: float 12s ease-in-out infinite; }
+    .blob-1 { width: 500px; height: 500px; background: #7C3AED; top: -100px; left: -150px; animation-delay: 0s; }
+    .blob-2 { width: 400px; height: 400px; background: #EC4899; top: 30%; right: -100px; animation-delay: -4s; }
+    .blob-3 { width: 350px; height: 350px; background: #0D9488; bottom: 0; left: 20%; animation-delay: -8s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .wrapper { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+    .header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 2rem; gap: 1rem; }
+    .eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      background: rgba(124,58,237,0.15); color: #A78BFA;
+      display: inline-block; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px;
+    }
+    h1 { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; line-height: 1.1; }
+    h1 span.grad {
+      background: linear-gradient(135deg, #A78BFA 0%, #F472B6 50%, #34D399 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .count-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 24px; border-radius: 20px;
+      background: linear-gradient(135deg, #7C3AED, #EC4899);
+      font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+      color: #fff; padding: 0 7px; margin-left: 10px; vertical-align: middle;
+    }
+
+    .clear-btn {
+      display: flex; align-items: center; gap: 7px; padding: 10px 18px;
+      border-radius: 12px; border: 1px solid rgba(244,63,94,0.3);
+      background: rgba(244,63,94,0.08); color: #FB7185;
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap; flex-shrink: 0;
+    }
+    .clear-btn:hover { background: rgba(244,63,94,0.18); border-color: rgba(244,63,94,0.5); transform: translateY(-1px); }
+    .clear-btn svg { width: 15px; height: 15px; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+    .stat { border-radius: 16px; padding: 1rem 1.1rem; border: 1px solid var(--border); }
+    .stat-purple { background: rgba(124,58,237,0.12); border-color: rgba(124,58,237,0.25); }
+    .stat-pink   { background: rgba(236,72,153,0.12);  border-color: rgba(236,72,153,0.25); }
+    .stat-teal   { background: rgba(13,148,136,0.12);  border-color: rgba(13,148,136,0.25); }
+    .stat-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .stat-purple .stat-label { color: #A78BFA; }
+    .stat-pink   .stat-label { color: #F9A8D4; }
+    .stat-teal   .stat-label { color: #5EEAD4; }
+    .stat-val { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--text); line-height: 1; }
+
+    .search-wrap { position: relative; margin-bottom: 1rem; }
+    .search-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--dim); pointer-events: none; }
+    .search-wrap input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 16px 12px 42px;
+      font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-wrap input::placeholder { color: var(--dim); }
+    .search-wrap input:focus { border-color: rgba(124,58,237,0.5); box-shadow: 0 0 0 3px rgba(124,58,237,0.1); }
+
+    .status-bar { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--dim); margin-bottom: 1.25rem; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; flex-shrink: 0; animation: pulse 2s ease-in-out infinite; }
+    .status-dot.offline { background: #F87171; animation: none; }
+    .status-dot.loading { background: #FBBF24; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+    .order-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1rem 1.25rem; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 14px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      animation: slideIn 0.3s ease both;
+      position: relative; overflow: hidden;
+    }
+    .order-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; border-radius: 3px 0 0 3px;
+    }
+    .order-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.14); }
+    .order-card:nth-child(6n+1)::before { background: linear-gradient(180deg,#A78BFA,#7C3AED); }
+    .order-card:nth-child(6n+2)::before { background: linear-gradient(180deg,#F472B6,#EC4899); }
+    .order-card:nth-child(6n+3)::before { background: linear-gradient(180deg,#34D399,#0D9488); }
+    .order-card:nth-child(6n+4)::before { background: linear-gradient(180deg,#FBBF24,#D97706); }
+    .order-card:nth-child(6n+5)::before { background: linear-gradient(180deg,#60A5FA,#2563EB); }
+    .order-card:nth-child(6n+6)::before { background: linear-gradient(180deg,#FB923C,#EA580C); }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .order-num {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; flex-shrink: 0;
+    }
+    .order-card:nth-child(6n+1) .order-num { background: rgba(124,58,237,0.2); color: #A78BFA; }
+    .order-card:nth-child(6n+2) .order-num { background: rgba(236,72,153,0.2); color: #F9A8D4; }
+    .order-card:nth-child(6n+3) .order-num { background: rgba(13,148,136,0.2); color: #5EEAD4; }
+    .order-card:nth-child(6n+4) .order-num { background: rgba(217,119,6,0.2);  color: #FCD34D; }
+    .order-card:nth-child(6n+5) .order-num { background: rgba(37,99,235,0.2);  color: #93C5FD; }
+    .order-card:nth-child(6n+6) .order-num { background: rgba(234,88,12,0.2);  color: #FCA573; }
+
+    .order-info { flex: 1; min-width: 0; }
+    .order-email {
+      font-size: 14px; font-weight: 500; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 5px; display: flex; align-items: center; gap: 6px;
+    }
+    .order-email svg { width: 13px; height: 13px; color: var(--dim); flex-shrink: 0; }
+    .order-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px;
+    }
+    .tag svg { width: 11px; height: 11px; }
+    .tag-code { background: rgba(124,58,237,0.15); color: #A78BFA; }
+    .order-time { font-size: 11px; color: var(--dim); white-space: nowrap; flex-shrink: 0; }
+
+    .empty { text-align: center; padding: 4rem 1rem; }
+    .empty-icon {
+      width: 64px; height: 64px; border-radius: 20px;
+      background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2);
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;
+    }
+    .empty-icon svg { width: 28px; height: 28px; color: #A78BFA; }
+    .empty h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .empty p { font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div class="wrapper">
+  <div class="header">
+    <div>
+      <div class="eyebrow">Dashboard</div>
+      <h1>All <span class="grad">Orders</span> <span class="count-badge" id="count-badge">0</span></h1>
+    </div>
+    <button class="clear-btn" onclick="clearOrders()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+      Clear all
+    </button>
+  </div>
+
+  <div class="stats">
+    <div class="stat stat-purple">
+      <div class="stat-label">Total orders</div>
+      <div class="stat-val" id="stat-total">—</div>
+    </div>
+    <div class="stat stat-pink">
+      <div class="stat-label">Unique emails</div>
+      <div class="stat-val" id="stat-emails">—</div>
+    </div>
+    <div class="stat stat-teal">
+      <div class="stat-label">Class codes</div>
+      <div class="stat-val" id="stat-codes">—</div>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="search-input" placeholder="Search by email or class code…" oninput="renderOrders()" />
+  </div>
+
+  <div class="status-bar">
+    <div class="status-dot loading" id="status-dot"></div>
+    <span id="status-text">Connecting to database…</span>
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<!-- Firebase compat SDKs (no bundler needed) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyADDJ3E6LP7eJt--tHfDSDGhak5Sitdj_o",
+    authDomain: "school-snack-1a04a.firebaseapp.com",
+    databaseURL: "https://school-snack-1a04a-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "school-snack-1a04a",
+    storageBucket: "school-snack-1a04a.firebasestorage.app",
+    messagingSenderId: "684488876334",
+    appId: "1:684488876334:web:c920974b41ae07ce679abf"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const ordersRef = db.ref("orders");
+
+  let allOrders = [];
+
+  // Real-time listener — updates instantly when any device adds/removes an order
+  ordersRef.on("value", (snapshot) => {
+    const data = snapshot.val();
+    allOrders = data
+      ? Object.entries(data).map(([id, val]) => ({ id, ...val }))
+      : [];
+    // Newest first
+    allOrders.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    renderOrders();
+    setStatus("live");
+  }, () => setStatus("error"));
+
+  function setStatus(state) {
+    const dot = document.getElementById("status-dot");
+    const txt = document.getElementById("status-text");
+    dot.className = "status-dot";
+    if (state === "live") {
+      txt.textContent = "Live — updates in real time";
+    } else {
+      dot.classList.add("offline");
+      txt.textContent = "Connection error — check your internet";
+    }
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function renderOrders() {
+    const q = (document.getElementById("search-input").value || "").toLowerCase();
+    const filtered = q
+      ? allOrders.filter(o =>
+          (o.email || "").toLowerCase().includes(q) ||
+          (o.classCode || "").toLowerCase().includes(q))
+      : allOrders;
+
+    document.getElementById("count-badge").textContent = allOrders.length;
+    document.getElementById("stat-total").textContent = allOrders.length;
+    document.getElementById("stat-emails").textContent = new Set(allOrders.map(o => o.email)).size;
+    document.getElementById("stat-codes").textContent = new Set(allOrders.map(o => o.classCode)).size;
+
+    const list = document.getElementById("list");
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="empty">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>${q ? "No results found" : "No orders yet"}</h3>
+          <p>${q ? "Try a different search term." : "Orders will appear here in real time."}</p>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map((o, i) => `
+      <div class="order-card">
+        <div class="order-num">#${i + 1}</div>
+        <div class="order-info">
+          <div class="order-email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+            ${esc(o.email || "—")}
+          </div>
+          <div class="order-meta">
+            <span class="tag tag-code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              ${esc(o.classCode || "—")}
+            </span>
+          </div>
+        </div>
+        <div class="order-time">${esc(o.time || "")}</div>
+      </div>
+    `).join("");
+  }
+
+  function clearOrders() {
+    if (confirm("Delete ALL orders from the database? This cannot be undone.")) {
+      ordersRef.remove();
+    }
+  }
+</script>
+</body>
+</html>

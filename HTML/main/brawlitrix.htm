@@ -1,0 +1,1732 @@
+
+        <!DOCTYPE html>
+        <html lang="en">
+            <head>
+                <style>
+                    /* =========================
+   BRAWLYTIX MODERN STYLE
+   ========================= */
+
+:root{
+    --bg:#0b0f1a;
+    --bg2:#12192b;
+    --card:#171f33;
+    --card2:#1e2942;
+    --text:#ffffff;
+    --muted:#b6c2db;
+    --yellow:#ffd84d;
+    --cyan:#32d8ff;
+    --green:#57ff7e;
+    --border:rgba(255,255,255,0.08);
+    --shadow:0 10px 30px rgba(0,0,0,0.35);
+    --radius:22px;
+    --transition:0.25s ease;
+}
+
+/* =========================
+   GLOBAL
+   ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:
+        radial-gradient(circle at top left,#25345e 0%,transparent 30%),
+        radial-gradient(circle at bottom right,#102d4d 0%,transparent 25%),
+        var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+.separator{
+    border:none;
+    height:1px;
+    background:rgba(255,255,255,0.08);
+    margin:55px auto;
+    width:92%;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:999;
+    backdrop-filter:blur(14px);
+    background:rgba(8,12,22,0.72);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:18px 5%;
+}
+
+.logo{
+    width:70px;
+    height:70px;
+    transition:var(--transition);
+}
+
+.logo:hover{
+    transform:scale(1.08) rotate(-3deg);
+}
+
+.nav-links{
+    display:flex;
+    gap:26px;
+    list-style:none;
+    align-items:center;
+}
+
+.nav-links a{
+    font-weight:700;
+    color:#dce7ff;
+    transition:var(--transition);
+    position:relative;
+}
+
+.nav-links a:hover{
+    color:white;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    bottom:-8px;
+    left:0;
+    width:0;
+    height:3px;
+    border-radius:10px;
+    background:var(--cyan);
+    transition:var(--transition);
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.hamburger-menu{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+.bar{
+    width:28px;
+    height:3px;
+    border-radius:10px;
+    background:white;
+    margin:5px 0;
+}
+
+/* =========================
+   HERO
+   ========================= */
+
+.logo-main{
+    display:flex;
+    justify-content:center;
+    margin-top:55px;
+    margin-bottom:30px;
+}
+
+.logo-main img{
+    width:min(600px,90%);
+    filter:drop-shadow(0 0 25px rgba(0,255,255,0.18));
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-12px);}
+}
+
+.intro{
+    max-width:900px;
+    margin:35px auto;
+    text-align:center;
+    font-size:1.2rem;
+    line-height:1.7;
+    color:var(--muted);
+    padding:0 20px;
+}
+
+/* =========================
+   SEARCH
+   ========================= */
+
+#tagForm{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+}
+
+.home-search-label{
+    font-size:1.1rem;
+    font-weight:700;
+}
+
+.input-container{
+    display:flex;
+    align-items:center;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:18px;
+    overflow:hidden;
+    width:min(700px,92%);
+    backdrop-filter:blur(10px);
+    box-shadow:var(--shadow);
+}
+
+.hash{
+    padding:0 18px;
+    font-size:1.3rem;
+    color:var(--yellow);
+    font-weight:900;
+}
+
+#playerInput{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:white;
+    font-size:1rem;
+    padding:20px 0;
+}
+
+#playerInput::placeholder{
+    color:#8ea0c5;
+}
+
+.stats-button{
+    border:none;
+    background:linear-gradient(135deg,#00c8ff,#0077ff);
+    color:white;
+    padding:18px 30px;
+    cursor:pointer;
+    font-weight:800;
+    transition:var(--transition);
+}
+
+.stats-button:hover{
+    filter:brightness(1.15);
+    transform:scale(1.03);
+}
+
+/* =========================
+   TITLES
+   ========================= */
+
+.title-box{
+    text-align:center;
+    margin-bottom:30px;
+    padding:0 20px;
+}
+
+.title-box h1{
+    font-size:clamp(2rem,4vw,3rem);
+    margin-bottom:10px;
+    font-weight:900;
+}
+
+.yellow-text{
+    color:var(--yellow);
+    font-weight:700;
+}
+
+.cyan-text{
+    color:var(--cyan);
+    font-weight:800;
+}
+
+/* =========================
+   GRID
+   ========================= */
+
+.card-grid-2,
+.card-grid-4{
+    width:min(1400px,95%);
+    margin:auto;
+    display:grid;
+    gap:25px;
+}
+
+.card-grid-2{
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+}
+
+.card-grid-4{
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+
+/* =========================
+   CARD
+   ========================= */
+
+.card{
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,0.04),
+            rgba(255,255,255,0.01)
+        ),
+        var(--card);
+
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px;
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.06),
+        transparent
+    );
+    transform:translateX(-100%);
+    transition:0.8s;
+}
+
+.card:hover::before{
+    transform:translateX(100%);
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(50,216,255,0.35);
+    background:var(--card2);
+}
+
+.card h2,
+.card h3{
+    margin-bottom:18px;
+    font-weight:900;
+}
+
+.center{
+    text-align:center;
+}
+
+/* =========================
+   TABLE
+   ========================= */
+
+.table{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.04);
+    border-radius:14px;
+    padding:12px 15px;
+    transition:var(--transition);
+}
+
+.row:hover{
+    background:rgba(255,255,255,0.08);
+}
+
+.row div{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:700;
+}
+
+.row span{
+    background:#202d4d;
+    color:var(--yellow);
+    padding:4px 9px;
+    border-radius:10px;
+    font-size:0.85rem;
+}
+
+/* =========================
+   MODE BRAWLERS
+   ========================= */
+
+.mode-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.mode-brawlers{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+    gap:14px;
+}
+
+.brawler-item{
+    background:rgba(255,255,255,0.04);
+    border-radius:18px;
+    padding:12px;
+    text-align:center;
+    transition:var(--transition);
+}
+
+.brawler-item:hover{
+    transform:translateY(-5px) scale(1.04);
+    background:rgba(255,255,255,0.08);
+}
+
+.brawler-item img{
+    margin:auto;
+}
+
+.rank{
+    font-weight:900;
+    color:var(--yellow);
+    margin-bottom:8px;
+}
+
+.brawler-name{
+    margin-top:8px;
+    font-weight:800;
+}
+
+/* =========================
+   CHARTS
+   ========================= */
+
+.graph-wrapper{
+    width:100%;
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer{
+    margin-top:70px;
+    background:#0a0e17;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-container{
+    width:min(1200px,92%);
+    margin:auto;
+    padding:55px 0;
+    text-align:center;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:18px;
+    margin:25px 0;
+}
+
+.footer-links a{
+    color:#c7d7ff;
+    transition:var(--transition);
+}
+
+.footer-links a:hover{
+    color:var(--cyan);
+}
+
+.footer-socials{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    margin-top:14px;
+}
+
+.footer-socials img{
+    transition:var(--transition);
+}
+
+.footer-socials img:hover{
+    transform:translateY(-5px) scale(1.1);
+}
+
+.footer-aff{
+    margin-top:20px;
+    color:#97a6c8;
+    font-size:0.9rem;
+    line-height:1.6;
+}
+
+/* =========================
+   SUPPORT BAR
+   ========================= */
+
+.support-bar{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:999;
+
+    background:linear-gradient(135deg,#ffcf00,#ff9100);
+    color:#111;
+    padding:16px 22px;
+    border-radius:18px;
+    font-weight:900;
+
+    display:flex;
+    gap:10px;
+    align-items:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    transition:var(--transition);
+}
+
+.support-bar:hover{
+    transform:translateY(-4px) scale(1.03);
+}
+.support-bar2{
+    position:fixed;
+    bottom:80px;
+    right:20px;
+    z-index:999;
+
+    background:linear-gradient(135deg,#ffcf00,#ff9100);
+    color:#111;
+    padding:16px 22px;
+    border-radius:18px;
+    font-weight:900;
+
+    display:flex;
+    gap:10px;
+    align-items:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    transition:var(--transition);
+}
+
+.support-bar2:hover{
+    transform:translateY(-4px) scale(1.03);
+}
+
+/* =========================
+   RECENT PLAYERS
+   ========================= */
+
+.recent-profiles{
+    width:min(1100px,92%);
+    margin:35px auto;
+}
+
+.recent-profiles-list{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+/* =========================
+   ADS
+   ========================= */
+
+.ad-placeholder{
+    width:min(1200px,95%);
+    margin:40px auto;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+/* =========================
+   TOAST
+   ========================= */
+
+.toast{
+    position:fixed;
+    top:30px;
+    right:30px;
+    background:#1de782;
+    color:#08140d;
+    padding:16px 24px;
+    border-radius:14px;
+    font-weight:900;
+    box-shadow:var(--shadow);
+    opacity:0;
+    pointer-events:none;
+    transition:var(--transition);
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media(max-width:900px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hamburger-menu{
+        display:block;
+    }
+
+    .header{
+        padding:14px 20px;
+    }
+
+    .logo{
+        width:58px;
+        height:58px;
+    }
+
+    .input-container{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .stats-button{
+        width:100%;
+    }
+
+    .hash{
+        display:none;
+    }
+
+    #playerInput{
+        padding:18px;
+    }
+
+    .support-bar{
+        left:15px;
+        right:15px;
+        bottom:15px;
+        justify-content:center;
+    }
+}
+.ad-wrapper {
+  position: relative; /* Acts as the anchor for the button */
+  display: inline-block; /* Keeps the wrapper the size of the ad */
+}
+.shop {
+    background: linear-gradient(135deg, #858000, #ffde4e);
+    left: 10px;
+    bottom:50%;
+    color: #111;
+    padding: 16px 22px;
+    border-radius: 18px;
+    font-weight: 900;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: var(--transition);
+}
+
+.ad-container {
+    position: relative;
+    width: 728px;
+    height: 90px;
+    margin: 40px auto;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ad-container iframe,
+.ad-container div {
+    width: 100%;
+    height: 100%;
+}
+
+.ad-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 999;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.ad-button:hover {
+    transform: scale(1.05);
+    background: #ff2e2e;
+}
+</style>
+<body>
+
+<script async src="store.html"></script>
+
+</div>
+
+</body>
+</div>
+
+        <script>
+        window.googletag = window.googletag || { cmd: [] };
+          googletag.cmd.push(function () {
+            googletag.pubads().set("page_url", "http://Brawlytix.com");
+          });
+        </script>
+
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-F0F0N0GVQS"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-F0F0N0GVQS');
+        </script>
+        
+        <link rel="preconnect" href="https://cdn.brawlytix.com" crossorigin>
+        <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+        <link rel="dns-prefetch" href="https://cdn.brawlytix.com">
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="theme-color" content="#000000">
+        <meta name="application-name" content="Brawlytix">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="format-detection" content="telephone=no">
+
+        <meta name="description" content="The most accurate live Brawl Stars analytics, meta tracker, and profile stats. Explore advanced statistics about the best and most used brawlers, detailed game mode insights, and more.">
+        <meta name="author" content="Brawlytix">
+        <meta name="robots" content="index, follow">
+        
+
+        <meta property="og:url" content="https://brawlytix.com">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Brawlytix">
+        <meta property="og:title" content="Brawlytix - Brawl Stars Analytics, Profiles and Stats">
+        <meta property="og:description" content="The most accurate live Brawl Stars analytics, meta tracker, and profile stats. Explore advanced statistics about the best and most used brawlers, detailed game mode insights, and more.">
+        <meta property="og:image" content="https://cdn.brawlytix.com/img/banner.webp">
+
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:site" content="@brawlytix">
+        <meta property="twitter:domain" content="brawlytix.com">
+        <meta property="twitter:url" content="https://brawlytix.com">
+        <meta name="twitter:title" content="Brawlytix - Brawl Stars Analytics, Profiles and Stats">
+        <meta name="twitter:description" content="The most accurate live Brawl Stars analytics, meta tracker, and profile stats. Explore advanced statistics about the best and most used brawlers, detailed game mode insights, and more.">
+        <meta name="twitter:image" content="https://cdn.brawlytix.com/img/banner.webp">
+
+        <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://brawlytix.com/#organization","name":"Brawlytix","url":"https://brawlytix.com","logo":{"@type":"ImageObject","url":"https://cdn.brawlytix.com/img/logo.webp"},"sameAs":["https://x.com/brawlytix","https://www.instagram.com/brawlytix/","https://www.reddit.com/user/Brawlytix/"]},{"@type":"WebSite","@id":"https://brawlytix.com/#website","url":"https://brawlytix.com","name":"Brawlytix","description":"The most accurate live Brawl Stars analytics, meta tracker, and profile stats. Explore advanced statistics about the best and most used brawlers, detailed game mode insights, and more.","publisher":{"@id":"https://brawlytix.com/#organization"}},{"@type":"WebPage","@id":"https://brawlytix.com#webpage","url":"https://brawlytix.com","name":"Brawlytix - Brawl Stars Analytics, Profiles and Stats","description":"The most accurate live Brawl Stars analytics, meta tracker, and profile stats. Explore advanced statistics about the best and most used brawlers, detailed game mode insights, and more.","inLanguage":"en","isPartOf":{"@id":"https://brawlytix.com/#website"},"publisher":{"@id":"https://brawlytix.com/#organization"}}]}</script>
+
+        <title>Brawlytix</title>
+
+        <link rel="canonical" href="https://brawlytix.com">
+        <link rel="stylesheet" href="/css/reset.css?v=4.0.4">
+        <link rel="stylesheet" href="/css/root.css?v=4.0.4">
+        <link rel="stylesheet" href="/css/global.css?v=4.0.4">
+        <link rel="stylesheet" href="/css/bg.css?v=4.0.4">
+        <link rel="stylesheet" href="/css/index.css?v=4.0.4">
+
+        <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+        <link rel="shortcut icon" href="/favicon/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="Brawlytix" />
+        <link rel="manifest" href="/favicon/site.webmanifest" />
+        <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+
+        <link rel="preload" href="https://cdn.brawlytix.com/img/logo_text_trans.webp" as="image" type="image/webp" />
+
+        
+        <script src="/utils/global.js?v=4.0.4" defer></script>
+    
+            </head>
+            
+        <body>
+            <link rel="icon" href="https://cdn.brawlytix.com/img/logo.webp" type="image/png">
+
+            <header class="header">
+            <a href="/"><img class="logo" width="128" height="128" src="https://cdn.brawlytix.com/img/logo.webp" alt="Brawlytix logo" loading="eager" decoding="async"></a>
+                </ul>
+            </nav>
+            <button type="button" class="hamburger-menu" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+            </header>
+            <button type="button" class="overlay" data-overlay="navigation" aria-label="Close navigation menu" aria-hidden="true" tabindex="-1"></button>
+            <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+            <main id="main-content" class="app" tabindex="-1">
+              
+    <div class="logo-main">
+        <img src="https://cdn.brawlytix.com/img/logo_text_trans.webp" alt="Brawlytix Logo" loading="eager" fetchpriority="high" decoding="async">
+    </div>
+
+    <form id="tagForm" action="javascript:void(0);" method="get">
+        <label for="playerInput" class="home-search-label">Search any player by tag:</label>
+        <div class="input-container">
+            <span class="hash">#</span>
+            <input type="text" id="playerInput" placeholder="XXXXXXXXX" required />
+            <button class="stats-button" type="submit" onclick="searchPlayer(); ">Search</button>
+        </div>
+    </form>
+
+    <section id="recentProfilesSection" class="recent-profiles" hidden>
+        <h2>Recently Viewed Players:</h2>
+        <div id="recentProfilesList" class="recent-profiles-list"></div>
+    </section>
+
+    <p class="intro">
+        The most accurate Brawl Stars analytics. Track the meta, discover the best brawlers, view player stats, and climb exclusive leaderboards you won't find anywhere else!
+    </p>
+
+    <hr class="separator">
+
+        <div class="title-box">
+            <h1>Best Brawlers in Brawl Stars</h1>
+            <p class="yellow-text">The data is based on battles recorded in the last 7 days.</p>
+        </div>
+
+        <div class="card-grid-2">
+            <a href="/meta-tracker"><div class="card link lg center">
+                <h2>Best Brawlers Overall</h2>
+                
+            <div class="table">
+                <div class="row" style="padding-bottom: 4px;">
+                    <div>
+                        <span>#</span>
+                        Brawler
+                    </div>
+                    Meta Score
+                </div>
+                
+                <div class="row">
+                    <div>
+                        <span>1</span>
+                        <img width="26" height="26" src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" loading="lazy" decoding="async" alt="Damian">
+                        Damian
+                    </div>
+                    9.9
+                </div>
+            
+                <div class="row">
+                    <div>
+                        <span>2</span>
+                        <img width="26" height="26" src="https://cdn.brawlytix.com/brawlers/borderless/16000039.webp" loading="lazy" decoding="async" alt="Colette">
+                        Colette
+                    </div>
+                    7.9
+                </div>
+            
+                <div class="row">
+                    <div>
+                        <span>3</span>
+                        <img width="26" height="26" src="https://cdn.brawlytix.com/brawlers/borderless/16000050.webp" loading="lazy" decoding="async" alt="Griff">
+                        Griff
+                    </div>
+                    7.6
+                </div>
+            
+                <div class="row">
+                    <div>
+                        <span>4</span>
+                        <img width="26" height="26" src="https://cdn.brawlytix.com/brawlers/borderless/16000043.webp" loading="lazy" decoding="async" alt="Edgar">
+                        Edgar
+                    </div>
+                    7.4
+                </div>
+            
+                <div class="row">
+                    <div>
+                        <span>5</span>
+                        <img width="26" height="26" src="https://cdn.brawlytix.com/brawlers/borderless/16000012.webp" loading="lazy" decoding="async" alt="Crow">
+                        Crow
+                    </div>
+                    7.4
+                </div>
+            
+                <div class="row">
+                    <div>
+                        <span>6</span>
+                        <img width="26" height="26" src="https://cdn.brawlytix.com/brawlers/borderless/16000083.webp" loading="lazy" decoding="async" alt="Clancy">
+                        Clancy
+                    </div>
+                    7.2
+                </div>
+            
+                <div class="row">
+                    <div>
+                        <span>7</span>
+                        <img width="26" height="26" src="https://cdn.brawlytix.com/brawlers/borderless/16000014.webp" loading="lazy" decoding="async" alt="Bo">
+                        Bo
+                    </div>
+                    7.2
+                </div>
+            
+                <div class="row">
+                    <div>
+                        <span>8</span>
+                        <img width="26" height="26" src="https://cdn.brawlytix.com/brawlers/borderless/16000026.webp" loading="lazy" decoding="async" alt="Bibi">
+                        Bibi
+                    </div>
+                    7.2
+                </div>
+            
+                <div class="row">
+                    <div>
+                        <span>9</span>
+                        <img width="26" height="26" src="https://cdn.brawlytix.com/brawlers/borderless/16000063.webp" loading="lazy" decoding="async" alt="Chester">
+                        Chester
+                    </div>
+                    7.1
+                </div>
+            
+                <div class="row">
+                    <div>
+                        <span>10</span>
+                        <img width="26" height="26" src="https://cdn.brawlytix.com/brawlers/borderless/16000011.webp" loading="lazy" decoding="async" alt="Mortis">
+                        Mortis
+                    </div>
+                    7.0
+                </div>
+            
+            </div>
+        
+            </div></a>
+
+            <div class="card lg center">
+                <h2>Most Trending Brawler</h2>
+                
+      <p class="cyan-text">EL PRIMO</p>
+      <p>+1.8 rank/day</p>
+    
+                <div class="graph-wrapper">
+                    <canvas id="trendingChart"
+                        role="img"
+                        aria-label="Chart showing rank history for EL PRIMO"
+                        height="260"
+                        style="width:100%; height:100%; display:block;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        
+    <div class="ad-placeholder" data-ad-placement="Top_Leaderboard">
+      <div id="fuse-top-leaderboard" data-fuse="Top_Leaderboard"></div>
+    </div>
+  
+
+        <hr class="separator">
+
+        <div class="title-box">
+            <h1>Best Brawlers for Each Game Mode</h1>
+            <p class="yellow-text">The data is based on battles recorded in the last 7 days.</p>
+        </div>
+        <div class="card-grid-4">
+            
+    <a href="/meta-tracker/overall/gemGrab"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Gem Grab</h3>
+        <img src="https://cdn.brawlytix.com/modes/48000000.webp" alt="Gem Grab Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">10.0</div>
+                </div>
+            
+                <div class="brawler-item" title="Crow">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000012.webp" alt="Crow" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.7</div>
+                </div>
+            
+                <div class="brawler-item" title="Bo">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000014.webp" alt="Bo" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.7</div>
+                </div>
+            
+                <div class="brawler-item" title="Mortis">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000011.webp" alt="Mortis" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.2</div>
+                </div>
+            
+                <div class="brawler-item" title="Clancy">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000083.webp" alt="Clancy" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.1</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/overall/brawlBall"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Brawl Ball</h3>
+        <img src="https://cdn.brawlytix.com/modes/48000005.webp" alt="Brawl Ball Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">10.0</div>
+                </div>
+            
+                <div class="brawler-item" title="Colette">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000039.webp" alt="Colette" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.0</div>
+                </div>
+            
+                <div class="brawler-item" title="Griff">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000050.webp" alt="Griff" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.8</div>
+                </div>
+            
+                <div class="brawler-item" title="Clancy">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000083.webp" alt="Clancy" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.4</div>
+                </div>
+            
+                <div class="brawler-item" title="Chester">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000063.webp" alt="Chester" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.2</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/overall/heist"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Heist</h3>
+        <img src="https://cdn.brawlytix.com/modes/48000002.webp" alt="Heist Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Mico">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000075.webp" alt="Mico" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">9.9</div>
+                </div>
+            
+                <div class="brawler-item" title="Chuck">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000073.webp" alt="Chuck" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">9.7</div>
+                </div>
+            
+                <div class="brawler-item" title="Colette">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000039.webp" alt="Colette" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">9.1</div>
+                </div>
+            
+                <div class="brawler-item" title="Edgar">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000043.webp" alt="Edgar" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">9.0</div>
+                </div>
+            
+                <div class="brawler-item" title="Nita">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000008.webp" alt="Nita" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.7</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/overall/bounty"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Bounty</h3>
+        <img src="https://cdn.brawlytix.com/modes/48000003.webp" alt="Bounty Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">9.5</div>
+                </div>
+            
+                <div class="brawler-item" title="Najia">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000103.webp" alt="Najia" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">9.2</div>
+                </div>
+            
+                <div class="brawler-item" title="Mortis">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000011.webp" alt="Mortis" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">9.0</div>
+                </div>
+            
+                <div class="brawler-item" title="Nani">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000036.webp" alt="Nani" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.7</div>
+                </div>
+            
+                <div class="brawler-item" title="Leon">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000023.webp" alt="Leon" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.5</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/overall/hotZone"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Hot Zone</h3>
+        <img src="https://cdn.brawlytix.com/modes/48000017.webp" alt="Hot Zone Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">9.4</div>
+                </div>
+            
+                <div class="brawler-item" title="Bibi">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000026.webp" alt="Bibi" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.3</div>
+                </div>
+            
+                <div class="brawler-item" title="Bo">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000014.webp" alt="Bo" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.3</div>
+                </div>
+            
+                <div class="brawler-item" title="Crow">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000012.webp" alt="Crow" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.2</div>
+                </div>
+            
+                <div class="brawler-item" title="Kenji">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000085.webp" alt="Kenji" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.0</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/overall/knockout"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Knockout</h3>
+        <img src="https://cdn.brawlytix.com/modes/48000020.webp" alt="Knockout Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Najia">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000103.webp" alt="Najia" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.5</div>
+                </div>
+            
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.0</div>
+                </div>
+            
+                <div class="brawler-item" title="Edgar">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000043.webp" alt="Edgar" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.6</div>
+                </div>
+            
+                <div class="brawler-item" title="Mandy">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000065.webp" alt="Mandy" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.4</div>
+                </div>
+            
+                <div class="brawler-item" title="Mortis">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000011.webp" alt="Mortis" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.4</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/overall/wipeout"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Wipeout</h3>
+        <img src="https://cdn.brawlytix.com/modes/48000025.webp" alt="Wipeout Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Najia">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000103.webp" alt="Najia" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.0</div>
+                </div>
+            
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.6</div>
+                </div>
+            
+                <div class="brawler-item" title="Pierce">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000099.webp" alt="Pierce" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.6</div>
+                </div>
+            
+                <div class="brawler-item" title="Fang">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000054.webp" alt="Fang" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.5</div>
+                </div>
+            
+                <div class="brawler-item" title="Mandy">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000065.webp" alt="Mandy" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.3</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/showdown"><div class="card link">
+      <div class="mode-header">
+        <h3>Best in Solo Showdown</h3>
+        <img src="https://cdn.brawlytix.com/modes/48000006.webp" alt="Showdown Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">5.6</div>
+                </div>
+            
+                <div class="brawler-item" title="Bull">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000002.webp" alt="Bull" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">5.5</div>
+                </div>
+            
+                <div class="brawler-item" title="Shelly">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000000.webp" alt="Shelly" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">4.3</div>
+                </div>
+            
+                <div class="brawler-item" title="Kit">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000076.webp" alt="Kit" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">4.1</div>
+                </div>
+            
+                <div class="brawler-item" title="Colette">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000039.webp" alt="Colette" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">4.0</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+        </div>
+
+        <hr class="separator">
+
+        <div class="title-box">
+            <h1>Best Brawlers for Each Rank</h1>
+            <p class="yellow-text">The data is based on battles recorded in the last 7 days.</p>
+        </div>
+        <div class="card-grid-4">
+            
+    <a href="/meta-tracker/ranked/bronze/overall"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Bronze</h3>
+        <img src="https://cdn.brawlytix.com/ranked/icon_ranked_bronze.webp" alt="Bronze Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Grom">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000048.webp" alt="Grom" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.3</div>
+                </div>
+            
+                <div class="brawler-item" title="El Primo">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000010.webp" alt="El Primo" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.0</div>
+                </div>
+            
+                <div class="brawler-item" title="Bibi">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000026.webp" alt="Bibi" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">5.6</div>
+                </div>
+            
+                <div class="brawler-item" title="Crow">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000012.webp" alt="Crow" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">5.5</div>
+                </div>
+            
+                <div class="brawler-item" title="Rico">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000004.webp" alt="Rico" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">5.3</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/ranked/silver/overall"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Silver</h3>
+        <img src="https://cdn.brawlytix.com/ranked/icon_ranked_silver.webp" alt="Silver Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Mortis">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000011.webp" alt="Mortis" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.2</div>
+                </div>
+            
+                <div class="brawler-item" title="Bibi">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000026.webp" alt="Bibi" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.1</div>
+                </div>
+            
+                <div class="brawler-item" title="Crow">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000012.webp" alt="Crow" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.1</div>
+                </div>
+            
+                <div class="brawler-item" title="Bo">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000014.webp" alt="Bo" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.7</div>
+                </div>
+            
+                <div class="brawler-item" title="Mina">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000097.webp" alt="Mina" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.7</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/ranked/gold/overall"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Gold</h3>
+        <img src="https://cdn.brawlytix.com/ranked/icon_ranked_gold.webp" alt="Gold Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Bibi">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000026.webp" alt="Bibi" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.9</div>
+                </div>
+            
+                <div class="brawler-item" title="Bo">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000014.webp" alt="Bo" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.5</div>
+                </div>
+            
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.4</div>
+                </div>
+            
+                <div class="brawler-item" title="Edgar">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000043.webp" alt="Edgar" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.0</div>
+                </div>
+            
+                <div class="brawler-item" title="Jessie">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000007.webp" alt="Jessie" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">5.9</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/ranked/diamond/overall"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Diamond</h3>
+        <img src="https://cdn.brawlytix.com/ranked/icon_ranked_diamond.webp" alt="Diamond Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.1</div>
+                </div>
+            
+                <div class="brawler-item" title="Griff">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000050.webp" alt="Griff" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.4</div>
+                </div>
+            
+                <div class="brawler-item" title="Bibi">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000026.webp" alt="Bibi" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.2</div>
+                </div>
+            
+                <div class="brawler-item" title="Bo">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000014.webp" alt="Bo" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.1</div>
+                </div>
+            
+                <div class="brawler-item" title="Tick">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000022.webp" alt="Tick" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.8</div>
+                </div>
+            <link rel="icon" href="https://cdn.brawlytix.com/img/logo.webp" type="image/png">
+
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/ranked/mythic/overall"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Mythic</h3>
+        <img src="https://cdn.brawlytix.com/ranked/icon_ranked_mythic.webp" alt="Mythic Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">9.1</div>
+                </div>
+            
+                <div class="brawler-item" title="Edgar">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000043.webp" alt="Edgar" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.8</div>
+                </div>
+            
+                <div class="brawler-item" title="Bo">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000014.webp" alt="Bo" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.5</div>
+                </div>
+            
+                <div class="brawler-item" title="Bibi">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000026.webp" alt="Bibi" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.3</div>
+                </div>
+            
+                <div class="brawler-item" title="Crow">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000012.webp" alt="Crow" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.3</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/ranked/legendary/overall"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Legendary</h3>
+        <img src="https://cdn.brawlytix.com/ranked/icon_ranked_legendary.webp" alt="Legendary Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Damian">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000104.webp" alt="Damian" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.6</div>
+                </div>
+            
+                <div class="brawler-item" title="Edgar">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000043.webp" alt="Edgar" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.1</div>
+                </div>
+            
+                <div class="brawler-item" title="Crow">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000012.webp" alt="Crow" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.9</div>
+                </div>
+            
+                <div class="brawler-item" title="Mortis">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000011.webp" alt="Mortis" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.6</div>
+                </div>
+            
+                <div class="brawler-item" title="Leon">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000023.webp" alt="Leon" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.5</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/ranked/masters/overall"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Masters</h3>
+        <img src="https://cdn.brawlytix.com/ranked/icon_ranked_masters.webp" alt="Masters Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Crow">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000012.webp" alt="Crow" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.5</div>
+                </div>
+            
+                <div class="brawler-item" title="Edgar">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000043.webp" alt="Edgar" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.2</div>
+                </div>
+            
+                <div class="brawler-item" title="Colette">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000039.webp" alt="Colette" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.2</div>
+                </div>
+            
+                <div class="brawler-item" title="Mortis">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000011.webp" alt="Mortis" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">8.1</div>
+                </div>
+            
+                <div class="brawler-item" title="Colt">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000001.webp" alt="Colt" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.9</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+    <a href="/meta-tracker/ranked/pro/overall"><div class="card link">
+      <div class="mode-header">
+        <h3>Best Brawlers in Pro</h3>
+        <img src="https://cdn.brawlytix.com/ranked/icon_ranked_pro.webp" alt="Pro Icon" loading="lazy" decoding="async" width="26" height="26">
+      </div>
+      <div class="mode-brawlers">
+        
+                <div class="brawler-item" title="Spike">
+                    <div class="rank">#1</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000005.webp" alt="Spike" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.8</div>
+                </div>
+            
+                <div class="brawler-item" title="Kaze">
+                    <div class="rank">#2</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000094.webp" alt="Kaze" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">7.0</div>
+                </div>
+            
+                <div class="brawler-item" title="Colette">
+                    <div class="rank">#3</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000039.webp" alt="Colette" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.4</div>
+                </div>
+            
+                <div class="brawler-item" title="Lumi">
+                    <div class="rank">#4</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000091.webp" alt="Lumi" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">6.3</div>
+                </div>
+            
+                <div class="brawler-item" title="Otis">
+                    <div class="rank">#5</div>
+                    <img src="https://cdn.brawlytix.com/brawlers/borderless/16000059.webp" alt="Otis" loading="lazy" decoding="async" width="56" height="56">
+                    <div class="brawler-name">5.6</div>
+                </div>
+            
+      </div>
+    </div></a>
+  
+        </div>
+        
+    <div class="ad-placeholder" data-ad-placement="Incontent_Leaderboard_1">
+      <div id="fuse-incontent-leaderboard-1" data-fuse="Incontent_Leaderboard_1"></div>
+    </div>
+  
+        
+ 
+    
+              
+    <div class="ad-placeholder" data-ad-placement="Bottom_Leaderboard">
+      <div id="fuse-bottom-leaderboard" data-fuse="Bottom_Leaderboard"></div>
+    </div>
+  
+            </main>
+            
+    
+    <aside class="ad-sidebar ad-sidebar-left" data-ad-placement="Sidebar_LHS" aria-hidden="true">
+      <div id="fuse-sidebar-left" data-fuse="Sidebar_LHS" data-fuse-desktop-only="true"></div>
+    </aside>
+  
+    
+    <aside class="ad-sidebar ad-sidebar-right" data-ad-placement="Sidebar_RHS" aria-hidden="true">
+      <div id="fuse-sidebar-right" data-fuse="Sidebar_RHS" data-fuse-desktop-only="true"></div>
+    </aside>
+  
+  
+
+            <script>
+              (function () {
+                var NAVIGATION_EVENT = 'brawlytix:page-navigation';
+                var DESKTOP_SIDEBAR_QUERY = '(min-width: 1760px)';
+
+                function getFuseTag() {
+                  return window.fusetag || (window.fusetag = { que: [] });
+                }
+
+                function getFuseZones() {
+                  return Array.prototype.slice.call(document.querySelectorAll('[data-fuse]')).filter(function (zone) {
+                    if (!zone.hasAttribute('data-fuse-desktop-only')) return true;
+                    return !!(window.matchMedia && window.matchMedia(DESKTOP_SIDEBAR_QUERY).matches);
+                  });
+                }
+
+                function initPubliftAds() {
+                  var zones = getFuseZones();
+                  if (zones.length === 0) return;
+
+                  zones.forEach(function (zone, index) {
+                    if (!zone.id) {
+                      zone.id = 'fuse-zone-' + index;
+                    }
+                  });
+
+                  var pageKey =
+                    window.location.href +
+                    '::' +
+                    zones
+                      .map(function (zone) {
+                        return zone.id + ':' + zone.getAttribute('data-fuse');
+                      })
+                      .join('|');
+
+                  if (window.__brawlytixPubliftPageKey === pageKey) return;
+                  window.__brawlytixPubliftPageKey = pageKey;
+
+                  var blockingFuseIds = zones
+                    .map(function (zone) {
+                      return zone.getAttribute('data-fuse');
+                    })
+                    .filter(function (value, index, list) {
+                      return value && list.indexOf(value) === index;
+                    });
+
+                  var fusetag = getFuseTag();
+                  fusetag.que.push(function () {
+                    if (typeof fusetag.pageInit === 'function') {
+                      fusetag.pageInit({ blockingFuseIds: blockingFuseIds });
+                    }
+
+                    zones.forEach(function (zone) {
+                      if (typeof fusetag.registerZone === 'function') {
+                        fusetag.registerZone(zone.id);
+                      }
+                    });
+                  });
+                }
+
+                window.BrawlytixAds = window.BrawlytixAds || {};
+                window.BrawlytixAds.refreshPublift = function () {
+                  window.__brawlytixPubliftPageKey = '';
+                  initPubliftAds();
+                };
+
+                if (document.readyState === 'loading') {
+                  document.addEventListener('DOMContentLoaded', initPubliftAds, { once: true });
+                } else {
+                  initPubliftAds();
+                }
+
+                window.addEventListener(NAVIGATION_EVENT, window.BrawlytixAds.refreshPublift);
+              })();
+              function searchPlayer() {
+                    window.location.href = "https://brawlytix.com/player/" + document.getElementById("playerInput").value;              }
+             </script>
+
+            <a href="store.html" class="support-bar" target="_blank" rel="noopener" aria-label="Support us with creator code Chosen" onclick="store.html; return false;">
+                <span>visit store</span><b>page</b>
+            </a>
+            <a href="https://brawlytix.com/leaderboards" class="support-bar2" target="_blank" rel="noopener" aria-label="Support us with creator code Chosen" onclick="searchPlayer(); return false;">
+                <span>leaderboards</span><b>page</b>
+            </a>
+
+    
+        <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9faa2ca9be4c98c9',t:'MTc3ODU5Njc4Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+    
+        </html>

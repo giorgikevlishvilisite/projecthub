@@ -1,0 +1,39 @@
+<style>
+.ad-wrap {
+    position: relative;
+    width: 728px;
+    margin: 20px auto;
+}
+
+/* the button on top of the real ad */
+.ad-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 9999;
+
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ad-btn:hover {
+    background: rgba(255,0,0,0.8);
+}
+</style>
+
+<div class="ad-wrap">
+
+    <!-- BUTTON OVER AD -->
+    <button class="ad-btn" onclick="window.location.href='meta-tracker.html'">
+        Meta Tracker
+    </button>
+
+    <!-- REAL AD SCRIPT -->
+    <script async src="https://cdn.fuseplatform.net/publift/tags/2/4265/fuse.js"></script>
+
+</div>

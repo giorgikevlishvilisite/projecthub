@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <style>
+            /* =========================
+   BRAWLYTIX MODERN STYLE
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#0b0f1a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top left,#1d4ed8 0%,transparent 35%),
+    radial-gradient(circle at bottom right,#7c3aed 0%,transparent 35%);
+    opacity:.25;
+    z-index:-1;
+}
+
+/* HEADER */
+
+.header{
+    width:100%;
+    height:85px;
+    padding:0 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(15,23,42,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.logo{
+    width:65px;
+    height:65px;
+    transition:.3s;
+}
+
+.logo:hover{
+    transform:scale(1.08);
+}
+
+/* NAVIGATION */
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    list-style:none;
+    align-items:center;
+}
+
+.nav-links a{
+    color:#dbeafe;
+    text-decoration:none;
+    font-weight:600;
+    transition:.25s;
+    position:relative;
+}
+
+.nav-links a:hover{
+    color:#60a5fa;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:2px;
+    background:#3b82f6;
+    transition:.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* MAIN */
+
+.app{
+    width:100%;
+    max-width:1500px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* LOGO */
+
+.logo-main{
+    display:flex;
+    justify-content:center;
+    margin-bottom:35px;
+}
+
+.logo-main img{
+    width:420px;
+    max-width:90%;
+    filter:drop-shadow(0 0 20px rgba(59,130,246,.4));
+}
+
+/* SEARCH */
+
+#tagForm{
+    max-width:700px;
+    margin:auto;
+    margin-bottom:40px;
+}
+
+.home-search-label{
+    display:block;
+    text-align:center;
+    margin-bottom:15px;
+    font-size:20px;
+    font-weight:700;
+}
+
+.input-container{
+    display:flex;
+    align-items:center;
+    background:#111827;
+    border:2px solid #1e3a8a;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(59,130,246,.15);
+}
+
+.hash{
+    padding:0 18px;
+    font-size:24px;
+    color:#60a5fa;
+    font-weight:800;
+}
+
+#playerInput{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:white;
+    font-size:18px;
+    padding:18px 10px;
+}
+
+.stats-button{
+    border:none;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    font-weight:700;
+    padding:18px 28px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.stats-button:hover{
+    transform:scale(1.05);
+    filter:brightness(1.1);
+}
+
+/* INTRO */
+
+.intro{
+    text-align:center;
+    max-width:900px;
+    margin:0 auto 40px;
+    color:#cbd5e1;
+    font-size:18px;
+    line-height:1.7;
+}
+
+/* TITLES */
+
+.title-box{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.title-box h1{
+    font-size:40px;
+    margin-bottom:10px;
+    font-weight:800;
+}
+
+.yellow-text{
+    color:#facc15;
+}
+
+/* CARDS */
+
+.card-grid-2,
+.card-grid-4{
+    display:grid;
+    gap:25px;
+    margin-bottom:50px;
+}
+
+.card-grid-2{
+    grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+}
+
+.card-grid-4{
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+
+.card{
+    background:rgba(17,24,39,.85);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;
+    padding:24px;
+    transition:.35s;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#3b82f6;
+    box-shadow:0 0 30px rgba(59,130,246,.25);
+}
+
+.card h2,
+.card h3{
+    margin-bottom:18px;
+    font-weight:800;
+}
+
+/* TABLE */
+
+.table{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#0f172a;
+    border-radius:14px;
+    padding:12px 14px;
+    transition:.25s;
+}
+
+.row:hover{
+    background:#172554;
+}
+
+.row div{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+/* BRAWLERS */
+
+.mode-brawlers{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+}
+
+.brawler-item{
+    background:#0f172a;
+    border-radius:18px;
+    padding:12px 8px;
+    text-align:center;
+    transition:.3s;
+}
+
+.brawler-item:hover{
+    transform:translateY(-5px) scale(1.04);
+    background:#1e293b;
+}
+
+.rank{
+    font-size:13px;
+    color:#60a5fa;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.brawler-item img{
+    width:58px;
+    height:58px;
+    object-fit:contain;
+}
+
+.brawler-name{
+    margin-top:8px;
+    font-size:14px;
+    font-weight:700;
+}
+
+/* SEPARATORS */
+
+.separator{
+    border:none;
+    height:1px;
+    background:rgba(255,255,255,.08);
+    margin:60px 0;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:80px;
+    background:#020617;
+    padding:50px 20px;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-container{
+    max-width:1200px;
+    margin:auto;
+    text-align:center;
+}
+
+.footer-links{
+    margin:25px 0;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-links a{
+    color:#cbd5e1;
+    text-decoration:none;
+    transition:.25s;
+}
+
+.footer-links a:hover{
+    color:#60a5fa;
+}
+
+.footer-socials{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:14px;
+}
+
+.footer-socials img{
+    transition:.3s;
+}
+
+.footer-socials img:hover{
+    transform:scale(1.15);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .header{
+        padding:0 18px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .title-box h1{
+        font-size:28px;
+    }
+
+    .card-grid-2{
+        grid-template-columns:1fr;
+    }
+
+    .mode-brawlers{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .input-container{
+        flex-direction:column;
+    }
+
+    .stats-button{
+        width:100%;
+    }
+
+}
+    </style>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+                
+        <script src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/f.txt"></script><script async="" type="text/javascript" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/cmp2.js"></script><script async="" type="text/javascript" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/f_003.txt"></script><script async="" type="text/javascript" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/prebid-9.53.5-fb796a156387cd78add0e1a73fb760a8.js"></script><script async="" type="text/javascript" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/choice.js"></script><script async="" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/fuse.js"></script>
+
+        <script>
+        window.googletag = window.googletag || { cmd: [] };
+          googletag.cmd.push(function () {
+            googletag.pubads().set("page_url", "http://Brawlytix.com");
+          });
+        </script>
+
+        <!-- Google tag (gtag.js) -->
+        <script async="" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/js"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-F0F0N0GVQS');
+        </script>
+        
+        <link rel="preconnect" href="https://cdn.brawlytix.com/" crossorigin="">
+        <link rel="preconnect" href="https://www.googletagmanager.com/" crossorigin="">
+        <link rel="dns-prefetch" href="https://cdn.brawlytix.com/">
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com/">
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="theme-color" content="#000000">
+        <meta name="application-name" content="Brawlytix">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="format-detection" content="telephone=no">
+
+        <meta name="description" content="Live Brawl Stars meta tracker with top brawlers across active modes, based on win rate, use rate, and meta score.">
+        <meta name="author" content="Brawlytix">
+        <meta name="robots" content="index, follow">
+        
+
+        <meta property="og:url" content="https://brawlytix.com/meta-tracker">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Brawlytix">
+        <meta property="og:title" content="Best Brawlers in Brawl Stars | Brawlytix">
+        <meta property="og:description" content="Live Brawl Stars meta tracker with top brawlers across active modes, based on win rate, use rate, and meta score.">
+        <meta property="og:image" content="https://cdn.brawlytix.com/img/banner.webp">
+
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:site" content="@brawlytix">
+        <meta property="twitter:domain" content="brawlytix.com">
+        <meta property="twitter:url" content="https://brawlytix.com/meta-tracker">
+        <meta name="twitter:title" content="Best Brawlers in Brawl Stars | Brawlytix">
+        <meta name="twitter:description" content="Live Brawl Stars meta tracker with top brawlers across active modes, based on win rate, use rate, and meta score.">
+        <meta name="twitter:image" content="https://cdn.brawlytix.com/img/banner.webp">
+
+        <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://brawlytix.com/#organization","name":"Brawlytix","url":"https://brawlytix.com","logo":{"@type":"ImageObject","url":"https://cdn.brawlytix.com/img/logo.webp"},"sameAs":["https://x.com/brawlytix","https://www.instagram.com/brawlytix/","https://www.reddit.com/user/Brawlytix/"]},{"@type":"WebSite","@id":"https://brawlytix.com/#website","url":"https://brawlytix.com","name":"Brawlytix","description":"Live Brawl Stars meta tracker with top brawlers across active modes, based on win rate, use rate, and meta score.","publisher":{"@id":"https://brawlytix.com/#organization"}},{"@type":"CollectionPage","@id":"https://brawlytix.com/meta-tracker#webpage","url":"https://brawlytix.com/meta-tracker","name":"Best Brawlers in Brawl Stars | Brawlytix","description":"Live Brawl Stars meta tracker with top brawlers across active modes, based on win rate, use rate, and meta score.","inLanguage":"en","isPartOf":{"@id":"https://brawlytix.com/#website"},"publisher":{"@id":"https://brawlytix.com/#organization"}}]}</script>
+
+        <title>Best Brawlers in Brawl Stars | Brawlytix</title>
+        <!-- base href="https://brawlytix.com/" -->
+
+        <link rel="canonical" href="https://brawlytix.com/meta-tracker">
+        <link rel="stylesheet" href="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/reset.css">
+        <link rel="stylesheet" href="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/root.css">
+        <link rel="stylesheet" href="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/global.css">
+        <link rel="stylesheet" href="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/bg.css">
+        <link rel="stylesheet" href="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/meta-tracker.css">
+
+        <link rel="icon" type="image/png" href="https://brawlytix.com/favicon/favicon-96x96.png" sizes="96x96">
+        <link rel="icon" type="image/svg+xml" href="https://brawlytix.com/favicon/favicon.svg">
+        <link rel="shortcut icon" href="https://brawlytix.com/favicon/favicon.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="https://brawlytix.com/favicon/apple-touch-icon.png">
+        <meta name="apple-mobile-web-app-title" content="Brawlytix">
+        <link rel="manifest" href="https://brawlytix.com/favicon/site.webmanifest">
+        <link rel="preload" href="https://brawlytix.com/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin="">
+
+        
+
+        
+        <script src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/global.js" defer="defer"></script>
+    
+            <style type="text/css"> .qc-cmp-button {    background-color: #206dc5 !important;    border-color: #206dc5 !important;  }  .qc-cmp-button:hover {    border-color: #206dc5 !important;  }  .qc-cmp-alt-action,  .qc-cmp-link {    color: #206dc5 !important;  }  .qc-cmp-button.qc-cmp-secondary-button:hover {    background-color: #206dc5 !important;    border-color: #206dc5 !important;  }  .qc-cmp-button {    color: #ffffff !important;  }  .qc-cmp-button.qc-cmp-secondary-button:hover {    color: #ffffff !important;  }  .qc-cmp-button.qc-cmp-secondary-button {    color: #206dc5 !important;  }  .qc-cmp-button.qc-cmp-secondary-button {    background-color: #ffffff !important;    border-color: transparent !important;  }  .qc-cmp-ui,  .qc-cmp-ui .qc-cmp-title,  .qc-cmp-ui .qc-cmp-table,  .qc-cmp-ui .qc-cmp-messaging,  .qc-cmp-ui .qc-cmp-sub-title,  .qc-cmp-ui .qc-cmp-vendor-list,  .qc-cmp-ui .qc-cmp-purpose-info,  .qc-cmp-ui .qc-cmp-table-header,  .qc-cmp-ui .qc-cmp-beta-messaging,  .qc-cmp-ui .qc-cmp-main-messaging,  .qc-cmp-ui .qc-cmp-vendor-list-title{    color: #141E23 !important;  }  .qc-cmp-ui a,  .qc-cmp-ui .qc-cmp-alt-action {    color: #206dc5 !important;  }  .qc-cmp-ui {    background-color: #ffffff !important;  } </style><meta http-equiv="origin-trial" content="AlK2UR5SkAlj8jjdEc9p3F3xuFYlF6LYjAML3EOqw1g26eCwWPjdmecULvBH5MVPoqKYrOfPhYVL71xAXI1IBQoAAAB8eyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="Amm8/NmvvQfhwCib6I7ZsmUxiSCfOxWxHayJwyU1r3gRIItzr7bNQid6O8ZYaE1GSQTa69WwhPC9flq/oYkRBwsAAACCeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="A9nrunKdU5m96PSN1XsSGr3qOP0lvPFUB2AiAylCDlN5DTl17uDFkpQuHj1AFtgWLxpLaiBZuhrtb2WOu7ofHwEAAACKeyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A93bovR+QVXNx2/38qDbmeYYf1wdte9EO37K9eMq3r+541qo0byhYU899BhPB7Cv9QqD7wIbR1B6OAc9kEfYCA4AAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A1S5fojrAunSDrFbD8OfGmFHdRFZymSM/1ss3G+NEttCLfHkXvlcF6LGLH8Mo5PakLO1sCASXU1/gQf6XGuTBgwAAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXRhZ3NlcnZpY2VzLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><script src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/f_002.txt" async=""></script><link rel="prefetch" as="document" href="https://brawlytix.com/meta-tracker/overall/gemGrab"></head>
+            
+        <body>
+            <header class="header">
+            <a href="https://brawlytix.com/"><img class="logo" width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/logo.webp" alt="Brawlytix logo" loading="eager" decoding="async"></a>
+            <nav aria-label="Primary navigation">
+                <ul class="nav-links">
+                <li><a href="https://brawlytix.com/">Home</a></li>
+                <li><a href="https://brawlytix.com/player">Players</a></li>
+                <li><a href="https://brawlytix.com/club">Clubs</a></li>
+                <li><a href="https://brawlytix.com/meta-tracker" aria-current="page">Meta Tracker</a></li>
+                <li><a href="https://brawlytix.com/leaderboards">Leaderboards</a></li>
+                <li><a href="https://brawlytix.com/compare">Compare</a></li>
+                <li><a href="https://brawlytix.com/brawlers">Brawlers</a></li>
+                <li class="nav-dropdown">
+                  <button type="button" class="nav-dropdown-toggle" aria-label="Toggle More menu" aria-expanded="false" aria-haspopup="true" aria-controls="nav-more-menu">
+                    More
+                    <span class="nav-caret" aria-hidden="true"></span>
+                  </button>
+                  <ul class="nav-submenu" id="nav-more-menu">
+                    <li><a href="https://brawlytix.com/higher-lower">Higher Or Lower</a></li>
+                    <li><a href="https://brawlytix.com/quiz">Quiz</a></li>
+                    <li><a href="https://brawlytix.com/tier-list-maker">Tier List Maker</a></li>
+                  </ul>
+                </li>
+                </ul>
+            </nav>
+            <button type="button" class="hamburger-menu" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+            </header>
+            <button type="button" class="overlay" data-overlay="navigation" aria-label="Close navigation menu" aria-hidden="true" tabindex="-1"></button>
+            <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+            <main id="main-content" class="app" tabindex="-1">
+              
+    <div class="title-box">
+        <h1>Best Brawlers in Brawl Stars</h1>
+        <p>Live rankings across active game modes.</p>
+    </div>
+
+    <div class="card-grid-1">
+      
+      <div class="card" style="padding: 0;">
+        <div class="category-select">
+          <a href="https://brawlytix.com/meta-tracker" class="toggle-btn active">Overall</a><a href="https://brawlytix.com/meta-tracker/ranked/legendary/overall" class="toggle-btn">Ranked</a><a href="https://brawlytix.com/meta-tracker/showdown" class="toggle-btn">Showdown</a>
+        </div>
+      </div>
+
+      <div class="card" style="display: block">
+          <div class="gamemode-select"><a href="https://brawlytix.com/meta-tracker" class="mode-btn active" title="Best Brawl Stars brawlers overall" aria-label="Best Brawl Stars brawlers overall"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/overall.webp" alt="Overall"></a><a href="https://brawlytix.com/meta-tracker/overall/gemGrab" class="mode-btn" title="Best Gem Grab brawlers" aria-label="Best Gem Grab brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000000.webp" alt="Gem Grab"></a><a href="https://brawlytix.com/meta-tracker/overall/heist" class="mode-btn" title="Best Heist brawlers" aria-label="Best Heist brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000002.webp" alt="Heist"></a><a href="https://brawlytix.com/meta-tracker/overall/bounty" class="mode-btn" title="Best Bounty brawlers" aria-label="Best Bounty brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000003.webp" alt="Bounty"></a><a href="https://brawlytix.com/meta-tracker/overall/brawlBall" class="mode-btn" title="Best Brawl Ball brawlers" aria-label="Best Brawl Ball brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000005.webp" alt="Brawl Ball"></a><a href="https://brawlytix.com/meta-tracker/overall/hotZone" class="mode-btn" title="Best Hot Zone brawlers" aria-label="Best Hot Zone brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000017.webp" alt="Hot Zone"></a><a href="https://brawlytix.com/meta-tracker/overall/knockout" class="mode-btn" title="Best Knockout brawlers" aria-label="Best Knockout brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000020.webp" alt="Knockout"></a><a href="https://brawlytix.com/meta-tracker/overall/basketBrawl" class="mode-btn" title="Best Basket Brawl brawlers" aria-label="Best Basket Brawl brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000022.webp" alt="Basket Brawl"></a><a href="https://brawlytix.com/meta-tracker/overall/wipeout" class="mode-btn" title="Best Wipeout brawlers" aria-label="Best Wipeout brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000025.webp" alt="Wipeout"></a><a href="https://brawlytix.com/meta-tracker/overall/wipeout5V5" class="mode-btn" title="Best Wipeout 5v5 brawlers" aria-label="Best Wipeout 5v5 brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000031.webp" alt="Wipeout 5v5"></a><a href="https://brawlytix.com/meta-tracker/overall/brawlBall5V5" class="mode-btn" title="Best Brawl Ball 5v5 brawlers" aria-label="Best Brawl Ball 5v5 brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000032.webp" alt="Brawl Ball 5v5"></a><a href="https://brawlytix.com/meta-tracker/overall/knockout5V5" class="mode-btn" title="Best Knockout 5v5 brawlers" aria-label="Best Knockout 5v5 brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000035.webp" alt="Knockout 5v5"></a><a href="https://brawlytix.com/meta-tracker/overall/brawlHockey" class="mode-btn" title="Best Brawl Hockey brawlers" aria-label="Best Brawl Hockey brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000045.webp" alt="Brawl Hockey"></a><a href="https://brawlytix.com/meta-tracker/overall/brawlArena" class="mode-btn" title="Best Brawl Arena brawlers" aria-label="Best Brawl Arena brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000048.webp" alt="Brawl Arena"></a></div>
+          
+      </div>
+
+      <div class="card" style="display: none">
+          <div class="gamemode-select"><a href="https://brawlytix.com/meta-tracker/overall/solo" class="mode-btn" title="Best Solo brawlers" aria-label="Best Solo brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000006.webp" alt="Solo"></a><a href="https://brawlytix.com/meta-tracker/overall/duo" class="mode-btn" title="Best Duo brawlers" aria-label="Best Duo brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000009.webp" alt="Duo"></a><a href="https://brawlytix.com/meta-tracker/overall/trio" class="mode-btn" title="Best Trio brawlers" aria-label="Best Trio brawlers"><img width="64" height="64" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/48000038.webp" alt="Trio"></a></div>
+      </div>
+    </div>
+
+    <div class="card-grid-2">
+        <div class="card">
+            <h3>Gini Coefficient: 0.52 <label style="color: #ff9100ff">(Unbalanced)</label></h3>
+            <p>The game is perfectly balanced when all use rates are equal which is a Gini coefficient of 0.</p>
+        </div>
+        <div class="card">
+            <h3>Total Samples: 13,188,434</h3>
+            <p>Total amount of samples recorded for the selected category in the last 7 days.</p>
+        </div>
+    </div>
+
+    
+    <div class="ad-placeholder" data-ad-placement="Top_Leaderboard">
+      <div id="fuse-top-leaderboard" data-fuse="Top_Leaderboard" data-fuse-code="fuse-slot-Top_Leaderboard-1" data-fuse-zone-instance="zone-instance-Top_Leaderboard-1" data-fuse-slot="fuse-slot-Top_Leaderboard-1" data-gpid="/71161633,23335392553/BRWLYTX_brawlytix/Top_Leaderboard#single-1" data-fuse-processed-at="1088" class="fuse-slot-mini-scroller" style="min-height: 280px;"><div id="fuse-slot-Top_Leaderboard-1" class="fuse-slot" style="max-width: inherit; max-height: inherit;" data-google-query-id="CNn3jK3_s5QDFShOHgIdxhgBiQ"><div id="google_ads_iframe_/71161633,23335392553/BRWLYTX_brawlytix/Top_Leaderboard_0__container__" style="border: 0pt; margin: auto; text-align: center; width: 970px; height: 90px;"><iframe frameborder="0" style="border: 0px; vertical-align: bottom;" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/container_003.htm" id="google_ads_iframe_/71161633,23335392553/BRWLYTX_brawlytix/Top_Leaderboard_0" title="3rd party ad content" name="" scrolling="no" marginwidth="0" marginheight="0" width="970" height="90" data-is-safeframe="true" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" aria-label="Advertisement" tabindex="0" data-google-container-id="2" data-load-complete="true"></iframe></div></div></div>
+    </div>
+  
+
+    <div class="table-container">
+        <table id="meta-tracker-table">
+            <colgroup>
+                <col class="meta-col-rank">
+                <col class="meta-col-brawler">
+                <col class="meta-col-win-rate">
+                <col class="meta-col-use-rate">
+                <col class="meta-col-meta-score">
+            </colgroup>
+            <thead>
+                <tr class="table-header">
+                    <th>#</th>
+                    <th class="meta-col-brawler-header">Brawler</th>
+                    <th class="sortable-header" aria-sort="none">
+                        <span class="win-rate-label">Win Rate</span>
+                        <span class="sort-icon">%</span>
+                    </th>
+                    <th class="sortable-header" aria-sort="none">
+                        <span class="use-rate-label">Use Rate</span>
+                        <span class="sort-icon">%</span>
+                    </th>
+                    <th class="sortable-header desc" data-default="true" aria-sort="descending">
+                        <span class="meta-score-label">Meta Score</span>
+                        <span class="sort-icon">▼</span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+            <tr data-brawler-id="16000104" style="cursor: pointer;">
+            <td>1</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000104.webp" alt="Damian Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/damian" class="brawler-link">Damian</a>
+            </td>
+            <td>63.4</td>
+            <td>2.79</td>
+            <td>9.9</td>
+        </tr><tr data-brawler-id="16000039" style="cursor: pointer;">
+            <td>2</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000039.webp" alt="Colette Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/colette" class="brawler-link">Colette</a>
+            </td>
+            <td>54.3</td>
+            <td>2.97</td>
+            <td>7.9</td>
+        </tr><tr data-brawler-id="16000050" style="cursor: pointer;">
+            <td>3</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000050.webp" alt="Griff Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/griff" class="brawler-link">Griff</a>
+            </td>
+            <td>53.1</td>
+            <td>2.81</td>
+            <td>7.6</td>
+        </tr><tr data-brawler-id="16000043" style="cursor: pointer;">
+            <td>4</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000043.webp" alt="Edgar Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/edgar" class="brawler-link">Edgar</a>
+            </td>
+            <td>51.8</td>
+            <td>6.06</td>
+            <td>7.4</td>
+        </tr><tr data-brawler-id="16000012" style="cursor: pointer;">
+            <td>5</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000012.webp" alt="Crow Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/crow" class="brawler-link">Crow</a>
+            </td>
+            <td>51.7</td>
+            <td>4.60</td>
+            <td>7.4</td>
+        </tr><tr data-brawler-id="16000083" style="cursor: pointer;">
+            <td>6</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000083.webp" alt="Clancy Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/clancy" class="brawler-link">Clancy</a>
+            </td>
+            <td>54.9</td>
+            <td>1.33</td>
+            <td>7.2</td>
+        </tr><tr data-brawler-id="16000014" style="cursor: pointer;">
+            <td>7</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000014.webp" alt="Bo Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/bo" class="brawler-link">Bo</a>
+            </td>
+            <td>52.9</td>
+            <td>1.82</td>
+            <td>7.2</td>
+        </tr><tr data-brawler-id="16000026" style="cursor: pointer;">
+            <td>8</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000026.webp" alt="Bibi Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/bibi" class="brawler-link">Bibi</a>
+            </td>
+            <td>51.2</td>
+            <td>3.52</td>
+            <td>7.2</td>
+        </tr><tr data-brawler-id="16000063" style="cursor: pointer;">
+            <td>9</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000063.webp" alt="Chester Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/chester" class="brawler-link">Chester</a>
+            </td>
+            <td>51.9</td>
+            <td>1.89</td>
+            <td>7.1</td>
+        </tr><tr data-brawler-id="16000011" style="cursor: pointer;">
+            <td>10</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000011.webp" alt="Mortis Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/mortis" class="brawler-link">Mortis</a>
+            </td>
+            <td>50.2</td>
+            <td>5.10</td>
+            <td>7.0</td>
+        </tr><tr data-brawler-id="16000054" style="cursor: pointer;">
+            <td>11</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000054.webp" alt="Fang Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/fang" class="brawler-link">Fang</a>
+            </td>
+            <td>50.3</td>
+            <td>2.55</td>
+            <td>6.9</td>
+        </tr><tr data-brawler-id="16000103" style="cursor: pointer;">
+            <td>12</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000103.webp" alt="Najia Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/najia" class="brawler-link">Najia</a>
+            </td>
+            <td>53.7</td>
+            <td>1.24</td>
+            <td>6.8</td>
+        </tr><tr data-brawler-id="16000002" style="cursor: pointer;">
+            <td>13</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000002.webp" alt="Bull Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/bull" class="brawler-link">Bull</a>
+            </td>
+            <td>50.1</td>
+            <td>2.16</td>
+            <td>6.8</td>
+        </tr><tr data-brawler-id="16000023" style="cursor: pointer;">
+            <td>14</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000023.webp" alt="Leon Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/leon" class="brawler-link">Leon</a>
+            </td>
+            <td>49.3</td>
+            <td>2.15</td>
+            <td>6.7</td>
+        </tr><tr data-brawler-id="16000001" style="cursor: pointer;">
+            <td>15</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000001.webp" alt="Colt Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/colt" class="brawler-link">Colt</a>
+            </td>
+            <td>47.6</td>
+            <td>3.92</td>
+            <td>6.5</td>
+        </tr><tr data-brawler-id="16000097" style="cursor: pointer;">
+            <td>16</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000097.webp" alt="Mina Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/mina" class="brawler-link">Mina</a>
+            </td>
+            <td>52.4</td>
+            <td>1.14</td>
+            <td>6.4</td>
+        </tr><tr data-brawler-id="16000102" style="cursor: pointer;">
+            <td>17</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000102.webp" alt="Sirius Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/sirius" class="brawler-link">Sirius</a>
+            </td>
+            <td>51.8</td>
+            <td>1.17</td>
+            <td>6.3</td>
+        </tr><tr data-brawler-id="16000099" style="cursor: pointer;">
+            <td>18</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000099.webp" alt="Pierce Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/pierce" class="brawler-link">Pierce</a>
+            </td>
+            <td>49.5</td>
+            <td>1.46</td>
+            <td>6.3</td>
+        </tr><tr data-brawler-id="16000004" style="cursor: pointer;">
+            <td>19</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000004.webp" alt="Rico Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/rico" class="brawler-link">Rico</a>
+            </td>
+            <td>46.5</td>
+            <td>3.35</td>
+            <td>6.3</td>
+        </tr><tr data-brawler-id="16000045" style="cursor: pointer;">
+            <td>20</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000045.webp" alt="Stu Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/stu" class="brawler-link">Stu</a>
+            </td>
+            <td>51.7</td>
+            <td>1.13</td>
+            <td>6.2</td>
+        </tr><tr data-brawler-id="16000003" style="cursor: pointer;">
+            <td>21</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000003.webp" alt="Brock Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/brock" class="brawler-link">Brock</a>
+            </td>
+            <td>47.6</td>
+            <td>1.82</td>
+            <td>6.2</td>
+        </tr><tr data-brawler-id="16000030" style="cursor: pointer;">
+            <td>22</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000030.webp" alt="Emz Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/emz" class="brawler-link">Emz</a>
+            </td>
+            <td>46.8</td>
+            <td>2.08</td>
+            <td>6.1</td>
+        </tr><tr data-brawler-id="16000059" style="cursor: pointer;">
+            <td>23</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000059.webp" alt="Otis Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/otis" class="brawler-link">Otis</a>
+            </td>
+            <td>50.9</td>
+            <td>1.08</td>
+            <td>6.0</td>
+        </tr><tr data-brawler-id="16000042" style="cursor: pointer;">
+            <td>24</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000042.webp" alt="Byron Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/byron" class="brawler-link">Byron</a>
+            </td>
+            <td>47.3</td>
+            <td>1.41</td>
+            <td>5.8</td>
+        </tr><tr data-brawler-id="16000008" style="cursor: pointer;">
+            <td>25</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000008.webp" alt="Nita Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/nita" class="brawler-link">Nita</a>
+            </td>
+            <td>51.2</td>
+            <td>0.88</td>
+            <td>5.6</td>
+        </tr><tr data-brawler-id="16000010" style="cursor: pointer;">
+            <td>26</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000010.webp" alt="El Primo Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/el-primo" class="brawler-link">El Primo</a>
+            </td>
+            <td>47.4</td>
+            <td>1.22</td>
+            <td>5.6</td>
+        </tr><tr data-brawler-id="16000065" style="cursor: pointer;">
+            <td>27</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000065.webp" alt="Mandy Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/mandy" class="brawler-link">Mandy</a>
+            </td>
+            <td>49.1</td>
+            <td>1.02</td>
+            <td>5.5</td>
+        </tr><tr data-brawler-id="16000070" style="cursor: pointer;">
+            <td>28</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000070.webp" alt="Cordelius Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/cordelius" class="brawler-link">Cordelius</a>
+            </td>
+            <td>48.8</td>
+            <td>1.00</td>
+            <td>5.5</td>
+        </tr><tr data-brawler-id="16000015" style="cursor: pointer;">
+            <td>29</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000015.webp" alt="Piper Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/piper" class="brawler-link">Piper</a>
+            </td>
+            <td>45.4</td>
+            <td>1.49</td>
+            <td>5.5</td>
+        </tr><tr data-brawler-id="16000005" style="cursor: pointer;">
+            <td>30</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000005.webp" alt="Spike Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/spike" class="brawler-link">Spike</a>
+            </td>
+            <td>43.5</td>
+            <td>1.97</td>
+            <td>5.5</td>
+        </tr><tr data-brawler-id="16000085" style="cursor: pointer;">
+            <td>31</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000085.webp" alt="Kenji Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/kenji" class="brawler-link">Kenji</a>
+            </td>
+            <td>49.8</td>
+            <td>0.90</td>
+            <td>5.4</td>
+        </tr><tr data-brawler-id="16000038" style="cursor: pointer;">
+            <td>32</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000038.webp" alt="Surge Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/surge" class="brawler-link">Surge</a>
+            </td>
+            <td>46.6</td>
+            <td>1.21</td>
+            <td>5.4</td>
+        </tr><tr data-brawler-id="16000022" style="cursor: pointer;">
+            <td>33</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000022.webp" alt="Tick Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/tick" class="brawler-link">Tick</a>
+            </td>
+            <td>46.5</td>
+            <td>1.19</td>
+            <td>5.4</td>
+        </tr><tr data-brawler-id="16000075" style="cursor: pointer;">
+            <td>34</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000075.webp" alt="Mico Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/mico" class="brawler-link">Mico</a>
+            </td>
+            <td>54.5</td>
+            <td>0.66</td>
+            <td>5.3</td>
+        </tr><tr data-brawler-id="16000013" style="cursor: pointer;">
+            <td>35</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000013.webp" alt="Poco Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/poco" class="brawler-link">Poco</a>
+            </td>
+            <td>49.4</td>
+            <td>0.85</td>
+            <td>5.2</td>
+        </tr><tr data-brawler-id="16000020" style="cursor: pointer;">
+            <td>36</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000020.webp" alt="Frank Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/frank" class="brawler-link">Frank</a>
+            </td>
+            <td>45.2</td>
+            <td>1.14</td>
+            <td>5.1</td>
+        </tr><tr data-brawler-id="16000009" style="cursor: pointer;">
+            <td>37</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000009.webp" alt="Dynamike Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/dynamike" class="brawler-link">Dynamike</a>
+            </td>
+            <td>41.7</td>
+            <td>1.81</td>
+            <td>5.1</td>
+        </tr><tr data-brawler-id="16000076" style="cursor: pointer;">
+            <td>38</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000076.webp" alt="Kit Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/kit" class="brawler-link">Kit</a>
+            </td>
+            <td>49.6</td>
+            <td>0.71</td>
+            <td>4.8</td>
+        </tr><tr data-brawler-id="16000061" style="cursor: pointer;">
+            <td>39</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000061.webp" alt="Gus Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/gus" class="brawler-link">Gus</a>
+            </td>
+            <td>49.6</td>
+            <td>0.72</td>
+            <td>4.8</td>
+        </tr><tr data-brawler-id="16000019" style="cursor: pointer;">
+            <td>40</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000019.webp" alt="Penny Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/penny" class="brawler-link">Penny</a>
+            </td>
+            <td>49.3</td>
+            <td>0.73</td>
+            <td>4.8</td>
+        </tr><tr data-brawler-id="16000029" style="cursor: pointer;">
+            <td>41</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000029.webp" alt="Bea Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/bea" class="brawler-link">Bea</a>
+            </td>
+            <td>48.8</td>
+            <td>0.75</td>
+            <td>4.8</td>
+        </tr><tr data-brawler-id="16000048" style="cursor: pointer;">
+            <td>42</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000048.webp" alt="Grom Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/grom" class="brawler-link">Grom</a>
+            </td>
+            <td>46.7</td>
+            <td>0.88</td>
+            <td>4.8</td>
+        </tr><tr data-brawler-id="16000081" style="cursor: pointer;">
+            <td>43</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000081.webp" alt="Lily Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/lily" class="brawler-link">Lily</a>
+            </td>
+            <td>46.3</td>
+            <td>0.85</td>
+            <td>4.7</td>
+        </tr><tr data-brawler-id="16000089" style="cursor: pointer;">
+            <td>44</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000089.webp" alt="Meeple Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/meeple" class="brawler-link">Meeple</a>
+            </td>
+            <td>50.7</td>
+            <td>0.62</td>
+            <td>4.6</td>
+        </tr><tr data-brawler-id="16000007" style="cursor: pointer;">
+            <td>45</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000007.webp" alt="Jessie Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/jessie" class="brawler-link">Jessie</a>
+            </td>
+            <td>48.3</td>
+            <td>0.72</td>
+            <td>4.6</td>
+        </tr><tr data-brawler-id="16000086" style="cursor: pointer;">
+            <td>46</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000086.webp" alt="Shade Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/shade" class="brawler-link">Shade</a>
+            </td>
+            <td>53.3</td>
+            <td>0.54</td>
+            <td>4.5</td>
+        </tr><tr data-brawler-id="16000036" style="cursor: pointer;">
+            <td>47</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000036.webp" alt="Nani Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/nani" class="brawler-link">Nani</a>
+            </td>
+            <td>50.2</td>
+            <td>0.61</td>
+            <td>4.5</td>
+        </tr><tr data-brawler-id="16000017" style="cursor: pointer;">
+            <td>48</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000017.webp" alt="Tara Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/tara" class="brawler-link">Tara</a>
+            </td>
+            <td>48.9</td>
+            <td>0.62</td>
+            <td>4.4</td>
+        </tr><tr data-brawler-id="16000025" style="cursor: pointer;">
+            <td>49</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000025.webp" alt="Carl Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/carl" class="brawler-link">Carl</a>
+            </td>
+            <td>48.1</td>
+            <td>0.66</td>
+            <td>4.4</td>
+        </tr><tr data-brawler-id="16000046" style="cursor: pointer;">
+            <td>50</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000046.webp" alt="Belle Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/belle" class="brawler-link">Belle</a>
+            </td>
+            <td>49.6</td>
+            <td>0.58</td>
+            <td>4.3</td>
+        </tr><tr data-brawler-id="16000049" style="cursor: pointer;">
+            <td>51</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000049.webp" alt="Buzz Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/buzz" class="brawler-link">Buzz</a>
+            </td>
+            <td>46.0</td>
+            <td>0.72</td>
+            <td>4.3</td>
+        </tr><tr data-brawler-id="16000071" style="cursor: pointer;">
+            <td>52</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000071.webp" alt="Doug Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/doug" class="brawler-link">Doug</a>
+            </td>
+            <td>53.8</td>
+            <td>0.46</td>
+            <td>4.1</td>
+        </tr><tr data-brawler-id="16000094" style="cursor: pointer;">
+            <td>53</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000094.webp" alt="Kaze Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/kaze" class="brawler-link">Kaze</a>
+            </td>
+            <td>51.3</td>
+            <td>0.50</td>
+            <td>4.1</td>
+        </tr><tr data-brawler-id="16000073" style="cursor: pointer;">
+            <td>54</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000073.webp" alt="Chuck Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/chuck" class="brawler-link">Chuck</a>
+            </td>
+            <td>55.3</td>
+            <td>0.41</td>
+            <td>4.0</td>
+        </tr><tr data-brawler-id="16000078" style="cursor: pointer;">
+            <td>55</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000078.webp" alt="Melodie Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/melodie" class="brawler-link">Melodie</a>
+            </td>
+            <td>49.5</td>
+            <td>0.52</td>
+            <td>4.0</td>
+        </tr><tr data-brawler-id="16000079" style="cursor: pointer;">
+            <td>56</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000079.webp" alt="Angelo Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/angelo" class="brawler-link">Angelo</a>
+            </td>
+            <td>52.0</td>
+            <td>0.44</td>
+            <td>3.9</td>
+        </tr><tr data-brawler-id="16000064" style="cursor: pointer;">
+            <td>57</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000064.webp" alt="Gray Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/gray" class="brawler-link">Gray</a>
+            </td>
+            <td>50.4</td>
+            <td>0.48</td>
+            <td>3.9</td>
+        </tr><tr data-brawler-id="16000018" style="cursor: pointer;">
+            <td>58</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000018.webp" alt="Darryl Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/darryl" class="brawler-link">Darryl</a>
+            </td>
+            <td>46.1</td>
+            <td>0.56</td>
+            <td>3.7</td>
+        </tr><tr data-brawler-id="16000068" style="cursor: pointer;">
+            <td>59</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000068.webp" alt="Maisie Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/maisie" class="brawler-link">Maisie</a>
+            </td>
+            <td>50.5</td>
+            <td>0.44</td>
+            <td>3.6</td>
+        </tr><tr data-brawler-id="16000047" style="cursor: pointer;">
+            <td>60</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000047.webp" alt="Squeak Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/squeak" class="brawler-link">Squeak</a>
+            </td>
+            <td>44.4</td>
+            <td>0.59</td>
+            <td>3.6</td>
+        </tr><tr data-brawler-id="16000000" style="cursor: pointer;">
+            <td>61</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000000.webp" alt="Shelly Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/shelly" class="brawler-link">Shelly</a>
+            </td>
+            <td>40.4</td>
+            <td>0.75</td>
+            <td>3.6</td>
+        </tr><tr data-brawler-id="16000091" style="cursor: pointer;">
+            <td>62</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000091.webp" alt="Lumi Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/lumi" class="brawler-link">Lumi</a>
+            </td>
+            <td>52.7</td>
+            <td>0.37</td>
+            <td>3.5</td>
+        </tr><tr data-brawler-id="16000028" style="cursor: pointer;">
+            <td>63</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000028.webp" alt="Sandy Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/sandy" class="brawler-link">Sandy</a>
+            </td>
+            <td>51.9</td>
+            <td>0.39</td>
+            <td>3.5</td>
+        </tr><tr data-brawler-id="16000074" style="cursor: pointer;">
+            <td>64</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000074.webp" alt="Charlie Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/charlie" class="brawler-link">Charlie</a>
+            </td>
+            <td>50.3</td>
+            <td>0.42</td>
+            <td>3.5</td>
+        </tr><tr data-brawler-id="16000040" style="cursor: pointer;">
+            <td>65</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000040.webp" alt="Amber Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/amber" class="brawler-link">Amber</a>
+            </td>
+            <td>50.6</td>
+            <td>0.39</td>
+            <td>3.4</td>
+        </tr><tr data-brawler-id="16000021" style="cursor: pointer;">
+            <td>66</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000021.webp" alt="Gene Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/gene" class="brawler-link">Gene</a>
+            </td>
+            <td>47.1</td>
+            <td>0.45</td>
+            <td>3.4</td>
+        </tr><tr data-brawler-id="16000035" style="cursor: pointer;">
+            <td>67</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000035.webp" alt="Gale Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/gale" class="brawler-link">Gale</a>
+            </td>
+            <td>46.6</td>
+            <td>0.45</td>
+            <td>3.3</td>
+        </tr><tr data-brawler-id="16000044" style="cursor: pointer;">
+            <td>68</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000044.webp" alt="Ruffs Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/ruffs" class="brawler-link">Ruffs</a>
+            </td>
+            <td>49.7</td>
+            <td>0.38</td>
+            <td>3.2</td>
+        </tr><tr data-brawler-id="16000066" style="cursor: pointer;">
+            <td>69</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000066.webp" alt="R-T Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/r-t" class="brawler-link">R-T</a>
+            </td>
+            <td>52.1</td>
+            <td>0.31</td>
+            <td>3.0</td>
+        </tr><tr data-brawler-id="16000034" style="cursor: pointer;">
+            <td>70</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000034.webp" alt="Jacky Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/jacky" class="brawler-link">Jacky</a>
+            </td>
+            <td>49.2</td>
+            <td>0.34</td>
+            <td>2.9</td>
+        </tr><tr data-brawler-id="16000057" style="cursor: pointer;">
+            <td>71</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000057.webp" alt="Janet Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/janet" class="brawler-link">Janet</a>
+            </td>
+            <td>51.4</td>
+            <td>0.30</td>
+            <td>2.8</td>
+        </tr><tr data-brawler-id="16000031" style="cursor: pointer;">
+            <td>72</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000031.webp" alt="Mr. P Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/mr-p" class="brawler-link">Mr. P</a>
+            </td>
+            <td>52.6</td>
+            <td>0.26</td>
+            <td>2.6</td>
+        </tr><tr data-brawler-id="16000092" style="cursor: pointer;">
+            <td>73</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000092.webp" alt="Finx Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/finx" class="brawler-link">Finx</a>
+            </td>
+            <td>52.3</td>
+            <td>0.26</td>
+            <td>2.6</td>
+        </tr><tr data-brawler-id="16000095" style="cursor: pointer;">
+            <td>74</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000095.webp" alt="Alli Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/alli" class="brawler-link">Alli</a>
+            </td>
+            <td>48.7</td>
+            <td>0.30</td>
+            <td>2.6</td>
+        </tr><tr data-brawler-id="16000032" style="cursor: pointer;">
+            <td>75</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000032.webp" alt="Max Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/max" class="brawler-link">Max</a>
+            </td>
+            <td>44.6</td>
+            <td>0.36</td>
+            <td>2.6</td>
+        </tr><tr data-brawler-id="16000067" style="cursor: pointer;">
+            <td>76</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000067.webp" alt="Willow Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/willow" class="brawler-link">Willow</a>
+            </td>
+            <td>51.6</td>
+            <td>0.26</td>
+            <td>2.5</td>
+        </tr><tr data-brawler-id="16000041" style="cursor: pointer;">
+            <td>77</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000041.webp" alt="Lou Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/lou" class="brawler-link">Lou</a>
+            </td>
+            <td>48.1</td>
+            <td>0.29</td>
+            <td>2.5</td>
+        </tr><tr data-brawler-id="16000027" style="cursor: pointer;">
+            <td>78</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000027.webp" alt="8-Bit Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/8-bit" class="brawler-link">8-Bit</a>
+            </td>
+            <td>45.2</td>
+            <td>0.31</td>
+            <td>2.4</td>
+        </tr><tr data-brawler-id="16000080" style="cursor: pointer;">
+            <td>79</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000080.webp" alt="Draco Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/draco" class="brawler-link">Draco</a>
+            </td>
+            <td>53.3</td>
+            <td>0.21</td>
+            <td>2.3</td>
+        </tr><tr data-brawler-id="16000006" style="cursor: pointer;">
+            <td>80</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000006.webp" alt="Barley Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/barley" class="brawler-link">Barley</a>
+            </td>
+            <td>44.1</td>
+            <td>0.31</td>
+            <td>2.3</td>
+        </tr><tr data-brawler-id="16000087" style="cursor: pointer;">
+            <td>81</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000087.webp" alt="Juju Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/juju" class="brawler-link">Juju</a>
+            </td>
+            <td>51.3</td>
+            <td>0.22</td>
+            <td>2.2</td>
+        </tr><tr data-brawler-id="16000072" style="cursor: pointer;">
+            <td>82</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000072.webp" alt="Pearl Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/pearl" class="brawler-link">Pearl</a>
+            </td>
+            <td>50.6</td>
+            <td>0.23</td>
+            <td>2.2</td>
+        </tr><tr data-brawler-id="16000098" style="cursor: pointer;">
+            <td>83</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000098.webp" alt="Ziggy Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/ziggy" class="brawler-link">Ziggy</a>
+            </td>
+            <td>48.7</td>
+            <td>0.24</td>
+            <td>2.2</td>
+        </tr><tr data-brawler-id="16000082" style="cursor: pointer;">
+            <td>84</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000082.webp" alt="Berry Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/berry" class="brawler-link">Berry</a>
+            </td>
+            <td>45.7</td>
+            <td>0.28</td>
+            <td>2.2</td>
+        </tr><tr data-brawler-id="16000100" style="cursor: pointer;">
+            <td>85</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000100.webp" alt="Gigi Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/gigi" class="brawler-link">Gigi</a>
+            </td>
+            <td>53.9</td>
+            <td>0.18</td>
+            <td>2.1</td>
+        </tr><tr data-brawler-id="16000056" style="cursor: pointer;">
+            <td>86</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000056.webp" alt="Eve Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/eve" class="brawler-link">Eve</a>
+            </td>
+            <td>52.0</td>
+            <td>0.20</td>
+            <td>2.1</td>
+        </tr><tr data-brawler-id="16000062" style="cursor: pointer;">
+            <td>87</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000062.webp" alt="Buster Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/buster" class="brawler-link">Buster</a>
+            </td>
+            <td>50.7</td>
+            <td>0.20</td>
+            <td>2.0</td>
+        </tr><tr data-brawler-id="16000084" style="cursor: pointer;">
+            <td>88</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000084.webp" alt="Moe Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/moe" class="brawler-link">Moe</a>
+            </td>
+            <td>52.2</td>
+            <td>0.18</td>
+            <td>1.9</td>
+        </tr><tr data-brawler-id="16000069" style="cursor: pointer;">
+            <td>89</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000069.webp" alt="Hank Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/hank" class="brawler-link">Hank</a>
+            </td>
+            <td>52.0</td>
+            <td>0.18</td>
+            <td>1.9</td>
+        </tr><tr data-brawler-id="16000024" style="cursor: pointer;">
+            <td>90</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000024.webp" alt="Rosa Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/rosa" class="brawler-link">Rosa</a>
+            </td>
+            <td>49.4</td>
+            <td>0.20</td>
+            <td>1.9</td>
+        </tr><tr data-brawler-id="16000037" style="cursor: pointer;">
+            <td>91</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000037.webp" alt="Sprout Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/sprout" class="brawler-link">Sprout</a>
+            </td>
+            <td>49.2</td>
+            <td>0.19</td>
+            <td>1.8</td>
+        </tr><tr data-brawler-id="16000053" style="cursor: pointer;">
+            <td>92</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000053.webp" alt="Lola Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/lola" class="brawler-link">Lola</a>
+            </td>
+            <td>53.5</td>
+            <td>0.16</td>
+            <td>1.7</td>
+        </tr><tr data-brawler-id="16000096" style="cursor: pointer;">
+            <td>93</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000096.webp" alt="Trunk Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/trunk" class="brawler-link">Trunk</a>
+            </td>
+            <td>51.1</td>
+            <td>0.16</td>
+            <td>1.7</td>
+        </tr><tr data-brawler-id="16000077" style="cursor: pointer;">
+            <td>94</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000077.webp" alt="Larry &amp; Lawrie Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/larry-lawrie" class="brawler-link">Larry &amp; Lawrie</a>
+            </td>
+            <td>46.4</td>
+            <td>0.19</td>
+            <td>1.7</td>
+        </tr><tr data-brawler-id="16000060" style="cursor: pointer;">
+            <td>95</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000060.webp" alt="Sam Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/sam" class="brawler-link">Sam</a>
+            </td>
+            <td>52.2</td>
+            <td>0.12</td>
+            <td>1.4</td>
+        </tr><tr data-brawler-id="16000101" style="cursor: pointer;">
+            <td>96</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000101.webp" alt="Glowy Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/glowy" class="brawler-link">Glowy</a>
+            </td>
+            <td>51.2</td>
+            <td>0.13</td>
+            <td>1.4</td>
+        </tr><tr data-brawler-id="16000052" style="cursor: pointer;">
+            <td>97</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000052.webp" alt="Meg Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/meg" class="brawler-link">Meg</a>
+            </td>
+            <td>47.9</td>
+            <td>0.14</td>
+            <td>1.4</td>
+        </tr><tr data-brawler-id="16000058" style="cursor: pointer;">
+            <td>98</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000058.webp" alt="Bonnie Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/bonnie" class="brawler-link">Bonnie</a>
+            </td>
+            <td>46.6</td>
+            <td>0.15</td>
+            <td>1.4</td>
+        </tr><tr data-brawler-id="16000051" style="cursor: pointer;">
+            <td>99</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000051.webp" alt="Ash Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/ash" class="brawler-link">Ash</a>
+            </td>
+            <td>48.6</td>
+            <td>0.13</td>
+            <td>1.3</td>
+        </tr><tr data-brawler-id="16000090" style="cursor: pointer;">
+            <td>100</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000090.webp" alt="Ollie Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/ollie" class="brawler-link">Ollie</a>
+            </td>
+            <td>48.5</td>
+            <td>0.13</td>
+            <td>1.3</td>
+        </tr><tr data-brawler-id="16000016" style="cursor: pointer;">
+            <td>101</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000016.webp" alt="Pam Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/pam" class="brawler-link">Pam</a>
+            </td>
+            <td>47.2</td>
+            <td>0.14</td>
+            <td>1.3</td>
+        </tr><tr data-brawler-id="16000093" style="cursor: pointer;">
+            <td>102</td>
+            <td class="brawler-cell">
+                <img width="128" height="128" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/16000093.webp" alt="Jae-Yong Icon" class="brawler-icon" loading="lazy" decoding="async">
+                <a href="https://brawlytix.com/brawlers/jae-yong" class="brawler-link">Jae-Yong</a>
+            </td>
+            <td>50.5</td>
+            <td>0.10</td>
+            <td>1.0</td>
+        </tr></tbody>
+        </table>
+    </div>
+  
+              
+    <div class="ad-placeholder" data-ad-placement="Bottom_Leaderboard">
+      <div id="fuse-bottom-leaderboard" data-fuse="Bottom_Leaderboard" data-fuse-code="fuse-slot-Bottom_Leaderboard-1" data-fuse-zone-instance="zone-instance-Bottom_Leaderboard-1" data-fuse-slot="fuse-slot-Bottom_Leaderboard-1" data-gpid="/71161633,23335392553/BRWLYTX_brawlytix/Bottom_Leaderboard#single-1" data-fuse-processed-at="1089" class="fuse-slot-mini-scroller" style="min-height: 280px;"><div id="fuse-slot-Bottom_Leaderboard-1" class="fuse-slot" style="max-width: inherit; max-height: inherit;" data-google-query-id="CNv3jK3_s5QDFShOHgIdxhgBiQ"><div id="google_ads_iframe_/71161633,23335392553/BRWLYTX_brawlytix/Bottom_Leaderboard_0__container__" style="border: 0pt; margin: auto; text-align: center; width: 970px; height: 90px;"><iframe frameborder="0" style="border: 0px; vertical-align: bottom;" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/container_003.htm" id="google_ads_iframe_/71161633,23335392553/BRWLYTX_brawlytix/Bottom_Leaderboard_0" title="3rd party ad content" name="" scrolling="no" marginwidth="0" marginheight="0" width="970" height="90" data-is-safeframe="true" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" aria-label="Advertisement" tabindex="0" data-google-container-id="4" data-load-complete="true"></iframe></div></div></div>
+    </div>
+  
+            </main>
+            
+    
+    <aside class="ad-sidebar ad-sidebar-left" data-ad-placement="Sidebar_LHS" aria-hidden="true">
+      <div id="fuse-sidebar-left" data-fuse="Sidebar_LHS" data-fuse-desktop-only="true" data-fuse-code="fuse-slot-Sidebar_LHS-1" data-fuse-zone-instance="zone-instance-Sidebar_LHS-1" data-fuse-slot="fuse-slot-Sidebar_LHS-1" data-gpid="/71161633,23335392553/BRWLYTX_brawlytix/Sidebar_LHS#single-1" data-fuse-processed-at="1090"><div id="fuse-slot-Sidebar_LHS-1" class="fuse-slot" style="max-width: inherit; max-height: inherit;"></div></div>
+    </aside>
+  
+    
+    <aside class="ad-sidebar ad-sidebar-right" data-ad-placement="Sidebar_RHS" aria-hidden="true">
+      <div id="fuse-sidebar-right" data-fuse="Sidebar_RHS" data-fuse-desktop-only="true" data-fuse-code="fuse-slot-Sidebar_RHS-1" data-fuse-zone-instance="zone-instance-Sidebar_RHS-1" data-fuse-slot="fuse-slot-Sidebar_RHS-1" data-gpid="/71161633,23335392553/BRWLYTX_brawlytix/Sidebar_RHS#single-1" data-fuse-processed-at="1090"><div id="fuse-slot-Sidebar_RHS-1" class="fuse-slot" style="max-width: inherit; max-height: inherit;"></div></div>
+    </aside>
+  
+  
+
+            <script>
+              (function () {
+                var NAVIGATION_EVENT = 'brawlytix:page-navigation';
+                var DESKTOP_SIDEBAR_QUERY = '(min-width: 1760px)';
+
+                function getFuseTag() {
+                  return window.fusetag || (window.fusetag = { que: [] });
+                }
+
+                function getFuseZones() {
+                  return Array.prototype.slice.call(document.querySelectorAll('[data-fuse]')).filter(function (zone) {
+                    if (!zone.hasAttribute('data-fuse-desktop-only')) return true;
+                    return !!(window.matchMedia && window.matchMedia(DESKTOP_SIDEBAR_QUERY).matches);
+                  });
+                }
+
+                function initPubliftAds() {
+                  var zones = getFuseZones();
+                  if (zones.length === 0) return;
+
+                  zones.forEach(function (zone, index) {
+                    if (!zone.id) {
+                      zone.id = 'fuse-zone-' + index;
+                    }
+                  });
+
+                  var pageKey =
+                    window.location.href +
+                    '::' +
+                    zones
+                      .map(function (zone) {
+                        return zone.id + ':' + zone.getAttribute('data-fuse');
+                      })
+                      .join('|');
+
+                  if (window.__brawlytixPubliftPageKey === pageKey) return;
+                  window.__brawlytixPubliftPageKey = pageKey;
+
+                  var blockingFuseIds = zones
+                    .map(function (zone) {
+                      return zone.getAttribute('data-fuse');
+                    })
+                    .filter(function (value, index, list) {
+                      return value && list.indexOf(value) === index;
+                    });
+
+                  var fusetag = getFuseTag();
+                  fusetag.que.push(function () {
+                    if (typeof fusetag.pageInit === 'function') {
+                      fusetag.pageInit({ blockingFuseIds: blockingFuseIds });
+                    }
+
+                    zones.forEach(function (zone) {
+                      if (typeof fusetag.registerZone === 'function') {
+                        fusetag.registerZone(zone.id);
+                      }
+                    });
+                  });
+                }
+
+                window.BrawlytixAds = window.BrawlytixAds || {};
+                window.BrawlytixAds.refreshPublift = function () {
+                  window.__brawlytixPubliftPageKey = '';
+                  initPubliftAds();
+                };
+
+                if (document.readyState === 'loading') {
+                  document.addEventListener('DOMContentLoaded', initPubliftAds, { once: true });
+                } else {
+                  initPubliftAds();
+                }
+
+                window.addEventListener(NAVIGATION_EVENT, window.BrawlytixAds.refreshPublift);
+              })();
+            </script>
+
+            <a href="https://store.supercell.com/en?boost=chosen" class="support-bar" target="_blank" rel="noopener" aria-label="Support us with creator code Chosen">
+                <span>Support us with creator code</span><b>Chosen</b>
+            </a>
+            <footer aria-label="Site footer">
+                <div class="footer-container">
+                    <div class="footer-logo">
+                        <img width="60" height="60" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/logo.webp" alt="Brawlytix Logo" loading="lazy" decoding="async">
+                    </div>
+                    <div class="footer-links">
+                        <a href="mailto:brawlytix.ceo@gmail.com">Contact Us</a>
+                        <a href="https://buymeacoffee.com/supernetwork" target="_blank" rel="noopener">Donate</a>
+                        <a href="https://brawlytix.com/about">About Us</a>
+                        <a href="https://brawlytix.com/privacy-policy">Privacy Policy</a>
+                        <a href="https://brawlytix.com/terms-of-service">Terms Of Service</a>
+                    </div>
+                    <div class="follow-us">
+                    <p>Follow Us:</p>
+                        <div class="footer-socials">
+                            <a href="https://x.com/brawlytix" target="_blank" rel="noopener" aria-label="Visit Brawlytix on X"><img width="30" height="30" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/x.webp" alt="X icon" loading="lazy" decoding="async"></a>
+                            <a href="https://www.instagram.com/brawlytix/" target="_blank" rel="noopener" aria-label="Visit Brawlytix on Instagram"><img width="30" height="30" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/instagram.webp" alt="Instagram icon" loading="lazy" decoding="async"></a>
+                            <a href="https://www.reddit.com/user/Brawlytix/" target="_blank" rel="noopener" aria-label="Visit Brawlytix on Reddit"><img width="30" height="30" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/reddit.webp" alt="Reddit icon" loading="lazy" decoding="async"></a>
+                        </div>
+                    </div>
+                    <p class="footer-copyright">©2026 Brawlytix. All rights reserved.</p>
+                    <p class="footer-aff">This content is not affiliated
+ with, endorsed, sponsored, or specifically approved by Supercell and 
+Supercell is not responsible for it. For more information see <a href="https://supercell.com/en/fan-content-policy/" target="_blank" rel="noopener" class="cyan-text">Supercell's Fan Content Policy.</a></p>
+                </div>
+            </footer>
+            
+        <script id="meta-history-data" type="application/json">[{"id":16000000,"name":"SHELLY","ranks":{"2026-04-12":60,"2026-04-13":60,"2026-04-14":60,"2026-04-15":58,"2026-04-16":56,"2026-04-17":56,"2026-04-18":57,"2026-04-19":57,"2026-04-20":56,"2026-04-21":57,"2026-04-22":59,"2026-04-23":60,"2026-04-24":60,"2026-04-25":60,"2026-04-26":60,"2026-04-27":60,"2026-04-28":63,"2026-04-29":62,"2026-04-30":63,"2026-05-01":62,"2026-05-02":61,"2026-05-03":61,"2026-05-04":60,"2026-05-05":60,"2026-05-06":57,"2026-05-07":57,"2026-05-08":57,"2026-05-09":56,"2026-05-10":56,"2026-05-11":58,"2026-05-12":61}},{"id":16000001,"name":"COLT","ranks":{"2026-04-12":13,"2026-04-13":13,"2026-04-14":13,"2026-04-15":14,"2026-04-16":14,"2026-04-17":12,"2026-04-18":12,"2026-04-19":12,"2026-04-20":12,"2026-04-21":12,"2026-04-22":12,"2026-04-23":12,"2026-04-24":13,"2026-04-25":15,"2026-04-26":15,"2026-04-27":16,"2026-04-28":17,"2026-04-29":17,"2026-04-30":18,"2026-05-01":18,"2026-05-02":18,"2026-05-03":18,"2026-05-04":17,"2026-05-05":16,"2026-05-06":17,"2026-05-07":16,"2026-05-08":16,"2026-05-09":15,"2026-05-10":15,"2026-05-11":15,"2026-05-12":15}},{"id":16000002,"name":"BULL","ranks":{"2026-04-12":4,"2026-04-13":5,"2026-04-14":4,"2026-04-15":4,"2026-04-16":4,"2026-04-17":3,"2026-04-18":3,"2026-04-19":3,"2026-04-20":3,"2026-04-21":3,"2026-04-22":3,"2026-04-23":3,"2026-04-24":4,"2026-04-25":5,"2026-04-26":6,"2026-04-27":7,"2026-04-28":9,"2026-04-29":9,"2026-04-30":9,"2026-05-01":9,"2026-05-02":9,"2026-05-03":9,"2026-05-04":9,"2026-05-05":12,"2026-05-06":12,"2026-05-07":12,"2026-05-08":11,"2026-05-09":11,"2026-05-10":11,"2026-05-11":13,"2026-05-12":13}},{"id":16000003,"name":"BROCK","ranks":{"2026-04-12":15,"2026-04-13":15,"2026-04-14":15,"2026-04-15":15,"2026-04-16":15,"2026-04-17":15,"2026-04-18":15,"2026-04-19":16,"2026-04-20":17,"2026-04-21":19,"2026-04-22":19,"2026-04-23":19,"2026-04-24":21,"2026-04-25":20,"2026-04-26":18,"2026-04-27":17,"2026-04-28":16,"2026-04-29":16,"2026-04-30":15,"2026-05-01":17,"2026-05-02":17,"2026-05-03":17,"2026-05-04":18,"2026-05-05":19,"2026-05-06":20,"2026-05-07":21,"2026-05-08":21,"2026-05-09":22,"2026-05-10":20,"2026-05-11":21,"2026-05-12":21}},{"id":16000004,"name":"RICO","ranks":{"2026-04-12":14,"2026-04-13":14,"2026-04-14":14,"2026-04-15":13,"2026-04-16":13,"2026-04-17":14,"2026-04-18":14,"2026-04-19":14,"2026-04-20":13,"2026-04-21":13,"2026-04-22":13,"2026-04-23":13,"2026-04-24":15,"2026-04-25":16,"2026-04-26":17,"2026-04-27":18,"2026-04-28":19,"2026-04-29":19,"2026-04-30":19,"2026-05-01":19,"2026-05-02":20,"2026-05-03":19,"2026-05-04":19,"2026-05-05":20,"2026-05-06":18,"2026-05-07":18,"2026-05-08":18,"2026-05-09":17,"2026-05-10":17,"2026-05-11":19,"2026-05-12":19}},{"id":16000005,"name":"SPIKE","ranks":{"2026-04-12":20,"2026-04-13":18,"2026-04-14":18,"2026-04-15":19,"2026-04-16":20,"2026-04-17":20,"2026-04-18":23,"2026-04-19":24,"2026-04-20":25,"2026-04-21":25,"2026-04-22":25,"2026-04-23":27,"2026-04-24":28,"2026-04-25":28,"2026-04-26":29,"2026-04-27":31,"2026-04-28":32,"2026-04-29":30,"2026-04-30":30,"2026-05-01":30,"2026-05-02":32,"2026-05-03":32,"2026-05-04":31,"2026-05-05":32,"2026-05-06":34,"2026-05-07":33,"2026-05-08":33,"2026-05-09":32,"2026-05-10":32,"2026-05-11":29,"2026-05-12":30}},{"id":16000006,"name":"BARLEY","ranks":{"2026-04-12":74,"2026-04-13":74,"2026-04-14":76,"2026-04-15":74,"2026-04-16":74,"2026-04-17":76,"2026-04-18":75,"2026-04-19":75,"2026-04-20":74,"2026-04-21":74,"2026-04-22":73,"2026-04-23":72,"2026-04-24":73,"2026-04-25":73,"2026-04-26":77,"2026-04-27":77,"2026-04-28":76,"2026-04-29":78,"2026-04-30":79,"2026-05-01":80,"2026-05-02":81,"2026-05-03":81,"2026-05-04":80,"2026-05-05":81,"2026-05-06":80,"2026-05-07":79,"2026-05-08":80,"2026-05-09":79,"2026-05-10":80,"2026-05-11":81,"2026-05-12":80}},{"id":16000007,"name":"JESSIE","ranks":{"2026-04-12":41,"2026-04-13":42,"2026-04-14":42,"2026-04-15":40,"2026-04-16":36,"2026-04-17":36,"2026-04-18":40,"2026-04-19":41,"2026-04-20":40,"2026-04-21":37,"2026-04-22":37,"2026-04-23":35,"2026-04-24":34,"2026-04-25":35,"2026-04-26":37,"2026-04-27":37,"2026-04-28":39,"2026-04-29":38,"2026-04-30":41,"2026-05-01":40,"2026-05-02":40,"2026-05-03":41,"2026-05-04":41,"2026-05-05":41,"2026-05-06":42,"2026-05-07":44,"2026-05-08":44,"2026-05-09":44,"2026-05-10":44,"2026-05-11":45,"2026-05-12":45}},{"id":16000008,"name":"NITA","ranks":{"2026-04-12":16,"2026-04-13":16,"2026-04-14":16,"2026-04-15":16,"2026-04-16":16,"2026-04-17":16,"2026-04-18":16,"2026-04-19":15,"2026-04-20":15,"2026-04-21":14,"2026-04-22":15,"2026-04-23":16,"2026-04-24":17,"2026-04-25":17,"2026-04-26":20,"2026-04-27":20,"2026-04-28":20,"2026-04-29":25,"2026-04-30":27,"2026-05-01":27,"2026-05-02":27,"2026-05-03":28,"2026-05-04":28,"2026-05-05":27,"2026-05-06":27,"2026-05-07":26,"2026-05-08":26,"2026-05-09":26,"2026-05-10":26,"2026-05-11":26,"2026-05-12":25}},{"id":16000009,"name":"DYNAMIKE","ranks":{"2026-04-12":31,"2026-04-13":32,"2026-04-14":31,"2026-04-15":30,"2026-04-16":29,"2026-04-17":30,"2026-04-18":29,"2026-04-19":29,"2026-04-20":27,"2026-04-21":28,"2026-04-22":27,"2026-04-23":29,"2026-04-24":31,"2026-04-25":31,"2026-04-26":34,"2026-04-27":34,"2026-04-28":34,"2026-04-29":32,"2026-04-30":31,"2026-05-01":31,"2026-05-02":33,"2026-05-03":35,"2026-05-04":36,"2026-05-05":37,"2026-05-06":36,"2026-05-07":36,"2026-05-08":36,"2026-05-09":35,"2026-05-10":37,"2026-05-11":38,"2026-05-12":37}},{"id":16000010,"name":"EL PRIMO","ranks":{"2026-04-12":51,"2026-04-13":52,"2026-04-14":51,"2026-04-15":48,"2026-04-16":48,"2026-04-17":47,"2026-04-18":48,"2026-04-19":49,"2026-04-20":48,"2026-04-21":48,"2026-04-22":50,"2026-04-23":49,"2026-04-24":53,"2026-04-25":50,"2026-04-26":50,"2026-04-27":50,"2026-04-28":50,"2026-04-29":49,"2026-04-30":39,"2026-05-01":34,"2026-05-02":28,"2026-05-03":25,"2026-05-04":20,"2026-05-05":18,"2026-05-06":16,"2026-05-07":17,"2026-05-08":20,"2026-05-09":21,"2026-05-10":23,"2026-05-11":25,"2026-05-12":26}},{"id":16000011,"name":"MORTIS","ranks":{"2026-04-12":10,"2026-04-13":10,"2026-04-14":10,"2026-04-15":10,"2026-04-16":10,"2026-04-17":10,"2026-04-18":10,"2026-04-19":10,"2026-04-20":10,"2026-04-21":10,"2026-04-22":10,"2026-04-23":10,"2026-04-24":10,"2026-04-25":12,"2026-04-26":13,"2026-04-27":14,"2026-04-28":13,"2026-04-29":13,"2026-04-30":13,"2026-05-01":13,"2026-05-02":12,"2026-05-03":13,"2026-05-04":13,"2026-05-05":13,"2026-05-06":13,"2026-05-07":13,"2026-05-08":13,"2026-05-09":13,"2026-05-10":13,"2026-05-11":10,"2026-05-12":10}},{"id":16000012,"name":"CROW","ranks":{"2026-04-12":8,"2026-04-13":8,"2026-04-14":9,"2026-04-15":9,"2026-04-16":8,"2026-04-17":9,"2026-04-18":8,"2026-04-19":9,"2026-04-20":9,"2026-04-21":9,"2026-04-22":9,"2026-04-23":8,"2026-04-24":8,"2026-04-25":9,"2026-04-26":7,"2026-04-27":8,"2026-04-28":10,"2026-04-29":8,"2026-04-30":8,"2026-05-01":8,"2026-05-02":8,"2026-05-03":8,"2026-05-04":8,"2026-05-05":8,"2026-05-06":6,"2026-05-07":6,"2026-05-08":5,"2026-05-09":4,"2026-05-10":4,"2026-05-11":4,"2026-05-12":5}},{"id":16000013,"name":"POCO","ranks":{"2026-04-12":36,"2026-04-13":36,"2026-04-14":35,"2026-04-15":31,"2026-04-16":38,"2026-04-17":38,"2026-04-18":36,"2026-04-19":39,"2026-04-20":41,"2026-04-21":40,"2026-04-22":40,"2026-04-23":38,"2026-04-24":38,"2026-04-25":39,"2026-04-26":39,"2026-04-27":40,"2026-04-28":42,"2026-04-29":43,"2026-04-30":44,"2026-05-01":43,"2026-05-02":43,"2026-05-03":44,"2026-05-04":43,"2026-05-05":43,"2026-05-06":43,"2026-05-07":42,"2026-05-08":41,"2026-05-09":38,"2026-05-10":36,"2026-05-11":35,"2026-05-12":35}},{"id":16000014,"name":"BO","ranks":{"2026-04-12":6,"2026-04-13":6,"2026-04-14":6,"2026-04-15":6,"2026-04-16":6,"2026-04-17":6,"2026-04-18":5,"2026-04-19":5,"2026-04-20":5,"2026-04-21":5,"2026-04-22":5,"2026-04-23":5,"2026-04-24":3,"2026-04-25":4,"2026-04-26":4,"2026-04-27":6,"2026-04-28":6,"2026-04-29":6,"2026-04-30":4,"2026-05-01":4,"2026-05-02":4,"2026-05-03":3,"2026-05-04":3,"2026-05-05":4,"2026-05-06":4,"2026-05-07":5,"2026-05-08":6,"2026-05-09":6,"2026-05-10":7,"2026-05-11":7,"2026-05-12":7}},{"id":16000015,"name":"PIPER","ranks":{"2026-04-12":23,"2026-04-13":25,"2026-04-14":24,"2026-04-15":26,"2026-04-16":25,"2026-04-17":23,"2026-04-18":22,"2026-04-19":23,"2026-04-20":23,"2026-04-21":22,"2026-04-22":23,"2026-04-23":22,"2026-04-24":26,"2026-04-25":25,"2026-04-26":25,"2026-04-27":27,"2026-04-28":28,"2026-04-29":23,"2026-04-30":20,"2026-05-01":21,"2026-05-02":19,"2026-05-03":20,"2026-05-04":22,"2026-05-05":24,"2026-05-06":25,"2026-05-07":27,"2026-05-08":27,"2026-05-09":27,"2026-05-10":27,"2026-05-11":28,"2026-05-12":29}},{"id":16000016,"name":"PAM","ranks":{"2026-04-12":97,"2026-04-13":97,"2026-04-14":97,"2026-04-15":97,"2026-04-16":97,"2026-04-17":97,"2026-04-18":97,"2026-04-19":97,"2026-04-20":97,"2026-04-21":97,"2026-04-22":97,"2026-04-23":97,"2026-04-24":98,"2026-04-25":100,"2026-04-26":100,"2026-04-27":101,"2026-04-28":101,"2026-04-29":101,"2026-04-30":101,"2026-05-01":100,"2026-05-02":101,"2026-05-03":101,"2026-05-04":101,"2026-05-05":101,"2026-05-06":101,"2026-05-07":101,"2026-05-08":101,"2026-05-09":101,"2026-05-10":101,"2026-05-11":101,"2026-05-12":101}},{"id":16000017,"name":"TARA","ranks":{"2026-04-12":42,"2026-04-13":41,"2026-04-14":40,"2026-04-15":37,"2026-04-16":40,"2026-04-17":43,"2026-04-18":45,"2026-04-19":47,"2026-04-20":49,"2026-04-21":51,"2026-04-22":52,"2026-04-23":52,"2026-04-24":49,"2026-04-25":47,"2026-04-26":44,"2026-04-27":46,"2026-04-28":47,"2026-04-29":48,"2026-04-30":50,"2026-05-01":50,"2026-05-02":50,"2026-05-03":53,"2026-05-04":51,"2026-05-05":51,"2026-05-06":46,"2026-05-07":46,"2026-05-08":46,"2026-05-09":47,"2026-05-10":47,"2026-05-11":48,"2026-05-12":48}},{"id":16000018,"name":"DARRYL","ranks":{"2026-04-12":59,"2026-04-13":59,"2026-04-14":59,"2026-04-15":60,"2026-04-16":60,"2026-04-17":61,"2026-04-18":61,"2026-04-19":61,"2026-04-20":61,"2026-04-21":61,"2026-04-22":60,"2026-04-23":61,"2026-04-24":61,"2026-04-25":61,"2026-04-26":62,"2026-04-27":62,"2026-04-28":60,"2026-04-29":60,"2026-04-30":60,"2026-05-01":60,"2026-05-02":58,"2026-05-03":59,"2026-05-04":58,"2026-05-05":58,"2026-05-06":58,"2026-05-07":58,"2026-05-08":56,"2026-05-09":57,"2026-05-10":57,"2026-05-11":57,"2026-05-12":58}},{"id":16000019,"name":"PENNY","ranks":{"2026-04-12":48,"2026-04-13":48,"2026-04-14":46,"2026-04-15":46,"2026-04-16":45,"2026-04-17":46,"2026-04-18":46,"2026-04-19":45,"2026-04-20":46,"2026-04-21":47,"2026-04-22":44,"2026-04-23":46,"2026-04-24":46,"2026-04-25":45,"2026-04-26":45,"2026-04-27":43,"2026-04-28":40,"2026-04-29":40,"2026-04-30":42,"2026-05-01":41,"2026-05-02":42,"2026-05-03":42,"2026-05-04":42,"2026-05-05":42,"2026-05-06":48,"2026-05-07":47,"2026-05-08":49,"2026-05-09":48,"2026-05-10":43,"2026-05-11":42,"2026-05-12":40}},{"id":16000020,"name":"FRANK","ranks":{"2026-04-12":22,"2026-04-13":19,"2026-04-14":17,"2026-04-15":17,"2026-04-16":17,"2026-04-17":17,"2026-04-18":17,"2026-04-19":17,"2026-04-20":16,"2026-04-21":16,"2026-04-22":18,"2026-04-23":18,"2026-04-24":25,"2026-04-25":27,"2026-04-26":28,"2026-04-27":30,"2026-04-28":31,"2026-04-29":34,"2026-04-30":34,"2026-05-01":35,"2026-05-02":34,"2026-05-03":37,"2026-05-04":35,"2026-05-05":36,"2026-05-06":35,"2026-05-07":35,"2026-05-08":35,"2026-05-09":34,"2026-05-10":34,"2026-05-11":36,"2026-05-12":36}},{"id":16000021,"name":"GENE","ranks":{"2026-04-12":58,"2026-04-13":58,"2026-04-14":58,"2026-04-15":59,"2026-04-16":61,"2026-04-17":63,"2026-04-18":63,"2026-04-19":63,"2026-04-20":63,"2026-04-21":63,"2026-04-22":63,"2026-04-23":65,"2026-04-24":66,"2026-04-25":64,"2026-04-26":65,"2026-04-27":66,"2026-04-28":67,"2026-04-29":66,"2026-04-30":65,"2026-05-01":65,"2026-05-02":65,"2026-05-03":64,"2026-05-04":67,"2026-05-05":69,"2026-05-06":68,"2026-05-07":68,"2026-05-08":68,"2026-05-09":67,"2026-05-10":68,"2026-05-11":66,"2026-05-12":66}},{"id":16000022,"name":"TICK","ranks":{"2026-04-12":30,"2026-04-13":31,"2026-04-14":30,"2026-04-15":28,"2026-04-16":28,"2026-04-17":32,"2026-04-18":32,"2026-04-19":33,"2026-04-20":32,"2026-04-21":33,"2026-04-22":31,"2026-04-23":32,"2026-04-24":33,"2026-04-25":34,"2026-04-26":33,"2026-04-27":29,"2026-04-28":30,"2026-04-29":29,"2026-04-30":29,"2026-05-01":28,"2026-05-02":29,"2026-05-03":29,"2026-05-04":29,"2026-05-05":29,"2026-05-06":30,"2026-05-07":30,"2026-05-08":30,"2026-05-09":31,"2026-05-10":31,"2026-05-11":32,"2026-05-12":33}},{"id":16000023,"name":"LEON","ranks":{"2026-04-12":3,"2026-04-13":3,"2026-04-14":3,"2026-04-15":3,"2026-04-16":3,"2026-04-17":4,"2026-04-18":7,"2026-04-19":7,"2026-04-20":7,"2026-04-21":7,"2026-04-22":6,"2026-04-23":6,"2026-04-24":7,"2026-04-25":11,"2026-04-26":11,"2026-04-27":13,"2026-04-28":14,"2026-04-29":15,"2026-04-30":17,"2026-05-01":16,"2026-05-02":16,"2026-05-03":16,"2026-05-04":16,"2026-05-05":15,"2026-05-06":14,"2026-05-07":14,"2026-05-08":14,"2026-05-09":14,"2026-05-10":14,"2026-05-11":14,"2026-05-12":14}},{"id":16000024,"name":"ROSA","ranks":{"2026-04-12":80,"2026-04-13":79,"2026-04-14":78,"2026-04-15":76,"2026-04-16":78,"2026-04-17":75,"2026-04-18":77,"2026-04-19":76,"2026-04-20":76,"2026-04-21":78,"2026-04-22":79,"2026-04-23":78,"2026-04-24":78,"2026-04-25":82,"2026-04-26":84,"2026-04-27":86,"2026-04-28":91,"2026-04-29":91,"2026-04-30":94,"2026-05-01":93,"2026-05-02":94,"2026-05-03":90,"2026-05-04":88,"2026-05-05":88,"2026-05-06":88,"2026-05-07":87,"2026-05-08":87,"2026-05-09":86,"2026-05-10":83,"2026-05-11":84,"2026-05-12":90}},{"id":16000025,"name":"CARL","ranks":{"2026-04-12":37,"2026-04-13":37,"2026-04-14":41,"2026-04-15":41,"2026-04-16":37,"2026-04-17":37,"2026-04-18":41,"2026-04-19":43,"2026-04-20":45,"2026-04-21":44,"2026-04-22":45,"2026-04-23":48,"2026-04-24":50,"2026-04-25":48,"2026-04-26":49,"2026-04-27":48,"2026-04-28":48,"2026-04-29":51,"2026-04-30":51,"2026-05-01":51,"2026-05-02":52,"2026-05-03":54,"2026-05-04":52,"2026-05-05":48,"2026-05-06":50,"2026-05-07":51,"2026-05-08":51,"2026-05-09":50,"2026-05-10":52,"2026-05-11":49,"2026-05-12":49}},{"id":16000026,"name":"BIBI","ranks":{"2026-04-12":5,"2026-04-13":4,"2026-04-14":5,"2026-04-15":5,"2026-04-16":5,"2026-04-17":5,"2026-04-18":4,"2026-04-19":4,"2026-04-20":4,"2026-04-21":4,"2026-04-22":4,"2026-04-23":4,"2026-04-24":5,"2026-04-25":6,"2026-04-26":9,"2026-04-27":12,"2026-04-28":12,"2026-04-29":12,"2026-04-30":12,"2026-05-01":12,"2026-05-02":11,"2026-05-03":10,"2026-05-04":10,"2026-05-05":9,"2026-05-06":9,"2026-05-07":8,"2026-05-08":8,"2026-05-09":8,"2026-05-10":8,"2026-05-11":8,"2026-05-12":8}},{"id":16000027,"name":"8-BIT","ranks":{"2026-04-12":89,"2026-04-13":89,"2026-04-14":88,"2026-04-15":88,"2026-04-16":88,"2026-04-17":87,"2026-04-18":88,"2026-04-19":88,"2026-04-20":87,"2026-04-21":87,"2026-04-22":87,"2026-04-23":87,"2026-04-24":87,"2026-04-25":90,"2026-04-26":87,"2026-04-27":87,"2026-04-28":87,"2026-04-29":86,"2026-04-30":84,"2026-05-01":82,"2026-05-02":79,"2026-05-03":76,"2026-05-04":71,"2026-05-05":71,"2026-05-06":71,"2026-05-07":71,"2026-05-08":70,"2026-05-09":72,"2026-05-10":72,"2026-05-11":75,"2026-05-12":78}},{"id":16000028,"name":"SANDY","ranks":{"2026-04-12":63,"2026-04-13":63,"2026-04-14":61,"2026-04-15":61,"2026-04-16":63,"2026-04-17":64,"2026-04-18":62,"2026-04-19":62,"2026-04-20":62,"2026-04-21":62,"2026-04-22":61,"2026-04-23":62,"2026-04-24":62,"2026-04-25":63,"2026-04-26":64,"2026-04-27":65,"2026-04-28":66,"2026-04-29":68,"2026-04-30":67,"2026-05-01":67,"2026-05-02":67,"2026-05-03":67,"2026-05-04":66,"2026-05-05":67,"2026-05-06":64,"2026-05-07":64,"2026-05-08":63,"2026-05-09":61,"2026-05-10":61,"2026-05-11":64,"2026-05-12":63}},{"id":16000029,"name":"BEA","ranks":{"2026-04-12":33,"2026-04-13":34,"2026-04-14":37,"2026-04-15":42,"2026-04-16":42,"2026-04-17":44,"2026-04-18":42,"2026-04-19":46,"2026-04-20":44,"2026-04-21":43,"2026-04-22":39,"2026-04-23":37,"2026-04-24":37,"2026-04-25":37,"2026-04-26":38,"2026-04-27":38,"2026-04-28":41,"2026-04-29":42,"2026-04-30":40,"2026-05-01":42,"2026-05-02":41,"2026-05-03":40,"2026-05-04":40,"2026-05-05":39,"2026-05-06":40,"2026-05-07":40,"2026-05-08":40,"2026-05-09":41,"2026-05-10":40,"2026-05-11":39,"2026-05-12":41}},{"id":16000030,"name":"EMZ","ranks":{"2026-04-12":12,"2026-04-13":12,"2026-04-14":12,"2026-04-15":12,"2026-04-16":12,"2026-04-17":13,"2026-04-18":13,"2026-04-19":13,"2026-04-20":14,"2026-04-21":15,"2026-04-22":14,"2026-04-23":14,"2026-04-24":19,"2026-04-25":21,"2026-04-26":21,"2026-04-27":21,"2026-04-28":21,"2026-04-29":21,"2026-04-30":22,"2026-05-01":22,"2026-05-02":23,"2026-05-03":22,"2026-05-04":23,"2026-05-05":25,"2026-05-06":23,"2026-05-07":22,"2026-05-08":23,"2026-05-09":23,"2026-05-10":22,"2026-05-11":22,"2026-05-12":22}},{"id":16000031,"name":"MR. P","ranks":{"2026-04-12":71,"2026-04-13":69,"2026-04-14":68,"2026-04-15":66,"2026-04-16":70,"2026-04-17":72,"2026-04-18":72,"2026-04-19":73,"2026-04-20":75,"2026-04-21":76,"2026-04-22":75,"2026-04-23":76,"2026-04-24":75,"2026-04-25":75,"2026-04-26":74,"2026-04-27":71,"2026-04-28":71,"2026-04-29":70,"2026-04-30":70,"2026-05-01":72,"2026-05-02":71,"2026-05-03":72,"2026-05-04":75,"2026-05-05":75,"2026-05-06":75,"2026-05-07":75,"2026-05-08":75,"2026-05-09":75,"2026-05-10":74,"2026-05-11":72,"2026-05-12":72}},{"id":16000032,"name":"MAX","ranks":{"2026-04-12":73,"2026-04-13":73,"2026-04-14":75,"2026-04-15":78,"2026-04-16":76,"2026-04-17":74,"2026-04-18":74,"2026-04-19":72,"2026-04-20":73,"2026-04-21":70,"2026-04-22":70,"2026-04-23":69,"2026-04-24":72,"2026-04-25":74,"2026-04-26":73,"2026-04-27":72,"2026-04-28":73,"2026-04-29":72,"2026-04-30":69,"2026-05-01":71,"2026-05-02":69,"2026-05-03":70,"2026-05-04":72,"2026-05-05":72,"2026-05-06":72,"2026-05-07":74,"2026-05-08":74,"2026-05-09":74,"2026-05-10":73,"2026-05-11":73,"2026-05-12":75}},{"id":16000034,"name":"JACKY","ranks":{"2026-04-12":68,"2026-04-13":70,"2026-04-14":66,"2026-04-15":64,"2026-04-16":64,"2026-04-17":65,"2026-04-18":60,"2026-04-19":60,"2026-04-20":60,"2026-04-21":60,"2026-04-22":62,"2026-04-23":63,"2026-04-24":63,"2026-04-25":67,"2026-04-26":72,"2026-04-27":75,"2026-04-28":75,"2026-04-29":75,"2026-04-30":77,"2026-05-01":78,"2026-05-02":76,"2026-05-03":75,"2026-05-04":70,"2026-05-05":70,"2026-05-06":65,"2026-05-07":66,"2026-05-08":66,"2026-05-09":65,"2026-05-10":67,"2026-05-11":70,"2026-05-12":70}},{"id":16000035,"name":"GALE","ranks":{"2026-04-12":64,"2026-04-13":62,"2026-04-14":62,"2026-04-15":62,"2026-04-16":62,"2026-04-17":62,"2026-04-18":65,"2026-04-19":64,"2026-04-20":64,"2026-04-21":64,"2026-04-22":64,"2026-04-23":64,"2026-04-24":65,"2026-04-25":65,"2026-04-26":66,"2026-04-27":67,"2026-04-28":68,"2026-04-29":67,"2026-04-30":66,"2026-05-01":66,"2026-05-02":66,"2026-05-03":65,"2026-05-04":68,"2026-05-05":66,"2026-05-06":66,"2026-05-07":67,"2026-05-08":64,"2026-05-09":66,"2026-05-10":66,"2026-05-11":67,"2026-05-12":67}},{"id":16000036,"name":"NANI","ranks":{"2026-04-12":43,"2026-04-13":44,"2026-04-14":43,"2026-04-15":43,"2026-04-16":44,"2026-04-17":41,"2026-04-18":44,"2026-04-19":44,"2026-04-20":43,"2026-04-21":45,"2026-04-22":47,"2026-04-23":47,"2026-04-24":45,"2026-04-25":44,"2026-04-26":41,"2026-04-27":44,"2026-04-28":43,"2026-04-29":39,"2026-04-30":36,"2026-05-01":36,"2026-05-02":36,"2026-05-03":36,"2026-05-04":39,"2026-05-05":35,"2026-05-06":38,"2026-05-07":38,"2026-05-08":39,"2026-05-09":43,"2026-05-10":42,"2026-05-11":44,"2026-05-12":47}},{"id":16000037,"name":"SPROUT","ranks":{"2026-04-12":84,"2026-04-13":84,"2026-04-14":84,"2026-04-15":85,"2026-04-16":86,"2026-04-17":89,"2026-04-18":92,"2026-04-19":92,"2026-04-20":92,"2026-04-21":92,"2026-04-22":90,"2026-04-23":90,"2026-04-24":89,"2026-04-25":91,"2026-04-26":90,"2026-04-27":89,"2026-04-28":85,"2026-04-29":85,"2026-04-30":86,"2026-05-01":88,"2026-05-02":87,"2026-05-03":88,"2026-05-04":94,"2026-05-05":94,"2026-05-06":94,"2026-05-07":92,"2026-05-08":92,"2026-05-09":93,"2026-05-10":93,"2026-05-11":92,"2026-05-12":91}},{"id":16000038,"name":"SURGE","ranks":{"2026-04-12":27,"2026-04-13":28,"2026-04-14":27,"2026-04-15":25,"2026-04-16":27,"2026-04-17":27,"2026-04-18":26,"2026-04-19":25,"2026-04-20":26,"2026-04-21":27,"2026-04-22":30,"2026-04-23":31,"2026-04-24":32,"2026-04-25":30,"2026-04-26":32,"2026-04-27":33,"2026-04-28":33,"2026-04-29":33,"2026-04-30":32,"2026-05-01":32,"2026-05-02":31,"2026-05-03":30,"2026-05-04":30,"2026-05-05":30,"2026-05-06":29,"2026-05-07":29,"2026-05-08":29,"2026-05-09":28,"2026-05-10":30,"2026-05-11":31,"2026-05-12":32}},{"id":16000039,"name":"COLETTE","ranks":{"2026-04-12":70,"2026-04-13":68,"2026-04-14":69,"2026-04-15":68,"2026-04-16":69,"2026-04-17":68,"2026-04-18":69,"2026-04-19":68,"2026-04-20":67,"2026-04-21":65,"2026-04-22":65,"2026-04-23":58,"2026-04-24":16,"2026-04-25":3,"2026-04-26":3,"2026-04-27":2,"2026-04-28":2,"2026-04-29":2,"2026-04-30":2,"2026-05-01":2,"2026-05-02":2,"2026-05-03":6,"2026-05-04":4,"2026-05-05":2,"2026-05-06":2,"2026-05-07":2,"2026-05-08":2,"2026-05-09":2,"2026-05-10":2,"2026-05-11":2,"2026-05-12":2}},{"id":16000040,"name":"AMBER","ranks":{"2026-04-12":69,"2026-04-13":71,"2026-04-14":72,"2026-04-15":72,"2026-04-16":73,"2026-04-17":73,"2026-04-18":73,"2026-04-19":74,"2026-04-20":72,"2026-04-21":71,"2026-04-22":72,"2026-04-23":71,"2026-04-24":68,"2026-04-25":68,"2026-04-26":70,"2026-04-27":69,"2026-04-28":69,"2026-04-29":69,"2026-04-30":72,"2026-05-01":70,"2026-05-02":73,"2026-05-03":71,"2026-05-04":74,"2026-05-05":73,"2026-05-06":74,"2026-05-07":73,"2026-05-08":73,"2026-05-09":70,"2026-05-10":70,"2026-05-11":68,"2026-05-12":65}},{"id":16000041,"name":"LOU","ranks":{"2026-04-12":81,"2026-04-13":82,"2026-04-14":81,"2026-04-15":80,"2026-04-16":80,"2026-04-17":80,"2026-04-18":82,"2026-04-19":82,"2026-04-20":82,"2026-04-21":81,"2026-04-22":81,"2026-04-23":80,"2026-04-24":79,"2026-04-25":80,"2026-04-26":80,"2026-04-27":79,"2026-04-28":80,"2026-04-29":80,"2026-04-30":78,"2026-05-01":77,"2026-05-02":78,"2026-05-03":79,"2026-05-04":79,"2026-05-05":77,"2026-05-06":77,"2026-05-07":78,"2026-05-08":77,"2026-05-09":78,"2026-05-10":77,"2026-05-11":78,"2026-05-12":77}},{"id":16000042,"name":"BYRON","ranks":{"2026-04-12":17,"2026-04-13":20,"2026-04-14":22,"2026-04-15":22,"2026-04-16":21,"2026-04-17":22,"2026-04-18":21,"2026-04-19":22,"2026-04-20":19,"2026-04-21":20,"2026-04-22":20,"2026-04-23":21,"2026-04-24":23,"2026-04-25":22,"2026-04-26":24,"2026-04-27":26,"2026-04-28":27,"2026-04-29":27,"2026-04-30":24,"2026-05-01":24,"2026-05-02":22,"2026-05-03":26,"2026-05-04":25,"2026-05-05":23,"2026-05-06":24,"2026-05-07":24,"2026-05-08":25,"2026-05-09":25,"2026-05-10":25,"2026-05-11":24,"2026-05-12":24}},{"id":16000043,"name":"EDGAR","ranks":{"2026-04-12":34,"2026-04-13":35,"2026-04-14":33,"2026-04-15":32,"2026-04-16":33,"2026-04-17":33,"2026-04-18":33,"2026-04-19":34,"2026-04-20":35,"2026-04-21":35,"2026-04-22":34,"2026-04-23":28,"2026-04-24":14,"2026-04-25":14,"2026-04-26":12,"2026-04-27":9,"2026-04-28":7,"2026-04-29":7,"2026-04-30":7,"2026-05-01":7,"2026-05-02":7,"2026-05-03":7,"2026-05-04":7,"2026-05-05":7,"2026-05-06":7,"2026-05-07":7,"2026-05-08":7,"2026-05-09":7,"2026-05-10":5,"2026-05-11":5,"2026-05-12":4}},{"id":16000044,"name":"RUFFS","ranks":{"2026-04-12":67,"2026-04-13":67,"2026-04-14":67,"2026-04-15":70,"2026-04-16":68,"2026-04-17":70,"2026-04-18":71,"2026-04-19":71,"2026-04-20":71,"2026-04-21":69,"2026-04-22":69,"2026-04-23":70,"2026-04-24":69,"2026-04-25":69,"2026-04-26":69,"2026-04-27":70,"2026-04-28":70,"2026-04-29":71,"2026-04-30":71,"2026-05-01":73,"2026-05-02":70,"2026-05-03":69,"2026-05-04":65,"2026-05-05":64,"2026-05-06":63,"2026-05-07":61,"2026-05-08":61,"2026-05-09":62,"2026-05-10":64,"2026-05-11":65,"2026-05-12":68}},{"id":16000045,"name":"STU","ranks":{"2026-04-12":25,"2026-04-13":23,"2026-04-14":29,"2026-04-15":35,"2026-04-16":32,"2026-04-17":29,"2026-04-18":28,"2026-04-19":26,"2026-04-20":28,"2026-04-21":26,"2026-04-22":24,"2026-04-23":25,"2026-04-24":27,"2026-04-25":26,"2026-04-26":26,"2026-04-27":24,"2026-04-28":24,"2026-04-29":24,"2026-04-30":25,"2026-05-01":26,"2026-05-02":24,"2026-05-03":23,"2026-05-04":24,"2026-05-05":22,"2026-05-06":22,"2026-05-07":19,"2026-05-08":17,"2026-05-09":19,"2026-05-10":19,"2026-05-11":18,"2026-05-12":20}},{"id":16000046,"name":"BELLE","ranks":{"2026-04-12":46,"2026-04-13":50,"2026-04-14":50,"2026-04-15":51,"2026-04-16":50,"2026-04-17":49,"2026-04-18":54,"2026-04-19":54,"2026-04-20":53,"2026-04-21":53,"2026-04-22":53,"2026-04-23":53,"2026-04-24":55,"2026-04-25":54,"2026-04-26":53,"2026-04-27":52,"2026-04-28":53,"2026-04-29":50,"2026-04-30":49,"2026-05-01":49,"2026-05-02":47,"2026-05-03":47,"2026-05-04":44,"2026-05-05":44,"2026-05-06":44,"2026-05-07":50,"2026-05-08":50,"2026-05-09":51,"2026-05-10":51,"2026-05-11":50,"2026-05-12":50}},{"id":16000047,"name":"SQUEAK","ranks":{"2026-04-12":54,"2026-04-13":55,"2026-04-14":54,"2026-04-15":53,"2026-04-16":53,"2026-04-17":58,"2026-04-18":59,"2026-04-19":59,"2026-04-20":59,"2026-04-21":59,"2026-04-22":58,"2026-04-23":59,"2026-04-24":58,"2026-04-25":58,"2026-04-26":57,"2026-04-27":57,"2026-04-28":57,"2026-04-29":55,"2026-04-30":55,"2026-05-01":56,"2026-05-02":57,"2026-05-03":57,"2026-05-04":59,"2026-05-05":59,"2026-05-06":61,"2026-05-07":59,"2026-05-08":60,"2026-05-09":60,"2026-05-10":60,"2026-05-11":61,"2026-05-12":60}},{"id":16000048,"name":"GROM","ranks":{"2026-04-12":35,"2026-04-13":33,"2026-04-14":34,"2026-04-15":33,"2026-04-16":35,"2026-04-17":42,"2026-04-18":34,"2026-04-19":27,"2026-04-20":21,"2026-04-21":18,"2026-04-22":17,"2026-04-23":15,"2026-04-24":18,"2026-04-25":19,"2026-04-26":22,"2026-04-27":22,"2026-04-28":23,"2026-04-29":26,"2026-04-30":28,"2026-05-01":29,"2026-05-02":30,"2026-05-03":31,"2026-05-04":34,"2026-05-05":40,"2026-05-06":39,"2026-05-07":39,"2026-05-08":38,"2026-05-09":39,"2026-05-10":41,"2026-05-11":41,"2026-05-12":42}},{"id":16000049,"name":"BUZZ","ranks":{"2026-04-12":40,"2026-04-13":39,"2026-04-14":38,"2026-04-15":38,"2026-04-16":39,"2026-04-17":35,"2026-04-18":37,"2026-04-19":36,"2026-04-20":38,"2026-04-21":41,"2026-04-22":41,"2026-04-23":42,"2026-04-24":43,"2026-04-25":46,"2026-04-26":46,"2026-04-27":49,"2026-04-28":49,"2026-04-29":52,"2026-04-30":52,"2026-05-01":52,"2026-05-02":51,"2026-05-03":49,"2026-05-04":48,"2026-05-05":49,"2026-05-06":49,"2026-05-07":48,"2026-05-08":47,"2026-05-09":49,"2026-05-10":49,"2026-05-11":51,"2026-05-12":51}},{"id":16000050,"name":"GRIFF","ranks":{"2026-04-12":26,"2026-04-13":24,"2026-04-14":23,"2026-04-15":24,"2026-04-16":24,"2026-04-17":26,"2026-04-18":25,"2026-04-19":28,"2026-04-20":29,"2026-04-21":30,"2026-04-22":33,"2026-04-23":26,"2026-04-24":12,"2026-04-25":8,"2026-04-26":5,"2026-04-27":5,"2026-04-28":5,"2026-04-29":4,"2026-04-30":3,"2026-05-01":3,"2026-05-02":3,"2026-05-03":2,"2026-05-04":2,"2026-05-05":3,"2026-05-06":3,"2026-05-07":3,"2026-05-08":3,"2026-05-09":3,"2026-05-10":3,"2026-05-11":3,"2026-05-12":3}},{"id":16000051,"name":"ASH","ranks":{"2026-04-12":96,"2026-04-13":96,"2026-04-14":96,"2026-04-15":93,"2026-04-16":92,"2026-04-17":91,"2026-04-18":91,"2026-04-19":91,"2026-04-20":91,"2026-04-21":91,"2026-04-22":92,"2026-04-23":93,"2026-04-24":96,"2026-04-25":97,"2026-04-26":98,"2026-04-27":99,"2026-04-28":100,"2026-04-29":99,"2026-04-30":98,"2026-05-01":99,"2026-05-02":99,"2026-05-03":99,"2026-05-04":98,"2026-05-05":99,"2026-05-06":96,"2026-05-07":98,"2026-05-08":98,"2026-05-09":96,"2026-05-10":96,"2026-05-11":99,"2026-05-12":99}},{"id":16000052,"name":"MEG","ranks":{"2026-04-12":92,"2026-04-13":94,"2026-04-14":94,"2026-04-15":90,"2026-04-16":93,"2026-04-17":93,"2026-04-18":93,"2026-04-19":93,"2026-04-20":93,"2026-04-21":93,"2026-04-22":93,"2026-04-23":91,"2026-04-24":93,"2026-04-25":94,"2026-04-26":94,"2026-04-27":94,"2026-04-28":96,"2026-04-29":96,"2026-04-30":96,"2026-05-01":96,"2026-05-02":96,"2026-05-03":96,"2026-05-04":96,"2026-05-05":97,"2026-05-06":99,"2026-05-07":99,"2026-05-08":100,"2026-05-09":100,"2026-05-10":98,"2026-05-11":96,"2026-05-12":97}},{"id":16000053,"name":"LOLA","ranks":{"2026-04-12":101,"2026-04-13":101,"2026-04-14":101,"2026-04-15":101,"2026-04-16":101,"2026-04-17":101,"2026-04-18":101,"2026-04-19":101,"2026-04-20":101,"2026-04-21":101,"2026-04-22":101,"2026-04-23":101,"2026-04-24":101,"2026-04-25":101,"2026-04-26":101,"2026-04-27":97,"2026-04-28":95,"2026-04-29":93,"2026-04-30":92,"2026-05-01":90,"2026-05-02":91,"2026-05-03":92,"2026-05-04":93,"2026-05-05":91,"2026-05-06":93,"2026-05-07":94,"2026-05-08":94,"2026-05-09":92,"2026-05-10":91,"2026-05-11":91,"2026-05-12":92}},{"id":16000054,"name":"FANG","ranks":{"2026-04-12":19,"2026-04-13":17,"2026-04-14":20,"2026-04-15":21,"2026-04-16":22,"2026-04-17":19,"2026-04-18":19,"2026-04-19":18,"2026-04-20":18,"2026-04-21":17,"2026-04-22":16,"2026-04-23":17,"2026-04-24":20,"2026-04-25":18,"2026-04-26":19,"2026-04-27":19,"2026-04-28":18,"2026-04-29":18,"2026-04-30":16,"2026-05-01":14,"2026-05-02":13,"2026-05-03":12,"2026-05-04":12,"2026-05-05":11,"2026-05-06":10,"2026-05-07":11,"2026-05-08":12,"2026-05-09":12,"2026-05-10":12,"2026-05-11":12,"2026-05-12":11}},{"id":16000056,"name":"EVE","ranks":{"2026-04-12":83,"2026-04-13":80,"2026-04-14":80,"2026-04-15":81,"2026-04-16":79,"2026-04-17":79,"2026-04-18":81,"2026-04-19":81,"2026-04-20":83,"2026-04-21":84,"2026-04-22":84,"2026-04-23":85,"2026-04-24":86,"2026-04-25":89,"2026-04-26":89,"2026-04-27":84,"2026-04-28":84,"2026-04-29":82,"2026-04-30":82,"2026-05-01":81,"2026-05-02":82,"2026-05-03":82,"2026-05-04":82,"2026-05-05":83,"2026-05-06":86,"2026-05-07":86,"2026-05-08":86,"2026-05-09":88,"2026-05-10":87,"2026-05-11":83,"2026-05-12":86}},{"id":16000057,"name":"JANET","ranks":{"2026-04-12":79,"2026-04-13":81,"2026-04-14":83,"2026-04-15":83,"2026-04-16":83,"2026-04-17":83,"2026-04-18":83,"2026-04-19":84,"2026-04-20":85,"2026-04-21":86,"2026-04-22":86,"2026-04-23":86,"2026-04-24":85,"2026-04-25":85,"2026-04-26":83,"2026-04-27":82,"2026-04-28":82,"2026-04-29":81,"2026-04-30":74,"2026-05-01":68,"2026-05-02":68,"2026-05-03":66,"2026-05-04":64,"2026-05-05":63,"2026-05-06":59,"2026-05-07":63,"2026-05-08":67,"2026-05-09":69,"2026-05-10":71,"2026-05-11":71,"2026-05-12":71}},{"id":16000058,"name":"BONNIE","ranks":{"2026-04-12":90,"2026-04-13":90,"2026-04-14":89,"2026-04-15":94,"2026-04-16":94,"2026-04-17":94,"2026-04-18":94,"2026-04-19":94,"2026-04-20":95,"2026-04-21":94,"2026-04-22":94,"2026-04-23":96,"2026-04-24":95,"2026-04-25":96,"2026-04-26":95,"2026-04-27":96,"2026-04-28":97,"2026-04-29":97,"2026-04-30":97,"2026-05-01":97,"2026-05-02":97,"2026-05-03":97,"2026-05-04":97,"2026-05-05":96,"2026-05-06":97,"2026-05-07":95,"2026-05-08":96,"2026-05-09":97,"2026-05-10":97,"2026-05-11":97,"2026-05-12":98}},{"id":16000059,"name":"OTIS","ranks":{"2026-04-12":29,"2026-04-13":30,"2026-04-14":32,"2026-04-15":34,"2026-04-16":31,"2026-04-17":28,"2026-04-18":31,"2026-04-19":35,"2026-04-20":37,"2026-04-21":36,"2026-04-22":36,"2026-04-23":40,"2026-04-24":35,"2026-04-25":32,"2026-04-26":31,"2026-04-27":28,"2026-04-28":26,"2026-04-29":28,"2026-04-30":26,"2026-05-01":25,"2026-05-02":26,"2026-05-03":27,"2026-05-04":26,"2026-05-05":26,"2026-05-06":26,"2026-05-07":25,"2026-05-08":24,"2026-05-09":24,"2026-05-10":24,"2026-05-11":23,"2026-05-12":23}},{"id":16000060,"name":"SAM","ranks":{"2026-04-12":93,"2026-04-13":91,"2026-04-14":91,"2026-04-15":91,"2026-04-16":90,"2026-04-17":90,"2026-04-18":89,"2026-04-19":89,"2026-04-20":88,"2026-04-21":88,"2026-04-22":88,"2026-04-23":88,"2026-04-24":92,"2026-04-25":95,"2026-04-26":96,"2026-04-27":98,"2026-04-28":99,"2026-04-29":100,"2026-04-30":100,"2026-05-01":101,"2026-05-02":100,"2026-05-03":98,"2026-05-04":99,"2026-05-05":98,"2026-05-06":98,"2026-05-07":96,"2026-05-08":97,"2026-05-09":98,"2026-05-10":99,"2026-05-11":98,"2026-05-12":95}},{"id":16000061,"name":"GUS","ranks":{"2026-04-12":44,"2026-04-13":43,"2026-04-14":47,"2026-04-15":47,"2026-04-16":49,"2026-04-17":50,"2026-04-18":51,"2026-04-19":53,"2026-04-20":50,"2026-04-21":46,"2026-04-22":43,"2026-04-23":41,"2026-04-24":36,"2026-04-25":36,"2026-04-26":35,"2026-04-27":35,"2026-04-28":37,"2026-04-29":36,"2026-04-30":37,"2026-05-01":37,"2026-05-02":37,"2026-05-03":33,"2026-05-04":32,"2026-05-05":31,"2026-05-06":31,"2026-05-07":34,"2026-05-08":34,"2026-05-09":37,"2026-05-10":38,"2026-05-11":37,"2026-05-12":39}},{"id":16000062,"name":"BUSTER","ranks":{"2026-04-12":78,"2026-04-13":77,"2026-04-14":77,"2026-04-15":77,"2026-04-16":77,"2026-04-17":78,"2026-04-18":76,"2026-04-19":78,"2026-04-20":79,"2026-04-21":82,"2026-04-22":83,"2026-04-23":82,"2026-04-24":83,"2026-04-25":86,"2026-04-26":86,"2026-04-27":85,"2026-04-28":86,"2026-04-29":88,"2026-04-30":87,"2026-05-01":89,"2026-05-02":89,"2026-05-03":89,"2026-05-04":91,"2026-05-05":92,"2026-05-06":91,"2026-05-07":91,"2026-05-08":90,"2026-05-09":89,"2026-05-10":89,"2026-05-11":88,"2026-05-12":87}},{"id":16000063,"name":"CHESTER","ranks":{"2026-04-12":7,"2026-04-13":7,"2026-04-14":7,"2026-04-15":7,"2026-04-16":7,"2026-04-17":7,"2026-04-18":6,"2026-04-19":6,"2026-04-20":6,"2026-04-21":6,"2026-04-22":8,"2026-04-23":7,"2026-04-24":9,"2026-04-25":10,"2026-04-26":10,"2026-04-27":11,"2026-04-28":11,"2026-04-29":11,"2026-04-30":10,"2026-05-01":10,"2026-05-02":10,"2026-05-03":11,"2026-05-04":11,"2026-05-05":10,"2026-05-06":11,"2026-05-07":10,"2026-05-08":10,"2026-05-09":9,"2026-05-10":9,"2026-05-11":9,"2026-05-12":9}},{"id":16000064,"name":"GRAY","ranks":{"2026-04-12":45,"2026-04-13":45,"2026-04-14":45,"2026-04-15":50,"2026-04-16":52,"2026-04-17":55,"2026-04-18":56,"2026-04-19":56,"2026-04-20":57,"2026-04-21":56,"2026-04-22":55,"2026-04-23":54,"2026-04-24":54,"2026-04-25":53,"2026-04-26":54,"2026-04-27":51,"2026-04-28":52,"2026-04-29":53,"2026-04-30":54,"2026-05-01":54,"2026-05-02":56,"2026-05-03":56,"2026-05-04":57,"2026-05-05":57,"2026-05-06":56,"2026-05-07":56,"2026-05-08":55,"2026-05-09":54,"2026-05-10":54,"2026-05-11":56,"2026-05-12":57}},{"id":16000065,"name":"MANDY","ranks":{"2026-04-12":21,"2026-04-13":21,"2026-04-14":21,"2026-04-15":20,"2026-04-16":19,"2026-04-17":21,"2026-04-18":24,"2026-04-19":21,"2026-04-20":24,"2026-04-21":23,"2026-04-22":22,"2026-04-23":20,"2026-04-24":24,"2026-04-25":24,"2026-04-26":23,"2026-04-27":25,"2026-04-28":25,"2026-04-29":22,"2026-04-30":23,"2026-05-01":23,"2026-05-02":25,"2026-05-03":24,"2026-05-04":27,"2026-05-05":28,"2026-05-06":28,"2026-05-07":28,"2026-05-08":28,"2026-05-09":30,"2026-05-10":29,"2026-05-11":27,"2026-05-12":27}},{"id":16000066,"name":"R-T","ranks":{"2026-04-12":66,"2026-04-13":66,"2026-04-14":64,"2026-04-15":65,"2026-04-16":66,"2026-04-17":66,"2026-04-18":66,"2026-04-19":67,"2026-04-20":66,"2026-04-21":67,"2026-04-22":67,"2026-04-23":66,"2026-04-24":64,"2026-04-25":62,"2026-04-26":63,"2026-04-27":63,"2026-04-28":61,"2026-04-29":61,"2026-04-30":61,"2026-05-01":63,"2026-05-02":63,"2026-05-03":63,"2026-05-04":63,"2026-05-05":65,"2026-05-06":70,"2026-05-07":69,"2026-05-08":69,"2026-05-09":68,"2026-05-10":69,"2026-05-11":69,"2026-05-12":69}},{"id":16000067,"name":"WILLOW","ranks":{"2026-04-12":72,"2026-04-13":72,"2026-04-14":71,"2026-04-15":71,"2026-04-16":71,"2026-04-17":71,"2026-04-18":70,"2026-04-19":66,"2026-04-20":65,"2026-04-21":66,"2026-04-22":66,"2026-04-23":68,"2026-04-24":70,"2026-04-25":71,"2026-04-26":75,"2026-04-27":73,"2026-04-28":72,"2026-04-29":73,"2026-04-30":73,"2026-05-01":74,"2026-05-02":74,"2026-05-03":73,"2026-05-04":73,"2026-05-05":74,"2026-05-06":73,"2026-05-07":72,"2026-05-08":72,"2026-05-09":73,"2026-05-10":75,"2026-05-11":77,"2026-05-12":76}},{"id":16000068,"name":"MAISIE","ranks":{"2026-04-12":57,"2026-04-13":57,"2026-04-14":55,"2026-04-15":52,"2026-04-16":51,"2026-04-17":52,"2026-04-18":55,"2026-04-19":55,"2026-04-20":55,"2026-04-21":55,"2026-04-22":54,"2026-04-23":55,"2026-04-24":57,"2026-04-25":57,"2026-04-26":59,"2026-04-27":59,"2026-04-28":62,"2026-04-29":63,"2026-04-30":62,"2026-05-01":61,"2026-05-02":62,"2026-05-03":62,"2026-05-04":62,"2026-05-05":61,"2026-05-06":60,"2026-05-07":60,"2026-05-08":59,"2026-05-09":59,"2026-05-10":59,"2026-05-11":60,"2026-05-12":59}},{"id":16000069,"name":"HANK","ranks":{"2026-04-12":86,"2026-04-13":87,"2026-04-14":85,"2026-04-15":86,"2026-04-16":85,"2026-04-17":84,"2026-04-18":84,"2026-04-19":85,"2026-04-20":84,"2026-04-21":83,"2026-04-22":82,"2026-04-23":81,"2026-04-24":82,"2026-04-25":84,"2026-04-26":88,"2026-04-27":91,"2026-04-28":93,"2026-04-29":95,"2026-04-30":95,"2026-05-01":95,"2026-05-02":95,"2026-05-03":94,"2026-05-04":90,"2026-05-05":87,"2026-05-06":85,"2026-05-07":83,"2026-05-08":83,"2026-05-09":81,"2026-05-10":86,"2026-05-11":90,"2026-05-12":89}},{"id":16000070,"name":"CORDELIUS","ranks":{"2026-04-12":18,"2026-04-13":22,"2026-04-14":19,"2026-04-15":18,"2026-04-16":18,"2026-04-17":18,"2026-04-18":18,"2026-04-19":19,"2026-04-20":22,"2026-04-21":24,"2026-04-22":29,"2026-04-23":33,"2026-04-24":39,"2026-04-25":38,"2026-04-26":40,"2026-04-27":39,"2026-04-28":36,"2026-04-29":35,"2026-04-30":35,"2026-05-01":38,"2026-05-02":38,"2026-05-03":34,"2026-05-04":33,"2026-05-05":34,"2026-05-06":33,"2026-05-07":32,"2026-05-08":32,"2026-05-09":29,"2026-05-10":28,"2026-05-11":30,"2026-05-12":28}},{"id":16000071,"name":"DOUG","ranks":{"2026-04-12":32,"2026-04-13":29,"2026-04-14":25,"2026-04-15":23,"2026-04-16":23,"2026-04-17":25,"2026-04-18":27,"2026-04-19":30,"2026-04-20":31,"2026-04-21":39,"2026-04-22":46,"2026-04-23":50,"2026-04-24":52,"2026-04-25":51,"2026-04-26":55,"2026-04-27":53,"2026-04-28":55,"2026-04-29":57,"2026-04-30":58,"2026-05-01":58,"2026-05-02":60,"2026-05-03":58,"2026-05-04":54,"2026-05-05":54,"2026-05-06":51,"2026-05-07":49,"2026-05-08":48,"2026-05-09":46,"2026-05-10":46,"2026-05-11":52,"2026-05-12":52}},{"id":16000072,"name":"PEARL","ranks":{"2026-04-12":88,"2026-04-13":85,"2026-04-14":86,"2026-04-15":84,"2026-04-16":84,"2026-04-17":85,"2026-04-18":85,"2026-04-19":87,"2026-04-20":89,"2026-04-21":89,"2026-04-22":91,"2026-04-23":92,"2026-04-24":91,"2026-04-25":92,"2026-04-26":92,"2026-04-27":92,"2026-04-28":89,"2026-04-29":89,"2026-04-30":88,"2026-05-01":86,"2026-05-02":85,"2026-05-03":85,"2026-05-04":85,"2026-05-05":85,"2026-05-06":83,"2026-05-07":84,"2026-05-08":82,"2026-05-09":82,"2026-05-10":81,"2026-05-11":82,"2026-05-12":82}},{"id":16000073,"name":"CHUCK","ranks":{"2026-04-12":62,"2026-04-13":64,"2026-04-14":70,"2026-04-15":69,"2026-04-16":59,"2026-04-17":51,"2026-04-18":43,"2026-04-19":40,"2026-04-20":36,"2026-04-21":32,"2026-04-22":32,"2026-04-23":34,"2026-04-24":47,"2026-04-25":56,"2026-04-26":61,"2026-04-27":61,"2026-04-28":51,"2026-04-29":46,"2026-04-30":46,"2026-05-01":45,"2026-05-02":46,"2026-05-03":46,"2026-05-04":47,"2026-05-05":53,"2026-05-06":69,"2026-05-07":70,"2026-05-08":71,"2026-05-09":71,"2026-05-10":65,"2026-05-11":59,"2026-05-12":54}},{"id":16000074,"name":"CHARLIE","ranks":{"2026-04-12":65,"2026-04-13":65,"2026-04-14":65,"2026-04-15":67,"2026-04-16":67,"2026-04-17":67,"2026-04-18":68,"2026-04-19":70,"2026-04-20":70,"2026-04-21":72,"2026-04-22":74,"2026-04-23":74,"2026-04-24":74,"2026-04-25":70,"2026-04-26":67,"2026-04-27":68,"2026-04-28":65,"2026-04-29":65,"2026-04-30":64,"2026-05-01":64,"2026-05-02":64,"2026-05-03":68,"2026-05-04":69,"2026-05-05":68,"2026-05-06":67,"2026-05-07":65,"2026-05-08":65,"2026-05-09":64,"2026-05-10":63,"2026-05-11":62,"2026-05-12":64}},{"id":16000075,"name":"MICO","ranks":{"2026-04-12":28,"2026-04-13":26,"2026-04-14":28,"2026-04-15":29,"2026-04-16":30,"2026-04-17":31,"2026-04-18":30,"2026-04-19":31,"2026-04-20":30,"2026-04-21":29,"2026-04-22":28,"2026-04-23":30,"2026-04-24":29,"2026-04-25":29,"2026-04-26":30,"2026-04-27":32,"2026-04-28":29,"2026-04-29":31,"2026-04-30":33,"2026-05-01":33,"2026-05-02":35,"2026-05-03":38,"2026-05-04":37,"2026-05-05":38,"2026-05-06":37,"2026-05-07":37,"2026-05-08":37,"2026-05-09":36,"2026-05-10":35,"2026-05-11":33,"2026-05-12":34}},{"id":16000076,"name":"KIT","ranks":{"2026-04-12":50,"2026-04-13":47,"2026-04-14":44,"2026-04-15":45,"2026-04-16":47,"2026-04-17":48,"2026-04-18":47,"2026-04-19":48,"2026-04-20":47,"2026-04-21":49,"2026-04-22":49,"2026-04-23":45,"2026-04-24":44,"2026-04-25":41,"2026-04-26":42,"2026-04-27":41,"2026-04-28":38,"2026-04-29":41,"2026-04-30":43,"2026-05-01":44,"2026-05-02":44,"2026-05-03":43,"2026-05-04":45,"2026-05-05":47,"2026-05-06":47,"2026-05-07":43,"2026-05-08":43,"2026-05-09":40,"2026-05-10":39,"2026-05-11":40,"2026-05-12":38}},{"id":16000077,"name":"LARRY \u0026 LAWRIE","ranks":{"2026-04-12":56,"2026-04-13":56,"2026-04-14":57,"2026-04-15":54,"2026-04-16":55,"2026-04-17":60,"2026-04-18":64,"2026-04-19":65,"2026-04-20":69,"2026-04-21":73,"2026-04-22":77,"2026-04-23":83,"2026-04-24":84,"2026-04-25":88,"2026-04-26":91,"2026-04-27":90,"2026-04-28":90,"2026-04-29":90,"2026-04-30":91,"2026-05-01":92,"2026-05-02":90,"2026-05-03":91,"2026-05-04":92,"2026-05-05":93,"2026-05-06":92,"2026-05-07":93,"2026-05-08":93,"2026-05-09":94,"2026-05-10":94,"2026-05-11":94,"2026-05-12":94}},{"id":16000078,"name":"MELODIE","ranks":{"2026-04-12":47,"2026-04-13":46,"2026-04-14":53,"2026-04-15":57,"2026-04-16":58,"2026-04-17":54,"2026-04-18":53,"2026-04-19":52,"2026-04-20":52,"2026-04-21":50,"2026-04-22":48,"2026-04-23":44,"2026-04-24":48,"2026-04-25":55,"2026-04-26":56,"2026-04-27":55,"2026-04-28":56,"2026-04-29":58,"2026-04-30":57,"2026-05-01":55,"2026-05-02":53,"2026-05-03":52,"2026-05-04":53,"2026-05-05":52,"2026-05-06":54,"2026-05-07":54,"2026-05-08":53,"2026-05-09":55,"2026-05-10":55,"2026-05-11":54,"2026-05-12":55}},{"id":16000079,"name":"ANGELO","ranks":{"2026-04-12":52,"2026-04-13":49,"2026-04-14":49,"2026-04-15":49,"2026-04-16":46,"2026-04-17":45,"2026-04-18":50,"2026-04-19":50,"2026-04-20":54,"2026-04-21":54,"2026-04-22":56,"2026-04-23":56,"2026-04-24":59,"2026-04-25":59,"2026-04-26":58,"2026-04-27":58,"2026-04-28":59,"2026-04-29":59,"2026-04-30":59,"2026-05-01":57,"2026-05-02":54,"2026-05-03":55,"2026-05-04":56,"2026-05-05":56,"2026-05-06":55,"2026-05-07":55,"2026-05-08":58,"2026-05-09":58,"2026-05-10":58,"2026-05-11":55,"2026-05-12":56}},{"id":16000080,"name":"DRACO","ranks":{"2026-04-12":91,"2026-04-13":93,"2026-04-14":93,"2026-04-15":92,"2026-04-16":91,"2026-04-17":92,"2026-04-18":90,"2026-04-19":90,"2026-04-20":90,"2026-04-21":90,"2026-04-22":89,"2026-04-23":89,"2026-04-24":88,"2026-04-25":87,"2026-04-26":82,"2026-04-27":80,"2026-04-28":78,"2026-04-29":77,"2026-04-30":76,"2026-05-01":76,"2026-05-02":77,"2026-05-03":77,"2026-05-04":77,"2026-05-05":76,"2026-05-06":76,"2026-05-07":76,"2026-05-08":76,"2026-05-09":76,"2026-05-10":78,"2026-05-11":79,"2026-05-12":79}},{"id":16000081,"name":"LILY","ranks":{"2026-04-12":38,"2026-04-13":38,"2026-04-14":36,"2026-04-15":36,"2026-04-16":34,"2026-04-17":34,"2026-04-18":35,"2026-04-19":37,"2026-04-20":42,"2026-04-21":42,"2026-04-22":42,"2026-04-23":43,"2026-04-24":40,"2026-04-25":42,"2026-04-26":43,"2026-04-27":42,"2026-04-28":44,"2026-04-29":44,"2026-04-30":45,"2026-05-01":46,"2026-05-02":45,"2026-05-03":45,"2026-05-04":46,"2026-05-05":45,"2026-05-06":45,"2026-05-07":45,"2026-05-08":45,"2026-05-09":45,"2026-05-10":45,"2026-05-11":43,"2026-05-12":43}},{"id":16000082,"name":"BERRY","ranks":{"2026-04-12":77,"2026-04-13":78,"2026-04-14":79,"2026-04-15":79,"2026-04-16":81,"2026-04-17":81,"2026-04-18":78,"2026-04-19":77,"2026-04-20":77,"2026-04-21":77,"2026-04-22":76,"2026-04-23":75,"2026-04-24":77,"2026-04-25":77,"2026-04-26":81,"2026-04-27":83,"2026-04-28":83,"2026-04-29":84,"2026-04-30":83,"2026-05-01":84,"2026-05-02":84,"2026-05-03":84,"2026-05-04":83,"2026-05-05":84,"2026-05-06":84,"2026-05-07":85,"2026-05-08":85,"2026-05-09":84,"2026-05-10":85,"2026-05-11":86,"2026-05-12":84}},{"id":16000083,"name":"CLANCY","ranks":{"2026-04-12":1,"2026-04-13":1,"2026-04-14":1,"2026-04-15":1,"2026-04-16":1,"2026-04-17":1,"2026-04-18":1,"2026-04-19":1,"2026-04-20":1,"2026-04-21":1,"2026-04-22":1,"2026-04-23":1,"2026-04-24":1,"2026-04-25":1,"2026-04-26":1,"2026-04-27":1,"2026-04-28":3,"2026-04-29":5,"2026-04-30":6,"2026-05-01":6,"2026-05-02":6,"2026-05-03":5,"2026-05-04":6,"2026-05-05":5,"2026-05-06":5,"2026-05-07":4,"2026-05-08":4,"2026-05-09":5,"2026-05-10":6,"2026-05-11":6,"2026-05-12":6}},{"id":16000084,"name":"MOE","ranks":{"2026-04-12":82,"2026-04-13":83,"2026-04-14":82,"2026-04-15":82,"2026-04-16":82,"2026-04-17":82,"2026-04-18":80,"2026-04-19":80,"2026-04-20":81,"2026-04-21":80,"2026-04-22":78,"2026-04-23":79,"2026-04-24":80,"2026-04-25":83,"2026-04-26":85,"2026-04-27":88,"2026-04-28":88,"2026-04-29":87,"2026-04-30":89,"2026-05-01":87,"2026-05-02":86,"2026-05-03":86,"2026-05-04":86,"2026-05-05":86,"2026-05-06":87,"2026-05-07":89,"2026-05-08":89,"2026-05-09":90,"2026-05-10":90,"2026-05-11":89,"2026-05-12":88}},{"id":16000085,"name":"KENJI","ranks":{"2026-04-12":24,"2026-04-13":27,"2026-04-14":26,"2026-04-15":27,"2026-04-16":26,"2026-04-17":24,"2026-04-18":20,"2026-04-19":20,"2026-04-20":20,"2026-04-21":21,"2026-04-22":21,"2026-04-23":23,"2026-04-24":30,"2026-04-25":33,"2026-04-26":36,"2026-04-27":36,"2026-04-28":35,"2026-04-29":37,"2026-04-30":38,"2026-05-01":39,"2026-05-02":39,"2026-05-03":39,"2026-05-04":38,"2026-05-05":33,"2026-05-06":32,"2026-05-07":31,"2026-05-08":31,"2026-05-09":33,"2026-05-10":33,"2026-05-11":34,"2026-05-12":31}},{"id":16000086,"name":"SHADE","ranks":{"2026-04-12":49,"2026-04-13":51,"2026-04-14":48,"2026-04-15":44,"2026-04-16":43,"2026-04-17":40,"2026-04-18":39,"2026-04-19":32,"2026-04-20":33,"2026-04-21":34,"2026-04-22":35,"2026-04-23":36,"2026-04-24":42,"2026-04-25":40,"2026-04-26":47,"2026-04-27":54,"2026-04-28":54,"2026-04-29":54,"2026-04-30":56,"2026-05-01":59,"2026-05-02":55,"2026-05-03":50,"2026-05-04":49,"2026-05-05":46,"2026-05-06":41,"2026-05-07":41,"2026-05-08":42,"2026-05-09":42,"2026-05-10":48,"2026-05-11":47,"2026-05-12":46}},{"id":16000087,"name":"JUJU","ranks":{"2026-04-12":75,"2026-04-13":75,"2026-04-14":74,"2026-04-15":75,"2026-04-16":75,"2026-04-17":77,"2026-04-18":79,"2026-04-19":79,"2026-04-20":80,"2026-04-21":79,"2026-04-22":80,"2026-04-23":77,"2026-04-24":76,"2026-04-25":76,"2026-04-26":78,"2026-04-27":78,"2026-04-28":77,"2026-04-29":76,"2026-04-30":80,"2026-05-01":83,"2026-05-02":83,"2026-05-03":83,"2026-05-04":84,"2026-05-05":82,"2026-05-06":82,"2026-05-07":82,"2026-05-08":84,"2026-05-09":85,"2026-05-10":82,"2026-05-11":80,"2026-05-12":81}},{"id":16000089,"name":"MEEPLE","ranks":{"2026-04-12":55,"2026-04-13":54,"2026-04-14":56,"2026-04-15":56,"2026-04-16":57,"2026-04-17":57,"2026-04-18":58,"2026-04-19":58,"2026-04-20":58,"2026-04-21":58,"2026-04-22":57,"2026-04-23":57,"2026-04-24":56,"2026-04-25":52,"2026-04-26":48,"2026-04-27":45,"2026-04-28":45,"2026-04-29":45,"2026-04-30":47,"2026-05-01":47,"2026-05-02":49,"2026-05-03":51,"2026-05-04":55,"2026-05-05":55,"2026-05-06":53,"2026-05-07":53,"2026-05-08":52,"2026-05-09":52,"2026-05-10":50,"2026-05-11":46,"2026-05-12":44}},{"id":16000090,"name":"OLLIE","ranks":{"2026-04-12":95,"2026-04-13":95,"2026-04-14":95,"2026-04-15":96,"2026-04-16":95,"2026-04-17":95,"2026-04-18":95,"2026-04-19":95,"2026-04-20":94,"2026-04-21":96,"2026-04-22":96,"2026-04-23":95,"2026-04-24":97,"2026-04-25":98,"2026-04-26":99,"2026-04-27":100,"2026-04-28":98,"2026-04-29":98,"2026-04-30":99,"2026-05-01":98,"2026-05-02":98,"2026-05-03":100,"2026-05-04":100,"2026-05-05":100,"2026-05-06":100,"2026-05-07":100,"2026-05-08":99,"2026-05-09":99,"2026-05-10":100,"2026-05-11":100,"2026-05-12":100}},{"id":16000091,"name":"LUMI","ranks":{"2026-04-12":99,"2026-04-13":99,"2026-04-14":100,"2026-04-15":100,"2026-04-16":100,"2026-04-17":100,"2026-04-18":100,"2026-04-19":100,"2026-04-20":100,"2026-04-21":100,"2026-04-22":100,"2026-04-23":99,"2026-04-24":90,"2026-04-25":79,"2026-04-26":71,"2026-04-27":64,"2026-04-28":64,"2026-04-29":56,"2026-04-30":53,"2026-05-01":53,"2026-05-02":59,"2026-05-03":60,"2026-05-04":61,"2026-05-05":62,"2026-05-06":62,"2026-05-07":62,"2026-05-08":62,"2026-05-09":63,"2026-05-10":62,"2026-05-11":63,"2026-05-12":62}},{"id":16000092,"name":"FINX","ranks":{"2026-04-12":87,"2026-04-13":86,"2026-04-14":87,"2026-04-15":87,"2026-04-16":87,"2026-04-17":86,"2026-04-18":87,"2026-04-19":86,"2026-04-20":86,"2026-04-21":85,"2026-04-22":85,"2026-04-23":84,"2026-04-24":81,"2026-04-25":81,"2026-04-26":79,"2026-04-27":81,"2026-04-28":81,"2026-04-29":79,"2026-04-30":81,"2026-05-01":79,"2026-05-02":80,"2026-05-03":80,"2026-05-04":81,"2026-05-05":78,"2026-05-06":81,"2026-05-07":80,"2026-05-08":78,"2026-05-09":80,"2026-05-10":79,"2026-05-11":76,"2026-05-12":73}},{"id":16000093,"name":"JAE-YONG","ranks":{"2026-04-12":100,"2026-04-13":100,"2026-04-14":99,"2026-04-15":99,"2026-04-16":99,"2026-04-17":99,"2026-04-18":99,"2026-04-19":99,"2026-04-20":99,"2026-04-21":99,"2026-04-22":99,"2026-04-23":100,"2026-04-24":100,"2026-04-25":102,"2026-04-26":102,"2026-04-27":102,"2026-04-28":102,"2026-04-29":102,"2026-04-30":102,"2026-05-01":102,"2026-05-02":102,"2026-05-03":102,"2026-05-04":102,"2026-05-05":102,"2026-05-06":102,"2026-05-07":102,"2026-05-08":102,"2026-05-09":102,"2026-05-10":102,"2026-05-11":102,"2026-05-12":102}},{"id":16000094,"name":"KAZE","ranks":{"2026-04-12":53,"2026-04-13":53,"2026-04-14":52,"2026-04-15":55,"2026-04-16":54,"2026-04-17":53,"2026-04-18":52,"2026-04-19":51,"2026-04-20":51,"2026-04-21":52,"2026-04-22":51,"2026-04-23":51,"2026-04-24":51,"2026-04-25":49,"2026-04-26":52,"2026-04-27":47,"2026-04-28":46,"2026-04-29":47,"2026-04-30":48,"2026-05-01":48,"2026-05-02":48,"2026-05-03":48,"2026-05-04":50,"2026-05-05":50,"2026-05-06":52,"2026-05-07":52,"2026-05-08":54,"2026-05-09":53,"2026-05-10":53,"2026-05-11":53,"2026-05-12":53}},{"id":16000095,"name":"ALLI","ranks":{"2026-04-12":76,"2026-04-13":76,"2026-04-14":73,"2026-04-15":73,"2026-04-16":72,"2026-04-17":69,"2026-04-18":67,"2026-04-19":69,"2026-04-20":68,"2026-04-21":68,"2026-04-22":68,"2026-04-23":73,"2026-04-24":71,"2026-04-25":72,"2026-04-26":76,"2026-04-27":74,"2026-04-28":74,"2026-04-29":74,"2026-04-30":75,"2026-05-01":75,"2026-05-02":75,"2026-05-03":78,"2026-05-04":78,"2026-05-05":79,"2026-05-06":78,"2026-05-07":77,"2026-05-08":79,"2026-05-09":77,"2026-05-10":76,"2026-05-11":74,"2026-05-12":74}},{"id":16000096,"name":"TRUNK","ranks":{"2026-04-12":94,"2026-04-13":92,"2026-04-14":92,"2026-04-15":89,"2026-04-16":89,"2026-04-17":88,"2026-04-18":86,"2026-04-19":83,"2026-04-20":78,"2026-04-21":75,"2026-04-22":71,"2026-04-23":67,"2026-04-24":67,"2026-04-25":66,"2026-04-26":68,"2026-04-27":76,"2026-04-28":79,"2026-04-29":83,"2026-04-30":85,"2026-05-01":85,"2026-05-02":88,"2026-05-03":87,"2026-05-04":87,"2026-05-05":90,"2026-05-06":90,"2026-05-07":90,"2026-05-08":91,"2026-05-09":91,"2026-05-10":92,"2026-05-11":93,"2026-05-12":93}},{"id":16000097,"name":"MINA","ranks":{"2026-04-12":61,"2026-04-13":61,"2026-04-14":63,"2026-04-15":63,"2026-04-16":65,"2026-04-17":59,"2026-04-18":49,"2026-04-19":42,"2026-04-20":34,"2026-04-21":31,"2026-04-22":26,"2026-04-23":24,"2026-04-24":22,"2026-04-25":23,"2026-04-26":27,"2026-04-27":23,"2026-04-28":22,"2026-04-29":20,"2026-04-30":21,"2026-05-01":20,"2026-05-02":21,"2026-05-03":21,"2026-05-04":21,"2026-05-05":21,"2026-05-06":21,"2026-05-07":23,"2026-05-08":19,"2026-05-09":18,"2026-05-10":18,"2026-05-11":16,"2026-05-12":16}},{"id":16000098,"name":"ZIGGY","ranks":{"2026-04-12":39,"2026-04-13":40,"2026-04-14":39,"2026-04-15":39,"2026-04-16":41,"2026-04-17":39,"2026-04-18":38,"2026-04-19":38,"2026-04-20":39,"2026-04-21":38,"2026-04-22":38,"2026-04-23":39,"2026-04-24":41,"2026-04-25":43,"2026-04-26":51,"2026-04-27":56,"2026-04-28":58,"2026-04-29":64,"2026-04-30":68,"2026-05-01":69,"2026-05-02":72,"2026-05-03":74,"2026-05-04":76,"2026-05-05":80,"2026-05-06":79,"2026-05-07":81,"2026-05-08":81,"2026-05-09":83,"2026-05-10":84,"2026-05-11":85,"2026-05-12":83}},{"id":16000099,"name":"PIERCE","ranks":{"2026-04-12":11,"2026-04-13":11,"2026-04-14":11,"2026-04-15":11,"2026-04-16":11,"2026-04-17":11,"2026-04-18":11,"2026-04-19":11,"2026-04-20":11,"2026-04-21":11,"2026-04-22":11,"2026-04-23":11,"2026-04-24":11,"2026-04-25":13,"2026-04-26":14,"2026-04-27":15,"2026-04-28":15,"2026-04-29":14,"2026-04-30":14,"2026-05-01":15,"2026-05-02":15,"2026-05-03":15,"2026-05-04":15,"2026-05-05":14,"2026-05-06":15,"2026-05-07":15,"2026-05-08":15,"2026-05-09":16,"2026-05-10":16,"2026-05-11":17,"2026-05-12":18}},{"id":16000100,"name":"GIGI","ranks":{"2026-04-12":98,"2026-04-13":98,"2026-04-14":98,"2026-04-15":98,"2026-04-16":98,"2026-04-17":98,"2026-04-18":98,"2026-04-19":98,"2026-04-20":98,"2026-04-21":98,"2026-04-22":98,"2026-04-23":98,"2026-04-24":99,"2026-04-25":99,"2026-04-26":97,"2026-04-27":95,"2026-04-28":94,"2026-04-29":94,"2026-04-30":93,"2026-05-01":94,"2026-05-02":92,"2026-05-03":93,"2026-05-04":89,"2026-05-05":89,"2026-05-06":89,"2026-05-07":88,"2026-05-08":88,"2026-05-09":87,"2026-05-10":88,"2026-05-11":87,"2026-05-12":85}},{"id":16000101,"name":"GLOWY","ranks":{"2026-04-12":85,"2026-04-13":88,"2026-04-14":90,"2026-04-15":95,"2026-04-16":96,"2026-04-17":96,"2026-04-18":96,"2026-04-19":96,"2026-04-20":96,"2026-04-21":95,"2026-04-22":95,"2026-04-23":94,"2026-04-24":94,"2026-04-25":93,"2026-04-26":93,"2026-04-27":93,"2026-04-28":92,"2026-04-29":92,"2026-04-30":90,"2026-05-01":91,"2026-05-02":93,"2026-05-03":95,"2026-05-04":95,"2026-05-05":95,"2026-05-06":95,"2026-05-07":97,"2026-05-08":95,"2026-05-09":95,"2026-05-10":95,"2026-05-11":95,"2026-05-12":96}},{"id":16000102,"name":"SIRIUS","ranks":{"2026-04-12":9,"2026-04-13":9,"2026-04-14":8,"2026-04-15":8,"2026-04-16":9,"2026-04-17":8,"2026-04-18":9,"2026-04-19":8,"2026-04-20":8,"2026-04-21":8,"2026-04-22":7,"2026-04-23":9,"2026-04-24":6,"2026-04-25":7,"2026-04-26":8,"2026-04-27":10,"2026-04-28":8,"2026-04-29":10,"2026-04-30":11,"2026-05-01":11,"2026-05-02":14,"2026-05-03":14,"2026-05-04":14,"2026-05-05":17,"2026-05-06":19,"2026-05-07":20,"2026-05-08":22,"2026-05-09":20,"2026-05-10":21,"2026-05-11":20,"2026-05-12":17}},{"id":16000103,"name":"NAJIA","ranks":{"2026-04-12":2,"2026-04-13":2,"2026-04-14":2,"2026-04-15":2,"2026-04-16":2,"2026-04-17":2,"2026-04-18":2,"2026-04-19":2,"2026-04-20":2,"2026-04-21":2,"2026-04-22":2,"2026-04-23":2,"2026-04-24":2,"2026-04-25":2,"2026-04-26":2,"2026-04-27":3,"2026-04-28":4,"2026-04-29":3,"2026-04-30":5,"2026-05-01":5,"2026-05-02":5,"2026-05-03":4,"2026-05-04":5,"2026-05-05":6,"2026-05-06":8,"2026-05-07":9,"2026-05-08":9,"2026-05-09":10,"2026-05-10":10,"2026-05-11":11,"2026-05-12":12}},{"id":16000104,"name":"DAMIAN","ranks":{"2026-04-25":78,"2026-04-26":16,"2026-04-27":4,"2026-04-28":1,"2026-04-29":1,"2026-04-30":1,"2026-05-01":1,"2026-05-02":1,"2026-05-03":1,"2026-05-04":1,"2026-05-05":1,"2026-05-06":1,"2026-05-07":1,"2026-05-08":1,"2026-05-09":1,"2026-05-10":1,"2026-05-11":1,"2026-05-12":1}}]</script>
+        <script src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/meta-tracker.js" defer="defer"></script>
+      
+        <script defer="defer" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;17ef82001b884b9090ea3dbc54b727e6&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+    
+        
+    <iframe style="display: none;" name="__tcfapiLocator"></iframe><iframe style="display: none;" name="__gppLocator"></iframe><iframe marginwidth="0" marginheight="0" scrolling="no" frameborder="0" id="15befb4c5096068" width="0" height="0" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/a_003.htm" style="display: none; height: 0px; width: 0px; border: 0px;" name="__pb_locator__"></iframe><iframe src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/aframe.htm" width="0" height="0" style="display: none;"></iframe><style id="publift-widget-Sticky_Footer-styles">
+.publift-widget-Sticky_Footer-container {
+  direction: ltr;
+  z-index: 2147483645;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 90px;
+  transition: transform .3s linear, height .3s linear;
+  
+  left: 0;
+}
+
+.publift-widget-Sticky_Footer-container-background {
+  background-color: #EFEFEF;
+  opacity: 1;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.publift-widget-Sticky_Footer-button {
+  width: 40px;
+  margin-left: 2px;
+  height: 20px;
+  background-color: #EFEFEF;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  display: none;
+  transition: top .3s linear;
+  border-radius: 2px 2px 0 0; top: -20px;
+}
+.publift-widget-Sticky_Footer-button :first-child, .publift-widget-Sticky_Footer-button :last-child  {
+  background-color: #313131;
+  width: 13px;
+  height: 3px;
+  border-radius: 2px;
+}
+.publift-widget-Sticky_Footer-button :first-child {
+  transform: rotate(30deg) translateX(2px);
+}
+.publift-widget-Sticky_Footer-button :last-child {
+  transform: rotate(-30deg) translateX(-2px);
+}
+.publift-widget-Sticky_Footer {
+  width: 100%;
+  height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform .3s linear, height .3s linear;
+  border-top: 0px solid #EFEFEF;
+  
+}
+.publift-widget-Sticky_Footer-container.closed {
+  height: 0px !important;
+}
+.publift-widget-Sticky_Footer-container.closed .publift-widget-Sticky_Footer-button {
+  visibility: hidden;
+  display: none;
+}
+.publift-widget-Sticky_Footer-container.closed .publift-widget-Sticky_Footer-button :first-child {
+  transform: rotate(-30deg) translateX(2px);
+}
+.publift-widget-Sticky_Footer-container.closed .publift-widget-Sticky_Footer-button :last-child {
+  transform: rotate(30deg) translateX(-2px);
+}
+
+</style><div class="publift-widget-Sticky_Footer-container" style="display: block">
+<div class="publift-widget-Sticky_Footer-container-background">
+</div>
+  <div class="publift-widget-Sticky_Footer-button" style="display: flex;">
+    <div></div>
+    <div></div>
+  </div>
+  <div class="publift-widget-Sticky_Footer">
+  <div id="fuse-injected-Sticky_Footer-1" data-fuse="Sticky_Footer" data-fuse-injected-at="1778597322418" class="fuse-slot-sticky" data-fuse-code="fuse-slot-Sticky_Footer-1" data-fuse-zone-instance="zone-instance-Sticky_Footer-1" data-fuse-slot="fuse-slot-Sticky_Footer-1" data-gpid="/71161633,23335392553/BRWLYTX_brawlytix/Sticky_Footer#single-1" data-fuse-processed-at="1370"><div id="fuse-slot-Sticky_Footer-1" class="fuse-slot" style="max-width: inherit; max-height: inherit;" data-google-query-id="CNr3jK3_s5QDFShOHgIdxhgBiQ"><div id="google_ads_iframe_/71161633,23335392553/BRWLYTX_brawlytix/Sticky_Footer_0__container__" style="border: 0pt; margin: auto; text-align: center; width: 728px; height: 90px;"><iframe frameborder="0" style="border: 0px; vertical-align: bottom;" src="Best%20Brawlers%20in%20Brawl%20Stars%20_%20Brawlytix_files/container_003.htm" id="google_ads_iframe_/71161633,23335392553/BRWLYTX_brawlytix/Sticky_Footer_0" title="3rd party ad content" name="" scrolling="no" marginwidth="0" marginheight="0" width="728" height="90" data-is-safeframe="true" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" aria-label="Advertisement" tabindex="0" data-google-container-id="3" data-load-complete="true"></iframe></div></div></div></div>
+</div><style id="publift-fuse-styles">
+      .fuse-slot-mini-scroller .fuse-slot {
+        top: 0px;
+        position: sticky !important;
+        overflow: hidden !important;
+      }
+      .fuse-slot-mini-scroller {
+        overflow: initial !important;
+        display: block !important;
+      }
+      
+    .fuse-slot-scroll-to-stick .fuse-slot {
+      z-index: 9999;
+      top: 0px;
+      position: fixed;
+      width: 100%;
+      pointer-events: auto;
+    }
+    .publift-widget-interscroller {
+      top: 0px;
+    }</style></body></html>

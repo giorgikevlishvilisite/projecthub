@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPS APP</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #e8ff50;
+    --accent2: #ffffff;
+    --accent3: #000000;
+    --text: #e8e8f0;
+    --muted: #555570;
+    --card: #14141e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    /* background-image:
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 60px 60px; */
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
+
+  /* Radial glow */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 10vw, 88px);
+    letter-spacing: 8px;
+    color: transparent;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent3) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    animation: logoGlow 4s ease-in-out infinite;
+  }
+
+  @keyframes logoGlow {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(0,255,136,0.3)); }
+    50% { filter: drop-shadow(0 0 40px rgba(0,255,136,0.6)); }
+  }
+
+  .tagline {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* Locate Button */
+  .locate-btn {
+    width: 100%;
+    padding: 20px;
+    background: transparent;
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .locate-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+
+  /* .locate-btn:hover::before { transform: translateX(0); } */
+  .locate-btn:hover { color: var(--bg); }
+  .locate-btn:disabled { border-color: var(--muted); color: var(--muted); cursor: not-allowed; }
+  .locate-btn:disabled::before { display: none; }
+
+  /* Pulse animation for scanning state */
+  .locate-btn.scanning {
+    animation: scanPulse 1.5s ease-in-out infinite;
+    border-color: var(--accent3);
+    color: var(--accent3);
+  }
+  .locate-btn.scanning::before { display: none; }
+
+  @keyframes scanPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(68,136,255,0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(68,136,255,0); }
+  }
+
+  /* Main location card */
+  .location-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: none;
+    animation: cardIn 0.5s ease forwards;
+  }
+
+  .location-card.visible { display: block; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .place-header {
+    padding: 32px 28px 20px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .place-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3), var(--accent2));
+  }
+
+  .place-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .place-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 6vw, 52px);
+    letter-spacing: 3px;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .place-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  /* Coordinate grid */
+  .coord-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .coord-cell {
+    background: var(--card);
+    padding: 20px 24px;
+  }
+
+  .coord-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .coord-value {
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    color: var(--accent3);
+    font-weight: 700;
+  }
+
+  /* Detail rows */
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .detail-cell {
+    background: var(--card);
+    padding: 16px 24px;
+  }
+
+  .detail-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .detail-value.highlight {
+    color: var(--accent2);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+  }
+
+  /* Map placeholder / link section */
+  .map-section {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .map-btn {
+    padding: 10px 20px;
+    background: transparent;
+    border: 0.000000000000000001px solid var(--border);
+    border-radius: 0.000000000000000001px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .map-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+
+  /* Status bar */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-height: 44px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .status-dot.active {
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+
+  .status-dot.scanning {
+    background: var(--accent3);
+    animation: dotPulse 0.8s ease-in-out infinite;
+  }
+
+  .status-dot.error {
+    background: var(--accent2);
+    box-shadow: 0 0 8px var(--accent2);
+  }
+
+  @keyframes dotPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Accuracy indicator */
+  .accuracy-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .accuracy-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* Timestamp */
+  .timestamp {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    padding: 12px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .live-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: dotPulse 1s ease-in-out infinite;
+  }
+
+  /* Error card */
+  .error-card {
+    background: var(--card);
+    border: 1px solid rgba(255,51,102,0.3);
+    border-radius: 8px;
+    padding: 24px;
+    display: none;
+    animation: cardIn 0.3s ease forwards;
+  }
+  .error-card.visible { display: block; }
+
+  .error-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .error-msg {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    background: linear-gradient(90deg, var(--border) 25%, var(--surface) 50%, var(--border) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 3px;
+    height: 14px;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  @media (max-width: 480px) {
+    .coord-grid, .detail-grid { grid-template-columns: 1fr; }
+    .place-name { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+  <link rel="icon" href="https://www.geotab.com/CMS-Media-production/Blog/NA/_2020/May/GPS-update/blog-what-is-gps-hero@2x.png" type="image/x-icon">
+<div class="container">
+
+  <header>
+    <div class="logo">GPS</div>
+    <div class="tagline"></div>
+  </header>
+
+  <div class="status-bar" id="statusBar">
+    <div class="status-dot" id="statusDot"></div>
+    <span id="statusText"></span>
+  </div>
+
+  <button class="locate-btn" id="locateBtn" onclick="locate()">
+     &nbsp; Find My Location
+  </button>
+
+  <div class="error-card" id="errorCard">
+    <div class="error-title">⚠ Location Error</div>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <div class="location-card" id="locationCard">
+
+    <div class="place-header">
+      <div class="place-label">here</div>
+      <div class="place-name" id="placeName">—</div>
+      <div class="place-sub" id="placeSub">—</div>
+    </div>
+
+    <div class="coord-grid">
+      <div class="coord-cell">
+        <div class="coord-label">Latitude</div>
+        <div class="coord-value" id="latVal">—</div>
+      </div>
+      <div class="coord-cell">
+        <div class="coord-label">Longitude</div>
+        <div class="coord-value" id="lngVal">—</div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-cell">
+        <div class="detail-label">Accuracy</div>
+        <div class="detail-value highlight" id="accVal">—</div>
+        <div class="accuracy-bar"><div class="accuracy-fill" id="accBar" style="width:0%"></div></div>
+      </div>
+      <div class="detail-cell">
+        <div class="detail-label">Altitude</div>
+        <div class="detail-value" id="altVal">—</div>
+      </div>
+      <div class="detail-cell">
+        <div class="detail-label">Country</div>
+        <div class="detail-value" id="countryVal">—</div>
+      </div>
+      <div class="detail-cell">
+        <div class="detail-value" id="postcodeVal">—</div>
+      </div>
+      <div class="detail-cell">
+        <div class="detail-label">Road / Street</div>
+        <div class="detail-value" id="roadVal">—</div>
+      </div>
+      <div class="detail-cell">
+        <div class="detail-label">District</div>
+        <div class="detail-value" id="districtVal">—</div>
+      </div>
+    </div>
+
+    <div class="map-section">
+    <button class="map-btn" onclick="copyCoords()">Copy Coords</button>
+      <a class="map-btn" id="googleMapsLink" ></a>
+      <a class="map-btn" id="osmLink" target="_blank"></a>
+    </div>
+
+    <div class="timestamp">
+      <span id="timestampVal">—</span>
+      <span class="live-badge"><span class="live-dot"></span> Live</span>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  let currentLat = null, currentLng = null;
+
+  function setStatus(msg, type = 'idle') {
+    const dot = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+    text.textContent = msg;
+    dot.className = 'status-dot';
+    if (type === 'active') dot.classList.add('active');
+    if (type === 'scanning') dot.classList.add('scanning');
+    if (type === 'error') dot.classList.add('error');
+  }
+
+  async function locate() {
+    const btn = document.getElementById('locateBtn');
+    const card = document.getElementById('locationCard');
+    const errCard = document.getElementById('errorCard');
+
+    errCard.classList.remove('visible');
+    btn.classList.add('scanning');
+    btn.disabled = true;
+    btn.textContent = 'wait!!!';
+    setStatus('');
+
+    if (!navigator.geolocation) {
+      showError('Your browser does not support geolocation.');
+      resetBtn();
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const { latitude, longitude, accuracy, altitude } = pos.coords;
+        currentLat = latitude;
+        currentLng = longitude;
+
+        setStatus('');
+
+        document.getElementById('latVal').textContent = latitude.toFixed(6) + '°';
+        document.getElementById('lngVal').textContent = longitude.toFixed(6) + '°';
+
+        const accM = Math.round(accuracy);
+        document.getElementById('accVal').textContent = '± ' + accM + ' m';
+        const accPct = Math.max(10, Math.min(100, 100 - (accuracy / 5)));
+        document.getElementById('accBar').style.width = accPct + '%';
+
+        document.getElementById('altVal').textContent = altitude ? Math.round(altitude) + ' m' : 'N/A';
+
+        document.getElementById('googleMapsLink').href = `https://www.google.com/maps?q=${latitude},${longitude}`;
+        document.getElementById('osmLink').href = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}&zoom=15`;
+
+        const now = new Date();
+        document.getElementById('timestampVal').textContent =
+          now.toLocaleDateString() + ' · ' + now.toLocaleTimeString();
+
+        card.classList.add('visible');
+
+        // Reverse geocode using Nominatim (OSM, free, no key needed)
+        try {
+          const url = `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json&addressdetails=1`;
+          const res = await fetch(url, {
+            headers: { 'Accept-Language': 'en', 'User-Agent': 'WhereAmI-GPS-App/1.0' }
+          });
+          const data = await res.json();
+
+          const addr = data.address || {};
+
+          const city = addr.city || addr.town || addr.village || addr.hamlet || addr.suburb || '';
+          const state = addr.state || addr.region || '';
+          const country = addr.country || '';
+          const road = addr.road || addr.pedestrian || addr.footway || '';
+          const postcode = addr.postcode || '';
+          const district = addr.city_district || addr.district || addr.county || addr.borough || '';
+          const neighbourhood = addr.neighbourhood || addr.quarter || '';
+
+          // Build display name
+          const primaryName = city || state || country || 'Unknown Location';
+          document.getElementById('placeName').textContent = primaryName.toUpperCase();
+
+          const subParts = [neighbourhood, district, state, country].filter(Boolean);
+          const subDisplay = [...new Set(subParts)].slice(0, 3).join(' · ');
+          document.getElementById('placeSub').textContent = subDisplay || data.display_name?.split(',').slice(0,3).join(',') || '';
+
+          document.getElementById('countryVal').textContent = country || '—';
+          document.getElementById('postcodeVal').textContent = postcode || '—';
+          document.getElementById('roadVal').textContent = road || '—';
+          document.getElementById('districtVal').textContent = district || neighbourhood || '—';
+
+          setStatus(` ${primaryName}`, 'active');
+        } catch (e) {
+          document.getElementById('placeName').textContent = 'LOCATION FOUND';
+          document.getElementById('placeSub').textContent = 'Geocoding service unavailable';
+          setStatus('GPS fixed. Geocoding failed (offline?)', 'active');
+        }
+
+        resetBtn();
+      },
+      (err) => {
+        const msgs = {
+          1: 'Permission denied. Please allow location access in your browser settings.',
+          2: 'Position unavailable. Make sure location services are enabled on your device.',
+          3: 'Request timed out. Try again in an open area with better GPS signal.'
+        };
+        showError(msgs[err.code] || 'An unknown error occurred.');
+        setStatus('Location access failed.', 'error');
+        resetBtn();
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  }
+
+  function resetBtn() {
+    const btn = document.getElementById('locateBtn');
+    btn.classList.remove('scanning');
+    btn.disabled = false;
+    btn.innerHTML = '⊕ &nbsp; Refresh Location';
+  }
+
+  function showError(msg) {
+    document.getElementById('errorMsg').textContent = msg;
+    document.getElementById('errorCard').classList.add('visible');
+  }
+
+  function copyCoords() {
+    if (currentLat === null) return;
+    const text = `${currentLat.toFixed(6)}, ${currentLng.toFixed(6)}`;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event.target;
+      const original = btn.textContent;
+      btn.textContent = '✓ Copied!';
+      btn.style.color = 'var(--accent)';
+      setTimeout(() => { btn.textContent = original; btn.style.color = ''; }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
